@@ -2,4 +2,4 @@
 
 [智能硬件行业知识分享](./智能硬件行业知识分享/README.md)收录 4 份个人行业调研报告与 7 篇专题笔记。先读《智能硬件三个方向的初步判断与验证建议》，再按需要查看录音设备、智能眼镜和儿童陪伴玩具分册。
 
-[智能硬件产品调研](https://youngting520.github.io/智能硬件产品调研/)从具体产品出发，研究硬件、算法与使用体验之间的关系。可以先读 [Cleer × 钉钉 H1 实测](https://youngting520.github.io/智能硬件产品调研/h1/)，看看两次模拟会议里的改期、错字和待办。眼镜调研收录千问 AI 眼镜 [N1 Pro](https://youngting520.github.io/智能硬件产品调研/n1-pro.html) 和 [S1](https://youngting520.github.io/智能硬件产品调研/s1.html)。网页版可按章节跳转，也可[下载两册 PDF](./智能硬件产品调研/README.md) 离线阅读。
+[智能硬件产品调研](https://youngting520.github.io/智能硬件产品调研/)从具体产品出发，研究硬件、算法与使用体验之间的关系。可以先读 [千问 A2 录音卡实测](https://youngting520.github.io/智能硬件产品调研/a2/)，了解无痕听记和重点标记。也可以读 [Cleer × 钉钉 H1 实测](https://youngting520.github.io/智能硬件产品调研/h1/)，看看两次模拟会议里的改期、错字和待办。眼镜调研收录千问 AI 眼镜 [N1 Pro](https://youngting520.github.io/智能硬件产品调研/n1-pro.html) 和 [S1](https://youngting520.github.io/智能硬件产品调研/s1.html)。网页版可按章节跳转，也可[下载两册 PDF](./智能硬件产品调研/README.md) 离线阅读。
