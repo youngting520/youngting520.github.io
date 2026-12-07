@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · 智能硬件产品调研</title>
+<meta name="description" content="{{ page.description | escape }}">
+<style>
+:root{--ink:#19282e;--muted:#54666d;--accent:#00685f;--line:#d6e1df;--soft:#e8f4ef;--paper:#fdfcf9;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:17px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;scroll-padding-top:74px}
+body{margin:0}
+header{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1050px;margin:auto;padding:15px 22px;font-size:.88rem}
+nav a:first-child{font:700 1.08rem var(--serif);color:var(--ink)}
+nav a:nth-child(2){margin-left:auto}nav a:last-child{margin-left:12px}
+a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+nav a,footer a{text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main{max-width:810px;padding:0 24px;margin:50px auto 72px}
+h1,h2,h3{line-height:1.42;text-wrap:pretty}
+h1,h2{font-family:var(--serif)}
+h1{text-wrap:balance;font-size:clamp(1.85rem,4vw,2.45rem);margin:0}
+h1+p,em{color:var(--muted);font-size:.88rem;font-style:normal}
+h2{margin:2.3em 0 .7em;font-size:1.58rem;border-top:1px solid var(--line);padding-top:1.25em}
+h3{font-size:1.18rem;margin:1.8em 0 .5em}
+p,ul,ol{margin:.85em 0}
+li{margin:.62em 0}
+ul,ol{padding-left:1.4em}
+li::marker{color:var(--accent)}
+blockquote{margin:1.4em 0;padding:.2em 1.25em;border-left:3px solid var(--accent);background:var(--soft)}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.94rem;line-height:1.72}
+th,td{padding:.74em .9em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);color:#154e46}
+th:first-child,td:first-child{width:29%;font-weight:600}
+img{height:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;vertical-align:top}
+p:has(img){display:flex;align-items:flex-start;gap:14px;justify-content:center;margin:1.7em 0 0}
+p:has(img) a{width:min(48%,264px);cursor:zoom-in}
+p:has(img) img{width:100%}
+p:has(img)+p{text-align:center;margin-top:.4em}
+p:has(a[id]:only-child){margin:0;height:0}
+p:has(a[href="#tested"]){padding:.8em 1em;background:var(--soft);line-height:2.2;font-size:.93em}
+p:has(a[href="#tested"]) a{white-space:nowrap}
+ul:has(input){padding:0;list-style:none}
+li:has(input){padding-left:1.6em;text-indent:-1.6em}
+input[type=checkbox]{margin:0 .45em 0 0;width:1em;height:1em;accent-color:var(--accent)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:600px){html{font-size:16px;line-height:1.8}main{margin:30px auto 48px;padding:0 18px}nav,footer{padding:12px 16px}h2{font-size:1.38rem}th,td{padding:.72em .42em}th:first-child,td:first-child{width:30%}p:has(img){gap:8px}}
+@media print{header,footer{display:none}main{margin:0;max-width:100%}h2,h3{break-after:avoid}tr,p:has(img){break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header><nav aria-label="栏目导航"><a href="../">智能硬件产品调研</a><a href="#tested">已测</a><a href="#todo">待测</a></nav></header>
+<main><article>
+{{ content }}
+</article></main>
+<footer><a href="../">← 返回栏目</a><a href="https://github.com/youngting520/youngting520.github.io/blob/main/智能硬件产品调研/h1/index.md">在 GitHub 阅读</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
