@@ -12,7 +12,7 @@
 
 从随手记录到会后执行，两款 AI 硬件分别帮用户省了哪一步？沿着「青禾」项目，从断开蓝牙后的一段录音，追到会后那条找不到的钉钉草稿。
 
-[在线阅读](https://youngting520.github.io/智能硬件产品调研/h1-a2/) · [GitHub 正文](./h1-a2/README.md) · [下载 PDF](./h1-a2/report.pdf?raw=true) · [下载 Word](./h1-a2/report.docx?raw=true)
+[在线阅读 · 支持手机、全文检索和章节跳转](https://youngting520.github.io/智能硬件产品调研/h1-a2/) · [GitHub 正文](./h1-a2/README.md) · [下载 PDF](./h1-a2/report.pdf?raw=true) · [下载 Word](./h1-a2/report.docx?raw=true)
 
 ## AI 录音卡
 
