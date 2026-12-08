@@ -6,7 +6,9 @@ youngting520 · 2026 年 12 月 8 日
 
 **[打开网页版 · 适配手机](https://youngting520.github.io/智能硬件产品调研/h1-a2/)**　｜　[下载 PDF](./report.pdf?raw=true)　｜　[下载 Word](./report.docx?raw=true)
 
-网页版支持全文搜索、复制章节链接和继续阅读。
+**[15 组逐项实测清单](https://youngting520.github.io/智能硬件产品调研/h1-a2/tests/)**　·　[下载可筛选的 Excel](./tests/tests.xlsx?raw=true)
+
+H1 实测 6 组，A2 实测 9 组。清单按原编号列出 70 条功能观察、各组结论及未验证的范围。
 
 [场景对照](https://youngting520.github.io/智能硬件产品调研/h1-a2/#s02)　·　[口译体验](https://youngting520.github.io/智能硬件产品调研/h1-a2/#s06)　·　[草稿问题](https://youngting520.github.io/智能硬件产品调研/h1-a2/#s10)　·　[改进建议](https://youngting520.github.io/智能硬件产品调研/h1-a2/#s14)
 

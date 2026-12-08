@@ -14,6 +14,8 @@
 
 [在线阅读 · 支持手机、全文检索和章节跳转](https://youngting520.github.io/智能硬件产品调研/h1-a2/) · [GitHub 正文](./h1-a2/README.md) · [下载 PDF](./h1-a2/report.pdf?raw=true) · [下载 Word](./h1-a2/report.docx?raw=true)
 
+[查看 15 组逐项实测清单](https://youngting520.github.io/智能硬件产品调研/h1-a2/tests/) · [下载 Excel 清单](./h1-a2/tests/tests.xlsx?raw=true)
+
 ## AI 录音卡
 
 ### [千问 A2 能回听吗？从第 18 秒的标记说起](https://youngting520.github.io/智能硬件产品调研/a2/)
