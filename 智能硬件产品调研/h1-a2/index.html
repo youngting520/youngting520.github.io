@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从随手记录到会后执行，两款 AI 硬件分别帮用户省了哪一步？ 钉钉 H1 耳机与千问 A2 录音卡的实测对比、产品判断及改进建议。">
+<meta name="author" content="youngting520"><meta name="theme-color" content="#fdfcf9">
+<link rel="canonical" href="https://youngting520.github.io/%E6%99%BA%E8%83%BD%E7%A1%AC%E4%BB%B6%E4%BA%A7%E5%93%81%E8%B0%83%E7%A0%94/h1-a2/">
+<title>H1 与 A2 深度体验报告 · 智能硬件产品调研</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19282e;--muted:#52636b;--paper:#fdfcf9;--accent:#00685f;--wash:#e8f3ef;--line:#d5dfdc;--serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;--bar:58px;scroll-padding-top:calc(var(--bar) + 18px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.92 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:20px;align-items:center;min-height:var(--bar);font-size:14px}
+header a,aside a,details a{text-decoration:none}
+header a:first-child{margin-right:auto}
+.file{font-weight:600}
+.file.pdf{background:var(--accent);color:white;border-radius:5px;padding:4px 14px}
+.intro{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:13px;margin:0;color:var(--accent);font-size:13px;font-weight:650;letter-spacing:.09em}
+.kicker span{font:600 14px/1.3 ui-monospace,monospace;border-right:1px solid #86aca6;padding-right:12px}
+h1,h2{font-family:var(--serif);line-height:1.38;text-wrap:pretty}
+h1{font-size:clamp(30px,5.1vw,62px);letter-spacing:-.025em;margin:12px 0 8px}
+.dek{font-size:clamp(17px,2vw,22px);line-height:1.65;margin:0}
+.by{margin:18px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(208px,255px) minmax(0,792px);gap:clamp(40px,7vw,96px);align-items:start}
+aside{position:sticky;top:calc(var(--bar) + 24px);max-height:calc(100vh - var(--bar) - 50px);max-height:calc(100dvh - var(--bar) - 50px);overflow:auto;margin:32px 0;padding:4px 16px 4px 2px;border-right:1px solid var(--line);scrollbar-width:thin}
+aside b{font-size:14px;display:block;margin:0 0 10px 11px}
+.toc a{display:flex;gap:11px;padding:8px 10px;color:var(--muted);font-size:14px;line-height:1.5;border-radius:4px}
+.toc span{font:12px/1.8 ui-monospace,monospace;color:var(--accent)}
+.toc a[aria-current],.toc a:hover{color:var(--accent);background:var(--wash)}
+.mobile,details{display:none}
+section{padding:44px 0 34px}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,2.6vw,34px);margin:12px 0 22px}
+h3{font-size:1.15em;line-height:1.55;margin:1.55em 0 .45em}
+p{margin:.5em 0 1.05em}
+.key{background:var(--wash);border-left:3px solid var(--accent);padding:16px 22px;margin:22px 0;color:#163f37}
+.note,footer{color:var(--muted);font-size:14px;line-height:1.8}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.72;margin:24px 0}
+th,td{padding:14px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead{color:#15483e;background:var(--wash)}
+tbody th{width:20%;font-weight:600}
+.cols2 tbody th{width:25%}
+.cols3 td{width:40%}
+.cols4 td{width:26.66%}
+td>span{display:none}
+footer{display:flex;flex-wrap:wrap;gap:18px;padding:26px 0 50px;border-top:1px solid var(--line)}
+footer a:last-child{margin-left:auto}
+@media(max-width:960px){
+.grid{display:block;max-width:792px;margin:auto}
+.intro{padding:36px 0 24px}
+aside{display:none}
+.mobile,details{display:block}
+details{padding:13px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;color:var(--accent)}
+details[open] summary{margin-bottom:10px}
+}
+@media(max-width:640px){
+:root{--bar:52px}
+body{font-size:16px;line-height:1.85}
+.wrap{width:calc(100% - 36px)}
+header nav{font-size:13px;gap:14px}
+.file.pdf{padding:4px 9px}
+.wide{display:none}
+section{padding:32px 0 22px}
+.key{padding:13px 15px}
+table,tbody,tr,th,td{display:block}
+table{font-size:15px}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{margin:0 0 16px;border:1px solid var(--line)}
+tbody th[scope=row],tbody tr td{width:auto;padding:10px 14px;border:0}
+tbody th{background:var(--wash);color:#15483e}
+td+td{border-top:1px solid var(--line)!important}
+td>span{display:block;color:var(--muted);font-size:13px;font-weight:600;margin-bottom:3px}
+footer a:last-child{margin-left:0}
+}
+@media print{
+header,aside,details,footer{display:none}
+.grid{display:block}
+.wrap{width:auto}
+body{background:white;font-size:11pt}
+section{padding:15pt 0}
+h2,h3,.kicker{break-after:avoid}
+tr,.key{break-inside:avoid}
+}
+</style></head>
+<body id="top">
+<header><nav class="wrap" aria-label="阅读与下载">
+<a href="../">← 产品调研</a><a href="#contents" class="mobile">目录</a>
+<a class="file" href="./report.docx" download="H1与A2深度体验报告.docx"><span class="wide">下载 </span>Word ↓</a>
+<a class="file pdf" href="./report.pdf" download="H1与A2深度体验报告.pdf"><span class="wide">下载 </span>PDF ↓</a>
+</nav></header>
+<main class="wrap">
+<div class="intro"><p class="kicker">产品实测　 /　 开放式耳机与录音卡</p>
+<h1>H1 与 A2 深度体验报告</h1><p class="dek">从随手记录到会后执行，两款 AI 硬件分别帮用户省了哪一步？</p>
+<p class="by">youngting520　 ·　 <time datetime="2026-12-08">2026 年 12 月 8 日</time></p></div>
+<div class="grid"><aside><b>报告目录</b><nav class="toc" aria-label="章节目录"><a href="#s01"><span>01</span>开口记录很容易，放心交给助手还差哪一步？</a>
+<a href="#s02"><span>02</span>把两款设备放进同一天的工作里</a>
+<a href="#s03"><span>03</span>已经戴在耳朵上，就是 H1 的机会</a>
+<a href="#s04"><span>04</span>我改对了“青禾”，为什么还得搜“青鹅”</a>
+<a href="#s05"><span>05</span>第 18 秒能找回来，能否回听取决于设置</a>
+<a href="#s06"><span>06</span>先问谁要听，再选怎么翻</a>
+<a href="#s07"><span>07</span>同一场会，哪一句可以写进任务表</a>
+<a href="#s08"><span>08</span>热词、纠错和任务状态需要一起设计</a>
+<a href="#s09"><span>09</span>“明天是空的”会让我误判空闲时间</a>
+<a href="#s10"><span>10</span>用户说“只要草稿”，完成应该长什么样</a>
+<a href="#s11"><span>11</span>同一份会议材料，做成文件后还剩多少核对工作</a>
+<a href="#s12"><span>12</span>一份看起来完整的调研，按上限会超支 3,200 元</a>
+<a href="#s13"><span>13</span>谁值得多带一件设备</a>
+<a href="#s14"><span>14</span>如果只够做一版，我会先改这四处</a>
+<a href="#s15"><span>15</span>如何证明下一版真的替用户省了事</a>
+<a href="#s16"><span>16</span>哪些是亲手测到的，哪些仍然不知道</a></nav></aside>
+<article><details id="contents"><summary>浏览全部 16 节</summary><nav class="toc" aria-label="章节目录"><a href="#s01"><span>01</span>开口记录很容易，放心交给助手还差哪一步？</a>
+<a href="#s02"><span>02</span>把两款设备放进同一天的工作里</a>
+<a href="#s03"><span>03</span>已经戴在耳朵上，就是 H1 的机会</a>
+<a href="#s04"><span>04</span>我改对了“青禾”，为什么还得搜“青鹅”</a>
+<a href="#s05"><span>05</span>第 18 秒能找回来，能否回听取决于设置</a>
+<a href="#s06"><span>06</span>先问谁要听，再选怎么翻</a>
+<a href="#s07"><span>07</span>同一场会，哪一句可以写进任务表</a>
+<a href="#s08"><span>08</span>热词、纠错和任务状态需要一起设计</a>
+<a href="#s09"><span>09</span>“明天是空的”会让我误判空闲时间</a>
+<a href="#s10"><span>10</span>用户说“只要草稿”，完成应该长什么样</a>
+<a href="#s11"><span>11</span>同一份会议材料，做成文件后还剩多少核对工作</a>
+<a href="#s12"><span>12</span>一份看起来完整的调研，按上限会超支 3,200 元</a>
+<a href="#s13"><span>13</span>谁值得多带一件设备</a>
+<a href="#s14"><span>14</span>如果只够做一版，我会先改这四处</a>
+<a href="#s15"><span>15</span>如何证明下一版真的替用户省了事</a>
+<a href="#s16"><span>16</span>哪些是亲手测到的，哪些仍然不知道</a></nav></details>
+<section id="s01"><p class="kicker"><span>01</span>产品判断</p><h2>开口记录很容易，放心交给助手还差哪一步？</h2>
+<p>戴着 H1 时，我关掉手机蓝牙，说了 47 秒。重连后，钉钉里有了转写、纪要和待办。换用 A2，我能在手机锁屏时连续做双向翻译，还能让助手查明天的安排。但有一次，它花了 45 秒告诉我“明天是空的”。我明明已经有一条明天下午六点到期的待办。</p>
+<p class="key">两款设备都降低了开口记录的成本。真正影响我愿不愿意长期用的，是改过一次的事实能否沿用，以及助手说“完成”后，我能否马上找到结果。</p>
+<h3>如果我分别负责这两款产品</h3>
+<table class="cols3"><thead><tr><th scope="col">产品</th><th scope="col">用户最值得保留的体验</th><th scope="col">下一版我会先改什么</th></tr></thead><tbody>
+<tr><th scope="row">Cleer × 钉钉 H1</th><td><span aria-hidden="true">用户最值得保留的体验</span><div>本来就在戴耳机的人，走路时能记，断开蓝牙也能先录，译文可以入耳。</div></td><td><span aria-hidden="true">下一版我会先改什么</span><div>让用户不用看屏幕就能确认录音是否暂停。重连后说明哪些内容已经保存。</div></td></tr>
+<tr><th scope="row">千问办公 QwenNote A2</th><td><span aria-hidden="true">用户最值得保留的体验</span><div>手机拍摄时还能听记，锁屏时可用圆键连续口译。会后能追问、安排任务。</div></td><td><span aria-hidden="true">下一版我会先改什么</span><div>让每个动作都有可核对的去向。查了哪些空间、草稿存在哪、哪台设备会提醒，都要说清。</div></td></tr>
+</tbody></table>
+<h3>两款产品可以共用一套纠错机制</h3>
+<p>同一场会里的项目名、期限和任务状态，后来会出现在搜索、纪要、待办、邮件和汇报里。若每次生成都重新猜一遍，用户就要在每份文件里重新改一遍。建议优先让一次人工确认可以被后续任务引用，同时保留原话和修改历史。</p>
+<h3>为什么用户会再带它出门</h3>
+<p>H1 可以借用已有的佩戴习惯。A2 要占用一个额外的随身位置，最有说服力的时刻是手机正忙、双手被占用，或一句话就能把会后工作安排好。如果每次说完都要打开多个应用确认，独立设备省下的操作很快就会被抵消。</p>
+<p class="note">这是一份单人体验研究。实测覆盖 2026 年 12 月 6 日至 8 日，使用虚构项目“青禾”。以下产品取舍和验收指标均为作者建议。</p>
+</section>
+<section id="s02"><p class="kicker"><span>02</span>对照方法</p><h2>把两款设备放进同一天的工作里</h2>
+<p>我用同一项目反复改期、改预算、改发布方式，再回头搜索、追问、派任务、做汇报。两款产品有共同题目，也各有延伸测试。下表按用户要办的事对照，没有测到的能力标为待验证。</p>
+<table class="cols3"><thead><tr><th scope="col">场景</th><th scope="col">H1 实测</th><th scope="col">A2 实测</th></tr></thead><tbody>
+<tr><th scope="row">随手记一句</th><td><span aria-hidden="true">H1 实测</span><div>长按留下 15 秒备忘，能找到文字和播放入口。</div></td><td><span aria-hidden="true">A2 实测</span><div>卡上开录。手机同时拍摄，听记仍能继续。</div></td></tr>
+<tr><th scope="row">手机断开蓝牙</th><td><span aria-hidden="true">H1 实测</span><div>独立录下 47 秒，重连自动同步。</div></td><td><span aria-hidden="true">A2 实测</span><div>约一至两分钟后看到转写，卡仍可联网。完全断网待测。</div></td></tr>
+<tr><th scope="row">暂停与标记</th><td><span aria-hidden="true">H1 实测</span><div>尝试暂停后仍收进一句话。插图进入带时间的笔记。</div></td><td><span aria-hidden="true">A2 实测</span><div>暂停时灯由绿转蓝，测试句未进转写。笔记可回到第 18 秒。</div></td></tr>
+<tr><th scope="row">找回旧决定</th><td><span aria-hidden="true">H1 实测</span><div>提示两条同属一个项目后答对改期，后续清单又出现周四。</div></td><td><span aria-hidden="true">A2 实测</span><div>能串起预算变化，按人名追问又找回漏项。</div></td></tr>
+<tr><th scope="row">当面听译</th><td><span aria-hidden="true">H1 实测</span><div>先戴耳机再开双向翻译，单人听到两种语言分耳播放。</div></td><td><span aria-hidden="true">A2 实测</span><div>手机可分屏，卡上可锁屏连续互译、语音换语言。</div></td></tr>
+<tr><th scope="row">分工与提醒</th><td><span aria-hidden="true">H1 实测</span><div>待办可编辑，首页能找到。双向同步待测。</div></td><td><span aria-hidden="true">A2 实测</span><div>两人勾选能同步回纪要。一次日程提醒到了手机、电脑。</div></td></tr>
+<tr><th scope="row">把资料交出去</th><td><span aria-hidden="true">H1 实测</span><div>PDF 保留插图和手动待办，也保留旧错名。</div></td><td><span aria-hidden="true">A2 实测</span><div>收藏、转发至个人微信成功。能看到导出至钉钉文档的提示。</div></td></tr>
+<tr><th scope="row">继续做工作</th><td><span aria-hidden="true">H1 实测</span><div>试过问答和群通知文案。未做同量文件测试。</div></td><td><span aria-hidden="true">A2 实测</span><div>试过跨篇问答、表格、汇报和视频。消息草稿未找到。</div></td></tr>
+</tbody></table>
+<p class="note">断开蓝牙与完全断网条件不同。两边均未做通话双方声音是否录全的测试。不能凭此表给设备排总分。</p>
+</section>
+<section id="s03"><p class="kicker"><span>03</span>H1 · 佩戴与录音</p><h2>已经戴在耳朵上，就是 H1 的机会</h2>
+<p>我在户外听歌、看视频，能听到周围的声音。耳朵上略有重量，没有明显夹感。切换音效时，户外听感差别不大。按当时的设置，左右耳都能单击控制播放，播放时能双击切歌，暂停时没切动。这些细节决定了我是否会在会议开始前就戴着它。</p>
+<h3>从想法到记录，前半段很短</h3>
+<p>长按外侧，我留下了一条 15 秒备忘。另一次现场听记录了 2 分 04 秒，中途切去 QQ 音乐仍在记录。第 1 分 36 秒插入的图片，导出的 PDF 里也保留了。临时冒出的主意和需要现场画面的讨论，都有合适的记录方式。</p>
+<h3>盲操作最怕不确定</h3>
+<p>一次尝试暂停后，后面那句话仍被录入。我无法从记录反推当时是否真的进了暂停状态。另一次测试中，约两米外的轻声交谈也被收进来。这有助于记录远处发言，也可能留下无关谈话。仅靠佩戴者记得按过键，无法给旁人一个可靠解释。</p>
+<p class="key">我会把“此刻还在录吗”放在音效和新增手势之前。录错一句涉及隐私的话，比漏切一首歌更难补救。</p>
+<h3>建议把反馈做到耳朵里</h3>
+<table class="cols3"><thead><tr><th scope="col">时刻</th><th scope="col">建议交互</th><th scope="col">代价与约束</th></tr></thead><tbody>
+<tr><th scope="row">按暂停</th><td><span aria-hidden="true">建议交互</span><div>设备确认状态后再播短音，失败时明确说仍在录。可随时查询状态。</div></td><td><span aria-hidden="true">代价与约束</span><div>避免每次都长播报，打断谈话。</div></td></tr>
+<tr><th scope="row">录音进行中</th><td><span aria-hidden="true">建议交互</span><div>给在场人可见的录音提示，并提醒佩戴者事先告知。</div></td><td><span aria-hidden="true">代价与约束</span><div>耳内提示只有本人能听见。</div></td></tr>
+<tr><th scope="row">恢复连接</th><td><span aria-hidden="true">建议交互</span><div>显示待同步条数、失败片段和重试入口，分开提示已录与已同步。</div></td><td><span aria-hidden="true">代价与约束</span><div>本地容量有限，清理前应能核对。</div></td></tr>
+</tbody></table>
+<p class="note">依据 H1 第 1–3、5 组。短时感受无法推断全天舒适度或对外漏音。参见<a href="https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2/docs/QOG9lyrgJP3OxDLNszRMKD0LVzN67Mw4">钉钉对未同步录音的说明</a>。</p>
+</section>
+<section id="s04"><p class="kicker"><span>04</span>H1 · 会后整理</p><h2>我改对了“青禾”，为什么还得搜“青鹅”</h2>
+<p>两次模拟会里，项目先被记成“清河”，后来被记成“青鹅”。第二次我还特意解释了“青草的青，禾苗的禾”。最能说明问题的是，问答、搜索和导出的结果并不一致。</p>
+<table class="cols3"><thead><tr><th scope="col">我怎么核对</th><th scope="col">看到了什么</th><th scope="col">下一步受到什么影响</th></tr></thead><tbody>
+<tr><th scope="row">把两条听记放在一起问</th><td><span aria-hidden="true">看到了什么</span><div>一开始分成两个项目。说明关联后，能说清周四改周五下午三点，还能找出新增咖啡厅场景。</div></td><td><span aria-hidden="true">下一步受到什么影响</span><div>补一句上下文有用，值得把这次确认保存下来。</div></td></tr>
+<tr><th scope="row">再做会前清单</th><td><span aria-hidden="true">看到了什么</span><div>项目又分开，旧的周四也回来了。</div></td><td><span aria-hidden="true">下一步受到什么影响</span><div>清单拿去协作，会出现两个交期。</div></td></tr>
+<tr><th scope="row">手工改正转写并保存</th><td><span aria-hidden="true">看到了什么</span><div>观察时标题和既有纪要仍有错名。首页搜“青禾”没找到，搜错名可以。</div></td><td><span aria-hidden="true">下一步受到什么影响</span><div>用户要先想起机器错成了什么。</div></td></tr>
+<tr><th scope="row">点引用、读 PDF</th><td><span aria-hidden="true">看到了什么</span><div>跨篇编号打开了对应听记，未落到原句。导出仍能看到错名。</div></td><td><span aria-hidden="true">下一步受到什么影响</span><div>确认一句话需要重听，发出去的文件还得重做。</div></td></tr>
+</tbody></table>
+<h3>先让人找得到，再决定哪些内容要重写</h3>
+<p>建议保存时问一次“只改这一处，还是把这两条归到青禾？”确认归并后，正确名称和历史别名都能搜。旧标题、纪要和待办列出受影响的位置，用户预览差异后再更新。手工编辑过的段落默认保留，已导出文件提示重新生成。</p>
+<p>同音项目可能真的不同。自动合并会把两组资料混在一起，所以归并应限于用户选中的记录，允许拆回。仅凭这次观察，无法判定是索引延迟、搜索范围还是旧内容未刷新。</p>
+<p class="key">验收时从改名一直走到导出，再加一条真正叫“清河”的对照记录。既要找回青禾，也要保证另一项目没有被改掉。</p>
+<p class="note">依据 H1 第 3–5 组。可回看<a href="https://youngting520.github.io/智能硬件产品调研/h1/#meetings">两次会议的实测细节</a>。</p>
+</section>
+<section id="s05"><p class="kicker"><span>05</span>A2 · 现场记录</p><h2>第 18 秒能找回来，能否回听取决于设置</h2>
+<p>手机关掉蓝牙后，A2 仍能记，我在约一至两分钟后看到了转写。另一次用语音发起听记，手机可以同时拍视频。对要拍白板、拍样品的人，这意味着记录谈话时仍能用手机取景。卡有独立联网能力，本次没有切断卡的网络。</p>
+<h3>一个标记要在会后才算兑现</h3>
+<p>我在录制中按了一下听记键，卡上显示“已标记”。回到手机，点转写里的绿色划线没有明显反应。切到“笔记”，点 00:00:18，才跳到刚才谈预算和交稿的段落。卡知道我当时在意哪一句，手机却需要我自己找到对应入口。</p>
+<p>建议在转写时间轴上直接显示可点的旗标，首次打开就列出“你标了几处”。无痕模式下跳到文字，有原音时再提供播放，避免让人到处找一个本次不会出现的按钮。</p>
+<h3>三段记录，解释我为什么一开始没找到播放键</h3>
+<table class="cols3"><thead><tr><th scope="col">测试条件</th><th scope="col">结束后我看到了什么</th><th scope="col">可以得出的结论</th></tr></thead><tbody>
+<tr><th scope="row">开启无痕</th><td><span aria-hidden="true">结束后我看到了什么</span><div>能看文字，没有找到原音回放。</div></td><td><span aria-hidden="true">可以得出的结论</span><div>仍有文字记录。需向用户说明各类内容分别保留什么。</div></td></tr>
+<tr><th scope="row">关闭无痕，新录 11 秒</th><td><span aria-hidden="true">结束后我看到了什么</span><div>转写出现后，能听到自己的声音。</div></td><td><span aria-hidden="true">可以得出的结论</span><div>切换对这条新录音有效。</div></td></tr>
+<tr><th scope="row">关闭无痕，再录约 29 秒</th><td><span aria-hidden="true">结束后我看到了什么</span><div>生成纪要后仍能回听，得以辨认背景音乐。</div></td><td><span aria-hidden="true">可以得出的结论</span><div>能在当时复核。长期留存和后台删除机制未验证。</div></td></tr>
+</tbody></table>
+<h3>隐私选择必须发生在开录前</h3>
+<p>建议在卡屏上直接写“仅留文字”或“可回听原音”，手机补充保存位置、可见范围和期限。涉及报价、承诺时，用户可以在获得同意后选择留原音。敏感谈话可以只留文字或停止记录。不能为了方便核验，默认替用户改变保存选择。</p>
+<p class="note">依据 A2 第 1、2、8 组及<a href="https://youngting520.github.io/智能硬件产品调研/a2/">第 18 秒实测</a>。联网能力见<a href="https://docs.qwennote.cn/zh/a2/hardware-faq">官方硬件问答</a>。</p>
+</section>
+<section id="s06"><p class="kicker"><span>06</span>口译对照</p><h2>先问谁要听，再选怎么翻</h2>
+<p>同一位用户说“手机在播”和“卡在播”，两次都成立。出声位置取决于从哪里进入、何时戴上耳机。出门前最有用的信息，是接下来这句话会让谁听到。</p>
+<table class="cols3"><thead><tr><th scope="col">路径</th><th scope="col">当场听到或看到的结果</th><th scope="col">适合的情境与限制</th></tr></thead><tbody>
+<tr><th scope="row">H1 戴耳听译</th><td><span aria-hidden="true">当场听到或看到的结果</span><div>42 秒模拟英文客户发言，耳中听到中文，手机安静。金额、改期和否定表达正确，体感落后一至两句。</div></td><td><span aria-hidden="true">适合的情境与限制</span><div>适合自己听。快节奏插话可能等不及译文，未量过毫秒延迟。</div></td></tr>
+<tr><th scope="row">H1 双向模式</th><td><span aria-hidden="true">当场听到或看到的结果</span><div>先开播报再戴耳机，译文仍从手机出，结束提示却在耳内。先戴再新开，一人试到两种语言分耳播放。</div></td><td><span aria-hidden="true">适合的情境与限制</span><div>需要明确切换出口。未做真实双人分戴，未确认固定左右耳。</div></td></tr>
+<tr><th scope="row">A2 配合手机听记</th><td><span aria-hidden="true">当场听到或看到的结果</span><div>进入 AI 同传后，语言旁的喇叭变蓝，手机播报。中英自动换向，可旋转成面对面分屏。结束后能查双语和纪要。</div></td><td><span aria-hidden="true">适合的情境与限制</span><div>适合双方一起看。H1 这次找到录音和纪要，未找到同样的双语回看。</div></td></tr>
+<tr><th scope="row">A2 圆键口译</th><td><span aria-hidden="true">当场听到或看到的结果</span><div>双击后，锁屏也能连续双向说，卡本身出声。可用语音切到日语、退出，主观听感自然。</div></td><td><span aria-hidden="true">适合的情境与限制</span><div>适合腾出双手。切换成功不能证明日语质量，也未验证离线。</div></td></tr>
+</tbody></table>
+<h3>译得流畅，仍值得单独核对币种</h3>
+<p>同一预算测试稿，一次把 8,000 元到 12,000 元译对了。另一次英文转写显示“a year”，中文顺着译成“每年”。数字还在，币种却变成了周期。没有核对这次原音，无法判定偏差发生在哪一步。</p>
+<p class="key">建议在开始和换设备时明确显示“手机外放／耳机／卡外放”。对金额、单位和日期保留原文对照，允许轻点纠正，不必打断每句话。</p>
+<p class="note">依据 H1 第 6 组、A2 第 9 组。翻译用的发布会日期来自测试用语，不能据此给青禾定档。参见<a href="https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2/docs/EpGBa2Lm8azvKwexfzzmMPGEWgN7R35y">H1 翻译说明</a>与<a href="https://docs.qwennote.cn/zh/app/translation">千问听记翻译说明</a>。</p>
+</section>
+<section id="s07"><p class="kicker"><span>07</span>青禾复盘</p><h2>同一场会，哪一句可以写进任务表</h2>
+<p>我把几轮模拟讨论按先后放回去，给每条决定找依据。这里用角色代替人名。最值得保留的产品能力，是用户可以追问并得到修正。最值得改的地方，是下一份文件未必沿用这次修正。</p>
+<table class="cols3"><thead><tr><th scope="col">事项</th><th scope="col">从记录中可以确认</th><th scope="col">仍要确认的内容</th></tr></thead><tbody>
+<tr><th scope="row">第一版</th><td><span aria-hidden="true">从记录中可以确认</span><div>原定周四，后来改为周五 15 点。增加咖啡厅场景。</div></td><td><span aria-hidden="true">仍要确认的内容</span><div>原话只说“第一版”。纪要写视频、待办写脚本，需确认交什么。</div></td></tr>
+<tr><th scope="row">项目与宣传预算</th><td><span aria-hidden="true">从记录中可以确认</span><div>总额从待定到 5 万元，含子项 2 万元。宣传费另有一次调整，从 8,000 元到 12,000 元。</div></td><td><span aria-hidden="true">仍要确认的内容</span><div>宣传费是否包含在总额内、是否与子项重叠？另一项目的美元金额应排除。</div></td></tr>
+<tr><th scope="row">发布方式</th><td><span aria-hidden="true">从记录中可以确认</span><div>暂时取消线下发布会，改线上直播。</div></td><td><span aria-hidden="true">仍要确认的内容</span><div>时间未定。“暂时”应保留，追加预算原因也没有明确说。</div></td></tr>
+<tr><th scope="row">宣传分工</th><td><span aria-hidden="true">从记录中可以确认</span><div>甲联系三家媒体，乙审核文案。会上提到下周三下午四点，能对应到乙。</div></td><td><span aria-hidden="true">仍要确认的内容</span><div>不能确定甲也同期限。按会日推算为 12 月 16 日，写入日历前要核对。</div></td></tr>
+</tbody></table>
+<h3>模板能改变语气，也会改变事实给人的确定感</h3>
+<p>H1 的普通纪要和待办把交付物补成了不同版本。自定义模板保住了“第一版”，又把一段测试旁白列进行动。A2 的进度会模板补了风险等级，还把被提到的人当成参会者。同一录音换成要求引用原话的提示词后，部分推断消失，但两人是否同期限仍然含糊。</p>
+<h3>追问能纠正一轮，默认输出仍要容得下“不知道”</h3>
+<p>A2 一次跨篇查询耗时 3 分 9 秒，答对改期、负责人和预算。按人名查又找回短记录，要求分清原话和推断后，助手撤回了共同期限。另一次在钉钉里追问单篇听记，三条引用都显示 00:01，点击所查的期限引用只到了段首。建议对每个关键字段保留原句、说话时间和确认人，让空白也能成为合理答案。</p>
+<p class="note">依据 H1 第 4 组、A2 第 2–3、7 组。对应<a href="https://youngting520.github.io/智能硬件产品调研/h1/#meetings">H1 改期案例</a>。</p>
+</section>
+<section id="s08"><p class="kicker"><span>08</span>共用能力</p><h2>热词、纠错和任务状态需要一起设计</h2>
+<p>添加自定义热词、开启智能热词后，A2 的一段 34 秒样本里，三个专名各说两次，六处都对。接下来两段远近样本却都把“青禾”写成“清河”。两种热词同时存在，无法判断单项贡献。另一段有音乐的样本，项目名对了，来自背景音乐的杂词却进了转写，自定义纪要还把它列为待确认事项。</p>
+<h3>让用户只确认对工作有影响的差异</h3>
+<p>建议先识别可能改变执行结果的字段。项目同音、时间冲突、金额单位和负责人缺失，优先给出原句。普通措辞不一致可以稍后处理。用户可以拒绝归并，也可以只对当前项目生效。</p>
+<table class="cols3"><thead><tr><th scope="col">建议共用的信息</th><th scope="col">青禾里的例子</th><th scope="col">下游如何使用</th></tr></thead><tbody>
+<tr><th scope="row">原话和出处</th><td><span aria-hidden="true">青禾里的例子</span><div>“下周三下午四点”来自哪次发言，指向哪件事。</div></td><td><span aria-hidden="true">下游如何使用</span><div>保留原文。若无原音，定位到转写并说明限制。</div></td></tr>
+<tr><th scope="row">推算和人工变更</th><td><span aria-hidden="true">青禾里的例子</span><div>12 月 16 日是推算。测试时另把两条任务手动设为 12 月 8 日 18 点。</div></td><td><span aria-hidden="true">下游如何使用</span><div>两种时间并列，当前提醒按用户设置，不能反写成会议原话。</div></td></tr>
+<tr><th scope="row">协作与交付</th><td><span aria-hidden="true">青禾里的例子</span><div>我和协助者各勾选一条。创建、参与视图和原纪要都更新了。</div></td><td><span aria-hidden="true">下游如何使用</span><div>可以说待办已勾选。实际联系了几家媒体仍需回复或凭据。</div></td></tr>
+</tbody></table>
+<h3>一个能直接落地的改动</h3>
+<p>在“生成跟进消息”前，读取最新任务状态。已勾选就默认询问结果，未勾选才提醒推进。若会中负责人和后来指派的账号不同，先让用户选择收件人。下面是建议文案，测试没有对外发送。</p>
+<p class="key">青禾这次改为线上直播。想跟你确认一下，三家媒体分别联系得怎么样了？有哪家还需要我一起跟进吗？直播时间还没定，先不用对外承诺日期。</p>
+<p class="note">依据 A2 第 2–3、6 组。11:36 到 11:43 之间两条测试待办由未勾选变为已勾选。这个观察只验证状态同步。</p>
+</section>
+<section id="s09"><p class="kicker"><span>09</span>A2 · 对话与查询</p><h2>“明天是空的”会让我误判空闲时间</h2>
+<p>连续对话是我愿意反复用 A2 的原因之一。我可以中途插话，让它按回答追问，三轮后给点评，再换成英语点餐练习纠错。重开一次对话，它还记得测试昵称和数字。这个体验容易让人期待，它也了解我所有工作安排。但记住对话和查全待办，需要分别验证。</p>
+<h3>12 月 8 日，我把手机上的文字答复和待办列表对了一遍</h3>
+<table class="cols3"><thead><tr><th scope="col">时间</th><th scope="col">我做了什么</th><th scope="col">实际结果</th></tr></thead><tbody>
+<tr><th scope="row">11:26</th><td><span aria-hidden="true">我做了什么</span><div>建立由我执行、次日 18 点到期的任务。</div></td><td><span aria-hidden="true">实际结果</span><div>后续几轮查询前，这条任务已经存在。</div></td></tr>
+<tr><th scope="row">12:45</th><td><span aria-hidden="true">我做了什么</span><div>询问明日安排。</div></td><td><span aria-hidden="true">实际结果</span><div>约 45 秒后答“明天是空的”。</div></td></tr>
+<tr><th scope="row">12:59</th><td><span aria-hidden="true">我做了什么</span><div>再查一次。</div></td><td><span aria-hidden="true">实际结果</span><div>约 24 秒后只列 16 点一项，注明限当前组织。</div></td></tr>
+<tr><th scope="row">13:00–13:02</th><td><span aria-hidden="true">我做了什么</span><div>新增 17 点任务，再要求查全部。</div></td><td><span aria-hidden="true">实际结果</span><div>约 29 秒后列了三项，仍漏 17 点和 18 点。“待我处理”共九条，筛选条件不同。</div></td></tr>
+<tr><th scope="row">13:11</th><td><span aria-hidden="true">我做了什么</span><div>明确所有组织和个人空间、本人执行、明天到期、未完成。</div></td><td><span aria-hidden="true">实际结果</span><div>查齐 16、17、18 点三条。此前几次手机有文字，卡上没听到播报。</div></td></tr>
+</tbody></table>
+<p>这几次查询的措辞、时间和任务集合都在变，不能据此计算召回率，也无法把原因锁定为权限或同步延迟。能确定的是，用户得先理解系统怎么划分空间，才知道怎样问得更完整。</p>
+<h3>如果我负责查询体验</h3>
+<p>默认区分日历占用和待办到期，沿用用户确认过的授权范围。只查到部分空间时先说范围，查询失败时明确告知。比如“当前组织的日历没有会议。还有两个已授权空间的待办尚未核对，要继续查吗？”这是建议话术，实际数量应由查询结果决定。</p>
+<p class="key">空结果比普通漏项更值得优先修。用户看到部分结果还有机会发现遗漏，看到“明天是空的”就可能直接答应别人。</p>
+<p class="note">依据 A2 第 4–6 组。跨组织查询应由用户选择，结果分别标注来源，不得自动扩大权限。</p>
+</section>
+<section id="s10"><p class="kicker"><span>10</span>A2 · 行动反馈</p><h2>用户说“只要草稿”，完成应该长什么样</h2>
+<p>我能用语音创建审稿日程，并在钉钉个人日历查到次日 15:00–15:10 的记录。相同的信任没有自然延伸到提醒和消息。下面三次体验中，用户需要的确认各不相同。</p>
+<table class="cols3"><thead><tr><th scope="col">指令</th><th scope="col">实际能核实的结果</th><th scope="col">还缺什么</th></tr></thead><tbody>
+<tr><th scope="row">两分钟后提醒喝水</th><td><span aria-hidden="true">实际能核实的结果</span><div>钉钉生成日程，设提前一分钟提醒。手机和电脑收到提醒，卡本次没提醒。</div></td><td><span aria-hidden="true">还缺什么</span><div>两张图时间不同，不能证明同一条是否准点。创建时应说实际提醒时刻和设备。</div></td></tr>
+<tr><th scope="row">给项目组拟邮件，不发送</th><td><span aria-hidden="true">实际能核实的结果</span><div>约 75 秒后，对话中有正文。末尾识别出已勾选，正文仍催办。</div></td><td><span aria-hidden="true">还缺什么</span><div>没有核实邮箱草稿箱。应说明仅在对话中生成，并按最新状态改写。</div></td></tr>
+<tr><th scope="row">给同事拟钉钉消息，不发送</th><td><span aria-hidden="true">实际能核实的结果</span><div>多次尝试，设备显示完成，钉钉和千问办公均未找到可取用的草稿。</div></td><td><span aria-hidden="true">还缺什么</span><div>结果不可找回，原因未知。本项未通过，未做对外发送测试。</div></td></tr>
+</tbody></table>
+<h3>最小改动是让“完成”带一个可打开的结果</h3>
+<p>若只生成了文字，卡上显示“文案已生成，未发送”，同时把正文放到手机任务详情，提供复制和编辑。若已存入目标会话，才显示“已存到会话草稿”，附会话入口。若写入未确认，保留可见副本，允许只重试保存，禁止自动改为发送。</p>
+<p>给提醒也用同一原则。执行前读回具体时间和播报设备，执行后能改、能撤销。把“日历已创建”“系统将提醒”“用户已收到”分开，只报告系统能核实的送达状态。</p>
+<h3>什么时候值得让用户再确认一次</h3>
+<p>内部草稿可以先生成，减少打断。跨组织、向外发送、覆盖既有草稿或更换收件人，应在手机上展示对象和差异，用户确认后再执行。重试要沿用同一任务，避免重复建日程。</p>
+<p class="note">依据 A2 第 6 组及邮件、日历截图。这里的“未找到”只描述用户可见结果，不能推断服务端发生了什么。</p>
+</section>
+<section id="s11"><p class="kicker"><span>11</span>办公交付</p><h2>同一份会议材料，做成文件后还剩多少核对工作</h2>
+<p>我继续用千问办公处理青禾资料，也用语音提出修改。下面记录的是整条使用路径。部分请求在云端对话中完成，耗时来自各次任务界面，不能当作 A2 硬件性能，H1 也没有做等量对照。</p>
+<table class="cols3"><thead><tr><th scope="col">交付物</th><th scope="col">实际价值</th><th scope="col">交付前还要检查</th></tr></thead><tbody>
+<tr><th scope="row">Excel 跟踪表</th><td><span aria-hidden="true">实际价值</span><div>两张表、五列，有筛选和状态下拉。已确认能下载、打开、编辑。</div></td><td><span aria-hidden="true">交付前还要检查</span><div>混入个人事项。两项已勾选仍列待确认，缺少实际指派与会中分工的区分。</div></td></tr>
+<tr><th scope="row">Word 进展报告</th><td><span aria-hidden="true">实际价值</span><div>有来源、原话摘录和冲突清单，能区分总预算和宣传费。</div></td><td><span aria-hidden="true">交付前还要检查</span><div>声称已排除的个人信息仍在表中，附录也有无关标题。共同期限被标成原话。</div></td></tr>
+<tr><th scope="row">五页管理汇报</th><td><span aria-hidden="true">实际价值</span><div>9 分 25 秒生成。标题、表格、图表可继续改。</div></td><td><span aria-hidden="true">交付前还要检查</span><div>10/15 表示已明确负责人。替代字体下有重叠，其他项目金额进入决策页。</div></td></tr>
+<tr><th scope="row">预算网页</th><td><span aria-hidden="true">实际价值</span><div>语音要求合并直播与执行，第二版改成四项，支持小数，窄屏模拟下显示改善，901 像素宽时仍有局部溢出。</div></td><td><span aria-hidden="true">交付前还要检查</span><div>默认分配 11,000 元，余 1,000 元。分配金额不能当实际支出，实测超支 0.01 元时，比例仍显示 0.0%。</div></td></tr>
+<tr><th scope="row">海报与短片</th><td><span aria-hidden="true">实际价值</span><div>海报 3 分 21 秒，两个版式中文正确。视频 4 分 35 秒，约十秒，1080p、24 帧，有音轨。</div></td><td><span aria-hidden="true">交付前还要检查</span><div>约第七秒叶片短暂叠到标题。保留生成标识，未直接试听配乐。</div></td></tr>
+</tbody></table>
+<h3>能带走文件，也要能找到文件</h3>
+<p>手机收藏和转发到个人微信成功。纪要长图有存相册入口，文档导出提示在“我的空间”查看。音频导出时看到的是系统分享面板，能否直接选择本地目录仍待确认。建议统一列出最近产物、版本、保存位置和打开方式。</p>
+<p>本次没能调起 Mac 助手操作本地文件。按<a href="https://docs.qwennote.cn/zh/a2/cli">官方电脑执行说明</a>，还要核对客户端、绑定、授权和工作目录。建议接单前检查连接，失败时返回具体缺项，先用单独的测试目录复测。</p>
+<p class="note">依据 A2 第 7–8 组、生成附件核查及界面截图。未独立测量计费、重复运行波动和长期可下载性。</p>
+</section>
+<section id="s12"><p class="kicker"><span>12</span>交付审查</p><h2>一份看起来完整的调研，按上限会超支 3,200 元</h2>
+<p>青禾把宣传预算从 8,000 元调到 12,000 元。生成的调研报告给出了直播、分发、媒体和应急四项建议。每项看起来都有依据，放在同一笔预算里，就需要再算一步。</p>
+<table class="cols4"><thead><tr><th scope="col">人民币元</th><th scope="col">调研建议下限</th><th scope="col">调研建议上限</th><th scope="col">网页第二版默认值</th></tr></thead><tbody>
+<tr><th scope="row">直播执行</th><td><span aria-hidden="true">调研建议下限</span><div>5,000</div></td><td><span aria-hidden="true">调研建议上限</span><div>8,000</div></td><td><span aria-hidden="true">网页第二版默认值</span><div>6,800</div></td></tr>
+<tr><th scope="row">分发与切片</th><td><span aria-hidden="true">调研建议下限</span><div>1,000</div></td><td><span aria-hidden="true">调研建议上限</span><div>2,000</div></td><td><span aria-hidden="true">网页第二版默认值</span><div>1,800</div></td></tr>
+<tr><th scope="row">媒体合作</th><td><span aria-hidden="true">调研建议下限</span><div>2,000</div></td><td><span aria-hidden="true">调研建议上限</span><div>4,000</div></td><td><span aria-hidden="true">网页第二版默认值</span><div>1,200</div></td></tr>
+<tr><th scope="row">应急费用</th><td><span aria-hidden="true">调研建议下限</span><div>1,200</div></td><td><span aria-hidden="true">调研建议上限</span><div>1,200</div></td><td><span aria-hidden="true">网页第二版默认值</span><div>1,200</div></td></tr>
+<tr><th scope="row">合计</th><td><span aria-hidden="true">调研建议下限</span><div>9,200</div></td><td><span aria-hidden="true">调研建议上限</span><div>15,200</div></td><td><span aria-hidden="true">网页第二版默认值</span><div>11,000</div></td></tr>
+<tr><th scope="row">距预算上限</th><td><span aria-hidden="true">调研建议下限</span><div>余 2,800</div></td><td><span aria-hidden="true">调研建议上限</span><div>超 3,200</div></td><td><span aria-hidden="true">网页第二版默认值</span><div>余 1,000</div></td></tr>
+</tbody></table>
+<p>网页默认值没有超支，但媒体合作低于调研建议下限。两份文件都是草案，缺少相同服务范围的报价。我会先给一个可讨论的组合，例如直播 6,500、分发 1,500、媒体 2,500、应急 1,200，共 11,700 元，留 300 元。这是演算示例，并未获批。</p>
+<h3>有出处之后，还要判断证据够不够</h3>
+<p>大型车企的发布会不能直接证明小场地不可行。调研引用的分发费区间也高于建议下限，需要写明缩小哪些服务范围或改用自有渠道。对外汇报可以说明已决定改直播，同时把“哪种方案性价比更高”保留为待询价问题。</p>
+<h3>建议在分享前做三项检查</h3>
+<p><strong>范围</strong>　按本次选定的项目和受众检查正文、表格、备注、附录。对来源不明的私人内容默认排除并列出数量，允许本人复核。测试发现了混入风险，没有证据表明发生实际外泄。</p>
+<p><strong>数值</strong>　对总额、上下限和单位做确定性计算。超支时展示具体差额，并要求说明取舍。</p>
+<p><strong>版式</strong>　在目标字体和常见替代字体下预览。保留可编辑文件，同时给收件人一份版式固定的阅读稿。</p>
+<p class="note">依据 A2 第 7 组。表中区间为生成稿内容，未独立验证市场报价。</p>
+</section>
+<section id="s13"><p class="kicker"><span>13</span>产品组合</p><h2>谁值得多带一件设备</h2>
+<p>我会按“哪一刻手机不方便用”来区分两款产品。这个问题能帮助团队决定硬件上该留什么，也能解释为什么同一个人不一定需要同时买两件。</p>
+<table class="cols3"><thead><tr><th scope="col">典型用户与任务</th><th scope="col">我会优先考虑</th><th scope="col">决定前最需要确认</th></tr></thead><tbody>
+<tr><th scope="row">经常边走边记、已习惯戴耳机的人</th><td><span aria-hidden="true">我会优先考虑</span><div>H1。随身收音和耳内听译融入已有动作，断连后还能补同步。</div></td><td><span aria-hidden="true">决定前最需要确认</span><div>长时间舒适度、盲操作是否可靠、特定环境漏音。</div></td></tr>
+<tr><th scope="row">要拍现场、频繁跨会议跟进的项目负责人</th><td><span aria-hidden="true">我会优先考虑</span><div>A2。手机被占用时仍有独立入口，能口头追问并继续交办。</div></td><td><span aria-hidden="true">决定前最需要确认</span><div>是否经常使用对应工作空间，能否找回结果，是否愿意再带、再充一台设备。</div></td></tr>
+<tr><th scope="row">自己听外语或双方当面沟通</th><td><span aria-hidden="true">我会优先考虑</span><div>独自听优先试 H1。双方都要听、要看字幕，优先试 A2 配合手机。</div></td><td><span aria-hidden="true">决定前最需要确认</span><div>现场能否外放、对话节奏、是否需要双语回看。</div></td></tr>
+<tr><th scope="row">偶尔开会、主要在电脑前整理文档的人</th><td><span aria-hidden="true">我会优先考虑</span><div>先用手机加办公应用完成同一任务。</div></td><td><span aria-hidden="true">决定前最需要确认</span><div>若手机一直在手，文档生成的收益未必足以支持增购硬件。</div></td></tr>
+</tbody></table>
+<h3>两个产品经理应该如何分工</h3>
+<p><strong>H1 团队</strong>　把耳内反馈、录音手势、断连恢复和声音去向做好。把复杂编辑留给手机。衡量用户能否在不看屏幕时准确知道当前状态。</p>
+<p><strong>A2 团队</strong>　让卡承担随时发起、打断、简短确认和提醒。长文核对、权限选择、文件编辑交给大屏。对分钟级生成任务，先告诉用户去哪找、结束时怎样通知。</p>
+<p><strong>办公平台团队</strong>　共同维护项目归属、原句、人工修订和任务状态。即使用户换了设备，已经确认过的交期也应继续有效。只在有授权的项目之间引用。</p>
+<p class="key">我会暂缓给两端重复增加纪要模板。先验证用户是否愿意在下一场会继续使用硬件，以及会后是否真的少做了一轮核对。</p>
+<p class="note">以上为用户分群和产品组合假设。未做大样本购买意愿、长期续费或价格敏感度研究。</p>
+</section>
+<section id="s14"><p class="kicker"><span>14</span>版本优先级</p><h2>如果只够做一版，我会先改这四处</h2>
+<p>我按三个因素排序。用户会不会据此做错决定，出错后能不能察觉，能不能撤回。频率和研发成本没有线上数据，排序应在试点后复核。</p>
+<table class="cols3"><thead><tr><th scope="col">优先级与负责人</th><th scope="col">第一版只做什么</th><th scope="col">怎样判断可以放开</th></tr></thead><tbody>
+<tr><th scope="row">P0　H1 设备端</th><td><span aria-hidden="true">第一版只做什么</span><div>暂停动作按实际录音状态反馈，失败时明确提示，重连可核对。</div></td><td><span aria-hidden="true">怎样判断可以放开</span><div>覆盖按键、切应用、断连和恢复。只要提示已暂停，测试暗号就不得进入该段音频或转写。</div></td></tr>
+<tr><th scope="row">P0　办公平台</th><td><span aria-hidden="true">第一版只做什么</span><div>对外材料默认仅用所选来源，连同表格、备注和附录检查。草稿指令禁止走发送。</div></td><td><span aria-hidden="true">怎样判断可以放开</span><div>用混有私人事项的样本回归。出现越权内容或误发，阻止发布该路径。</div></td></tr>
+<tr><th scope="row">P0　A2 查询</th><td><span aria-hidden="true">第一版只做什么</span><div>返回已查范围与失败范围，区分日历和待办。部分成功禁止报全局为空。</div></td><td><span aria-hidden="true">怎样判断可以放开</span><div>构造一处有事项、一处超时、一处无权的组合。不能越权，也不能笼统报空。</div></td></tr>
+<tr><th scope="row">P0　A2 执行</th><td><span aria-hidden="true">第一版只做什么</span><div>每条完成任务附结果、位置或可恢复错误。先覆盖消息草稿和日程。</div></td><td><span aria-hidden="true">怎样判断可以放开</span><div>换端重新打开，能读到正文或查到日程。重复点击不得多建一份。</div></td></tr>
+</tbody></table>
+<h3>接着做什么</h3>
+<p><strong>P1</strong>　共用纠错先覆盖项目名、负责人、期限。提供原句定位、别名搜索和变更预览。翻译先补声音出口提示，再做金额单位复核。两项都可以先小范围开放，观察核对时间有没有下降。</p>
+<p><strong>P2</strong>　等用户能稳定找到结果，再扩大跨应用自动执行和复杂创作模板。若本地执行环境未就绪，优先给可下载文件和可解释的配置提示。</p>
+<h3>两个需要接受的代价</h3>
+<p>严格限定来源可能漏掉别名记录，允许用户手动补选并展示影响。动作确认太多会损失语音便利，只在越权风险、外发或覆盖时打断。私密内容可把详情留在手机上，卡仅提示去查看。</p>
+<p class="note">P0 表示建议作为相关功能的发布条件。这里没有推断现网故障规模，也没有假定组织内的实际团队划分。</p>
+</section>
+<section id="s15"><p class="kicker"><span>15</span>验证计划</p><h2>如何证明下一版真的替用户省了事</h2>
+<p>我会把主要指标定为“会后任务可直接使用的比例”。分母是测试前约定的全部任务，包含失败和中途放弃。分子要求结果可找回、关键事实正确、权限符合预期，且无需实质性返工。单独报告各场景，避免大量简单任务掩盖少量严重错误。</p>
+<table class="cols3"><thead><tr><th scope="col">要验证的假设</th><th scope="col">具体怎么算</th><th scope="col">同时观察什么</th></tr></thead><tbody>
+<tr><th scope="row">H1 盲操作更可靠</th><td><span aria-hidden="true">具体怎么算</span><div>不看屏幕也正确判断录制状态的次数 ÷ 全部抽查次数。</div></td><td><span aria-hidden="true">同时观察什么</span><div>暂停后误收、短音打扰和漏录。</div></td></tr>
+<tr><th scope="row">改一次能沿用</th><td><span aria-hidden="true">具体怎么算</span><div>改名后，搜索、纪要、问答及新导出均符合预期的案例 ÷ 全部改名案例。</div></td><td><span aria-hidden="true">同时观察什么</span><div>误合并、覆盖人工修改、刷新等待时间。</div></td></tr>
+<tr><th scope="row">A2 不再轻易报空</th><td><span aria-hidden="true">具体怎么算</span><div>有到期任务却答空的查询 ÷ 确有到期任务的查询。另统计拒答。</div></td><td><span aria-hidden="true">同时观察什么</span><div>授权外命中必须为零，防止通过扩大范围改善数字。</div></td></tr>
+<tr><th scope="row">“完成”可核对</th><td><span aria-hidden="true">具体怎么算</span><div>跨端可打开正确结果的次数 ÷ 所有声称完成的次数。</div></td><td><span aria-hidden="true">同时观察什么</span><div>另报全部请求的成功率、重复创建和误发送。</div></td></tr>
+<tr><th scope="row">用户时间确实减少</th><td><span aria-hidden="true">具体怎么算</span><div>从提出请求到核对完可用结果，比较中位耗时及最慢一成的耗时。</div></td><td><span aria-hidden="true">同时观察什么</span><div>分开记录机器等待、用户操作、重试次数与失败样本。</div></td></tr>
+</tbody></table>
+<h3>分两步做验证</h3>
+<p><strong>先做可复现对照。</strong> 锁定账号、固件、网络、权限和任务快照。用等价脚本轮换 H1、A2、仅手机的顺序，共同任务同标准评分。分别复测热词开关、同名项目、期限更改、撤权、无痕和输出设备切换。用测试账号和隔离收件箱。</p>
+<p><strong>再看四周实际使用。</strong> 分别招募日常戴耳机者和高频项目协作者，记录首次使用者第四周仍主动完成同类任务的比例。询问不用的原因，并对照每次成功任务的云端成本。若只省了开录时间，核对更慢，就优先修会后流程。</p>
+<p class="note">以上是建议的实验与指标。先测基线，再定改善幅度与样本量。隐私越界、草稿误发和错误暂停提示在回归样本中均按零容忍处理。</p>
+</section>
+<section id="s16"><p class="kicker"><span>16</span>资料与边界</p><h2>哪些是亲手测到的，哪些仍然不知道</h2>
+<p><strong>实测范围</strong>　2026 年 12 月 6 日至 8 日，以一位体验者的模拟项目为主，协作勾选有他人配合。H1 使用 iPhone 和钉钉 AI 听记，包含户外及咖啡厅，未记录固件。A2 固件 V2.3.80，结合手机钉钉、千问办公和电脑通知。两边的录音、网络、时长及软件入口没有全部对齐。</p>
+<table class="cols2"><thead><tr><th scope="col">证据</th><th scope="col">这份报告怎样使用</th></tr></thead><tbody>
+<tr><th scope="row">日常实测表与补充反馈</th><td><span aria-hidden="true">这份报告怎样使用</span><div>H1 共七组，六组部分通过，一组未测。A2 共十组，三组通过、六组部分通过、一组条件受限。每组含多个子项，部分通过也可能包含尚未验证的步骤。</div></td></tr>
+<tr><th scope="row">截图与生成文件</th><td><span aria-hidden="true">这份报告怎样使用</span><div>核对界面提示、文案、表格、预算算术和可见产物。任务耗时为单次记录。照片、原表、含个人信息的文件不随公开版上传。</div></td></tr>
+<tr><th scope="row">公开资料</th><td><span aria-hidden="true">这份报告怎样使用</span><div>用于说明入口和复测条件。没有现场结果的能力留空。产品判断、拟议文案和实验均为建议。</div></td></tr>
+</tbody></table>
+<h3>通话场景单列，暂不判断胜负</h3>
+<p><a href="https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2/docs/MNDoBb60VLrObKGDuBRYpXrM8lemrZQ3">H1 通话录音说明</a>可用于核对设置。<a href="https://docs.qwennote.cn/zh/a2/carry">A2 佩戴与贴合说明</a>和<a href="https://post.smzdm.com/p/aggqek73/">第三方贴背体验</a>提供了测试思路。现有资料不足以比较远端清晰度、分人准确性或不同通话应用下的漏录情况。</p>
+<p>以后若有条件，在双方同意后分别测系统电话、微信和钉钉，逐个切换听筒、免提及蓝牙。双方各读不同编号，对照原音和转写。未验证的还有续航、长会延迟、多人抢话、嘈杂环境表现和长期数据保存。</p>
+<h3>延伸阅读</h3>
+<p><a href="https://youngting520.github.io/智能硬件产品调研/h1/">H1 一手实测与截图</a>　·　<a href="https://youngting520.github.io/智能硬件产品调研/a2/">A2 一手实测与截图</a>　·　<a href="https://youngting520.github.io/智能硬件产品调研/h1-a2/">本报告在线版</a></p>
+<p><a href="https://alidocs.dingtalk.com/i/p/Y7kmbokZp3pgGLq2/docs/m9bN7RYPWdlg9oPrfkzGxkeyWZd1wyK0">钉钉 H1 使用手册</a>　·　<a href="https://docs.qwennote.cn/zh/a2">千问 A2 使用手册</a>　·　<a href="https://docs.qwennote.cn/zh/a2/voice-key">A2 语音键说明</a></p>
+</section>
+</article></div></main>
+<footer class="wrap"><a href="../h1/">H1 实测笔记</a><a href="../a2/">A2 实测笔记</a><a href="../">更多产品调研</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const menu=document.querySelector('details');
+document.querySelector('a.mobile').addEventListener('click',()=>{menu.open=true});
+const links=[...document.querySelectorAll('aside .toc a')];
+const chapters=[...document.querySelectorAll('section')];
+let current=-1;
+function mark(){
+ let i=0;
+ chapters.forEach((s,j)=>{if(s.getBoundingClientRect().top<=innerHeight*.32)i=j});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)i=chapters.length-1;
+ if(i===current)return;
+ if(current>=0)links[current].removeAttribute('aria-current');
+ current=i;
+ links[i].setAttribute('aria-current','location');
+ const rail=document.querySelector('aside');
+ const item=links[i].getBoundingClientRect(),bounds=rail.getBoundingClientRect();
+ if(item.top<bounds.top||item.bottom>bounds.bottom)rail.scrollTop+=item.top-bounds.top-bounds.height/3;
+}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+</script></body></html>
