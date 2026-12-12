@@ -111,7 +111,7 @@
   <!-- Arrow ② Lateral Transfer between FDC A and B -->
   <line x1="440" y1="734" x2="492" y2="734" stroke="#F59E0B" stroke-width="3.5" marker-start="url(#arrAmberStart)" marker-end="url(#arrAmber)"/>
   <rect x="372" y="820" width="194" height="34" rx="17" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/>
-  <text x="469" y="843" text-anchor="middle" fill="#FCD34D" font-size="17" font-weight="700" class="sans">② 横向平级调拨救火</text>
+  <text x="469" y="843" text-anchor="middle" fill="#FCD34D" font-size="17" font-weight="700" class="sans">② 横向平级调拨协同</text>
   <line x1="466" y1="820" x2="466" y2="752" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4 4"/>
 
   <!-- Arrow FDC A -> Repair Shop -->
@@ -136,5 +136,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 01 / 08 · 多级仓网调度</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 01 / 11 · 多级仓网调度</text>
 </svg>

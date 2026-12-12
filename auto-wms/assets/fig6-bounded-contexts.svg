@@ -55,8 +55,8 @@
   <rect width="1080" height="1080" fill="url(#glowGreen)"/>
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
-  <rect x="56" y="46" width="290" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
-  <text x="201" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 第一招：战略划地盘</text>
+  <rect x="56" y="46" width="272" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="192" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 一：战略划分边界</text>
   <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">领域驱动设计：汽配 WMS 限界上下文地图</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Upstream External Systems -->
@@ -136,5 +136,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 06 / 08 · 限界上下文与防腐层</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 06 / 11 · 限界上下文与防腐层</text>
 </svg>

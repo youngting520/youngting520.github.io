@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="16%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowGreen)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="184" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="148" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">终篇 · 价值拆解</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="37" font-weight="800" class="sans" letter-spacing="0.3">AI 写代码时代：领域驱动设计的升维与降维</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Left Panel: Rising Core Value (Soul) -->
+  <rect x="56" y="176" width="474" height="632" rx="20" fill="#062E2B" stroke="#10B981" stroke-width="2.6"/>
+  <rect x="84" y="202" width="236" height="34" rx="8" fill="#059669"/>
+  <text x="202" y="225" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">灵魂升维 · AI 时代愈发关键</text>
+  <text x="84" y="276" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">人必须牢牢掌控的 5 件事</text>
+
+  <!-- 5 Rising Items -->
+  <rect x="84" y="302" width="418" height="82" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+  <text x="106" y="336" fill="#F8FAFC" font-size="21" font-weight="800" class="sans">① 统一业务语言</text>
+  <text x="106" y="366" fill="#94A3B8" font-size="16" class="sans">让人与 AI 对齐概念，不再鸡同鸭讲</text>
+  <rect x="412" y="320" width="72" height="32" rx="16" fill="#065F46" stroke="#34D399" stroke-width="1.2"/>
+  <text x="448" y="341" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="800" class="sans">很高</text>
+
+  <rect x="84" y="398" width="418" height="82" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+  <text x="106" y="432" fill="#F8FAFC" font-size="21" font-weight="800" class="sans">② 领域知识建模</text>
+  <text x="106" y="462" fill="#94A3B8" font-size="16" class="sans">把汽配仓网、批次、在途抽象成清晰模型</text>
+  <rect x="412" y="416" width="72" height="32" rx="16" fill="#065F46" stroke="#34D399" stroke-width="1.2"/>
+  <text x="448" y="437" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="800" class="sans">很高</text>
+
+  <rect x="84" y="494" width="418" height="82" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+  <text x="106" y="528" fill="#F8FAFC" font-size="21" font-weight="800" class="sans">③ 业务规则与约束</text>
+  <text x="106" y="558" fill="#94A3B8" font-size="16" class="sans">写清不可违背的红线与库存不变量</text>
+  <rect x="412" y="512" width="72" height="32" rx="16" fill="#065F46" stroke="#34D399" stroke-width="1.2"/>
+  <text x="448" y="533" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="800" class="sans">很高</text>
+
+  <rect x="84" y="590" width="418" height="82" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="106" y="624" fill="#F8FAFC" font-size="21" font-weight="800" class="sans">④ 业务边界划分</text>
+  <text x="106" y="654" fill="#94A3B8" font-size="16" class="sans">界定限界上下文与事实源，防 AI 写串</text>
+  <rect x="412" y="608" width="72" height="32" rx="16" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="448" y="629" text-anchor="middle" fill="#7DD3FC" font-size="15" font-weight="800" class="sans">高</text>
+
+  <rect x="84" y="686" width="418" height="82" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="106" y="720" fill="#F8FAFC" font-size="21" font-weight="800" class="sans">⑤ 领域事件梳理</text>
+  <text x="106" y="750" fill="#94A3B8" font-size="16" class="sans">理清跨仓、跨系统的核心因果触发链</text>
+  <rect x="412" y="704" width="72" height="32" rx="16" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="448" y="725" text-anchor="middle" fill="#7DD3FC" font-size="15" font-weight="800" class="sans">高</text>
+
+  <!-- Right Panel: De-emphasized Boilerplate (Shell) -->
+  <rect x="550" y="176" width="474" height="632" rx="20" fill="#141B2D" stroke="#64748B" stroke-width="2"/>
+  <rect x="578" y="202" width="236" height="34" rx="8" fill="#475569"/>
+  <text x="696" y="225" text-anchor="middle" fill="#F1F5F9" font-size="17" font-weight="800" class="sans">外壳降维 · 给 AI 自主空间</text>
+  <text x="578" y="276" fill="#CBD5E1" font-size="26" font-weight="800" class="sans">不必死磕的 4 类编码套路</text>
+
+  <!-- 4 Lower-Priority Items -->
+  <rect x="578" y="308" width="418" height="102" rx="12" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+  <text x="600" y="346" fill="#E2E8F0" font-size="21" font-weight="700" class="sans">聚合根的具体代码实现</text>
+  <text x="600" y="378" fill="#94A3B8" font-size="16" class="sans">无需人手写样板，可交给 AI 判断和实现</text>
+  <rect x="852" y="320" width="128" height="30" rx="15" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="916" y="340" text-anchor="middle" fill="#CBD5E1" font-size="14" font-weight="700" class="sans">交 AI 自主实现</text>
+
+  <rect x="578" y="428" width="418" height="102" rx="12" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+  <text x="600" y="466" fill="#E2E8F0" font-size="21" font-weight="700" class="sans">固定的四层架构模板</text>
+  <text x="600" y="498" fill="#94A3B8" font-size="16" class="sans">不必机械照搬传统分层，按复杂度灵活演进</text>
+  <rect x="880" y="440" width="100" height="30" rx="15" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="930" y="460" text-anchor="middle" fill="#CBD5E1" font-size="14" font-weight="700" class="sans">未必需要</text>
+
+  <rect x="578" y="548" width="418" height="102" rx="12" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+  <text x="600" y="586" fill="#E2E8F0" font-size="19" font-weight="700" class="sans">Repository / Factory 模式</text>
+  <text x="600" y="618" fill="#94A3B8" font-size="16" class="sans">视场景按需取用，不再为“形式完整”过度封装</text>
+  <rect x="880" y="560" width="100" height="30" rx="15" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="930" y="580" text-anchor="middle" fill="#CBD5E1" font-size="14" font-weight="700" class="sans">按需使用</text>
+
+  <rect x="578" y="668" width="418" height="102" rx="12" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+  <text x="600" y="706" fill="#E2E8F0" font-size="21" font-weight="700" class="sans">严格的工程目录规范</text>
+  <text x="600" y="738" fill="#94A3B8" font-size="16" class="sans">减少繁文缛节，面向对象 / 函数式 / 状态机均可</text>
+  <rect x="870" y="680" width="110" height="30" rx="15" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="925" y="700" text-anchor="middle" fill="#CBD5E1" font-size="14" font-weight="700" class="sans">优先级降低</text>
+
+  <!-- Bottom Core Insight Banner -->
+  <rect x="56" y="836" width="968" height="156" rx="18" fill="#0F2942" stroke="#38BDF8" stroke-width="2.4"/>
+  <text x="540" y="886" text-anchor="middle" fill="#38BDF8" font-size="20" font-weight="800" class="sans">AI 时代的核心定位转变</text>
+  <text x="540" y="932" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" class="sans">领域模型正在成为“人与 AI 之间的业务契约”</text>
+  <text x="540" y="968" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">人管清“做什么、绝不能错什么”；至于底层用什么编程范式实现，放手给 AI 更大自主空间</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × AI 时代的领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 10 / 11 · 领域模型成为业务契约</text>
+</svg>

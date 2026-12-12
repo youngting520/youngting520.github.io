@@ -55,8 +55,8 @@
   <rect width="1080" height="1080" fill="url(#glowGreen)"/>
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
-  <rect x="56" y="46" width="290" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
-  <text x="201" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 第二招：充血聚合根</text>
+  <rect x="56" y="46" width="254" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="183" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 二：充血聚合根</text>
   <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">代码对比：贫血写法 vs 充血聚合根</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- TOP CARD: Legacy Anemic Service -->
@@ -65,7 +65,7 @@
   <circle cx="88" cy="202" r="7" fill="#EF4444"/>
   <circle cx="112" cy="202" r="7" fill="#F59E0B"/>
   <circle cx="136" cy="202" r="7" fill="#475569"/>
-  <text x="164" y="209" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">✕ 传统贫血写法：规则散落，谁都能伸手乱改数</text>
+  <text x="164" y="209" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">✕ 传统贫血写法：校验散落各处，外部可直接改数</text>
 
   <!-- Legacy Code Lines -->
   <text x="86" y="274" fill="#8B949E" font-size="19" class="mono">1</text>
@@ -73,13 +73,13 @@
 
   <rect x="114" y="294" width="884" height="36" rx="6" fill="#EF4444" opacity="0.16"/>
   <text x="86" y="319" fill="#F87171" font-size="19" class="mono">2</text>
-  <text x="122" y="319" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">if</tspan> (inv.<tspan fill="#D2A8FF">getAvailableQty</tspan>() &gt;= qty) &#123; <tspan fill="#FCA5A5" class="sans" font-size="18">// 漏过期/召回/电瓶/幂等!</tspan></text>
+  <text x="122" y="319" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">if</tspan> (inv.<tspan fill="#D2A8FF">getAvailableQty</tspan>() &gt;= qty) &#123; <tspan fill="#FCA5A5" class="sans" font-size="18">// 易漏过期/召回/电瓶/幂等校验</tspan></text>
 
   <text x="86" y="364" fill="#8B949E" font-size="19" class="mono">3</text>
   <text x="154" y="364" fill="#E6EDF3" font-size="20" class="mono">inv.<tspan fill="#FCA5A5">setAvailableQty</tspan>(inv.getAvailableQty() - qty);</text>
 
   <text x="86" y="408" fill="#8B949E" font-size="19" class="mono">4</text>
-  <text x="154" y="408" fill="#E6EDF3" font-size="20" class="mono">mapper.<tspan fill="#D2A8FF">updateById</tspan>(inv); <tspan fill="#8B949E" class="sans" font-size="18">// 30处地方各写各的，漏改必崩</tspan></text>
+  <text x="154" y="408" fill="#E6EDF3" font-size="20" class="mono">mapper.<tspan fill="#D2A8FF">updateById</tspan>(inv); <tspan fill="#8B949E" class="sans" font-size="18">// 散落在几十处，漏改极易出事故</tspan></text>
 
   <text x="86" y="442" fill="#8B949E" font-size="19" class="mono">5</text>
   <text x="122" y="442" fill="#E6EDF3" font-size="20" class="mono">&#125;</text>
@@ -137,5 +137,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 07 / 08 · 代码级架构对比</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 07 / 11 · 代码级架构对比</text>
 </svg>

@@ -124,13 +124,13 @@
   <text x="888" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">修理厂尚未签收</text>
 
   <!-- 3 Value Pillars -->
-  <text x="86" y="796" fill="#FDE68A" font-size="20" font-weight="800" class="sans">管好在途库存的三大硬核价值：</text>
+  <text x="86" y="796" fill="#FDE68A" font-size="20" font-weight="800" class="sans">管好在途库存的三大核心价值：</text>
 
   <rect x="86" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
   <text x="108" y="852" fill="#38BDF8" font-size="20" font-weight="800" class="sans">防重复补货</text>
   <text x="108" y="886" fill="#CBD5E1" font-size="17" class="sans">架上剩 10 桶、在途 40 桶</text>
-  <text x="108" y="914" fill="#CBD5E1" font-size="17" class="sans">补货算清在途，避免爆仓</text>
-  <text x="108" y="942" fill="#64748B" font-size="16" class="sans">彻底告别资金白白压死</text>
+  <text x="108" y="914" fill="#CBD5E1" font-size="17" class="sans">补货算清在途，避免超量</text>
+  <text x="108" y="942" fill="#64748B" font-size="16" class="sans">减少无效积压与资金占用</text>
 
   <rect x="397" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
   <text x="419" y="852" fill="#34D399" font-size="20" font-weight="800" class="sans">支撑在途可售越库</text>
@@ -146,5 +146,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 03 / 08 · 双账协同与在途管理</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 03 / 11 · 双账协同与在途管理</text>
 </svg>

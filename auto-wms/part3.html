@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>下篇｜架构破局！用领域驱动设计重塑百万 SKU 汽配 WMS · youngting520</title>
-  <meta name="description" content="用通俗生动的方式拆解领域驱动设计在汽配后市场 WMS 中的四招实战破局：限界上下文与防腐层、充血聚合根与代码对比、本地消息表与准实时对账自愈、可插拔领域策略抽象。">
+  <title>下篇｜引入领域驱动设计，如何重构百万 SKU 汽配 WMS？ · youngting520</title>
+  <meta name="description" content="系统拆解领域驱动设计在汽配后市场 WMS 中的四项核心实践：限界上下文与防腐层、充血聚合根与代码对比、本地消息表与准实时对账自愈、可插拔领域策略抽象。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -23,48 +23,49 @@
     </header>
 
     <nav class="series-bar" aria-label="系列导航">
-      <span class="series-bar-label">汽配 WMS 三部曲：</span>
-      <a class="series-pill" href="index.html">总览与 8 张配图</a>
-      <a class="series-pill" href="part1.html">上篇 · 三级仓网与五大功能</a>
-      <a class="series-pill" href="part2.html">中篇 · 传统架构五大深坑</a>
-      <a class="series-pill active" href="part3.html" aria-current="page">下篇 · 领域驱动设计破局</a>
+      <span class="series-bar-label">汽配 WMS 四部曲：</span>
+      <a class="series-pill" href="index.html">总览与 11 张配图</a>
+      <a class="series-pill" href="part1.html">上篇 · 仓网与五大功能</a>
+      <a class="series-pill" href="part2.html">中篇 · 传统架构五个问题</a>
+      <a class="series-pill active" href="part3.html" aria-current="page">下篇 · 领域驱动设计实践</a>
+      <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
     </nav>
 
     <main class="content-grid">
       <article class="heti">
         <header>
-          <span class="ep-badge">下篇 · 架构破局篇（含 3 张核心图 + 代码对比）</span>
-          <h1 class="post-title">架构破局！用领域驱动设计重塑百万 SKU 汽配 WMS</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/3） · 预计阅读 / 口播 6~7 分钟</p>
+          <span class="ep-badge">下篇 · 领域驱动设计实践篇（含 3 张核心图 + 代码对比）</span>
+          <h1 class="post-title">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</h1>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/4） · 预计阅读 / 口播 6~7 分钟</p>
         </header>
 
         <details class="compact">
           <summary>本篇目录</summary>
           <nav aria-label="文章目录">
-            <a href="#what-is-ddd">开场：撕掉神秘包装，什么是领域驱动设计？</a>
-            <a href="#move-1">第一招：限界上下文 + 通用语言 + 防腐层</a>
-            <a href="#move-2">第二招：充血模型 + 聚合根 + 值对象（含代码对比）</a>
-            <a href="#move-3">第三招：领域事件 + 可靠投递与自动对账兜底</a>
-            <a href="#move-4">第四招：领域服务与策略抽象</a>
+            <a href="#what-is-ddd">开场：抛开术语包装，什么是领域驱动设计？</a>
+            <a href="#move-1">一、限界上下文 + 通用语言 + 防腐层</a>
+            <a href="#move-2">二、充血模型 + 聚合根 + 值对象（含代码对比）</a>
+            <a href="#move-3">三、领域事件 + 可靠投递与自动对账兜底</a>
+            <a href="#move-4">四、领域服务与策略抽象</a>
             <a href="#summary-table">全景对照：传统架构 vs 领域驱动设计</a>
-            <a href="#conclusion">结语：不是银弹，但是复杂汽配仓网的“超级引擎”</a>
+            <a href="#conclusion">结语：不是银弹，但是复杂仓网的可靠工程底座</a>
           </nav>
         </details>
 
         <div id="post-content">
           <div class="lead-box" id="what-is-ddd">
-            <p>很多人一听<strong>领域驱动设计</strong>，脑子里立刻浮现出厚厚的理论书和一堆晦涩的学院派名词。其实把包装撕掉，它的本质特别朴素：<strong>它不是某套框架，而是一套“让代码结构直接长成真实业务样子”的工程方法论。</strong></p>
-            <p>如果说没有引入领域驱动设计的汽配 WMS，像一个<strong>“没有隔断的汽配城大通铺”</strong>——收货的、发干线车的、盘点的、算总账的全挤在一张大桌子上互相绊脚；那引入之后，就是把它改造成<strong>“分工明确、各守边界的现代化汽车总装车间”</strong>。</p>
-            <p>它的动作其实就两步：<strong>先划地盘（战略设计），再立规矩（战术设计）</strong>。</p>
+            <p>很多人一听<strong>领域驱动设计</strong>，脑子里立刻浮现出厚厚的理论书和一堆晦涩的学院派名词。其实抛开复杂的术语包装，它的本质非常朴素：<strong>它不是某套框架，而是一套“让代码结构直接贴合真实业务世界”的工程方法论。</strong></p>
+            <p>如果说没有引入领域驱动设计的汽配 WMS，像一个<strong>“没有隔断的汽配城大通铺”</strong>——收货的、发干线车的、盘点的、算总账的全挤在一张大桌子上互相牵绊；那引入之后，就是把它改造成<strong>“分工明确、各守边界的现代化汽车总装车间”</strong>。</p>
+            <p>它的核心思路其实就两步：<strong>先划边界（战略设计），再立规矩（战术设计）</strong>。</p>
           </div>
 
           <hr>
 
-          <h2 id="move-1" tabindex="-1">第一招：限界上下文 + 通用语言 + 防腐层</h2>
+          <h2 id="move-1" tabindex="-1">一、限界上下文 + 通用语言 + 防腐层</h2>
 
           <div class="callout tip">
-            <div class="callout-title">专治：概念混战、业务账与实物账搅成一锅粥</div>
-            <p>别急着建表写代码，先把庞大的汽配供应链按业务语义划好边界，明确每一个地盘的职责和唯一事实源。</p>
+            <div class="callout-title">核心解决：概念混战、业务账与实物账耦合在一起</div>
+            <p>别急着建表写代码，先把庞大的汽配供应链按业务语义划好边界，明确每一个模块的职责和唯一事实源。</p>
           </div>
 
           <figure class="diagram-card">
@@ -93,11 +94,11 @@
 
           <hr>
 
-          <h2 id="move-2" tabindex="-1">第二招：充血模型 + 聚合根 + 值对象（附代码对比）</h2>
+          <h2 id="move-2" tabindex="-1">二、充血模型 + 聚合根 + 值对象（附代码对比）</h2>
 
           <div class="callout tip">
-            <div class="callout-title">专治：8000 行面条 Service、幽灵库存、僵尸在途、重复扣减、过期件误发</div>
-            <p>把原本散落各处的业务规则，装回到领域对象自己身上；并用<strong>聚合（Aggregate）</strong>罩上一层“防弹玻璃”，外部想改内部数据，<strong>必须走聚合根（Aggregate Root）这一扇唯一大门</strong>。</p>
+            <div class="callout-title">核心解决：8000 行上帝 Service、幽灵库存、僵尸在途、重复扣减与过期件误发</div>
+            <p>把原本散落各处的业务规则，装回到领域对象自己身上；并用<strong>聚合（Aggregate）</strong>划出清晰的保护边界，外部想改内部数据，<strong>必须走聚合根（Aggregate Root）这一扇唯一大门</strong>。</p>
           </div>
 
           <figure class="diagram-card">
@@ -147,10 +148,10 @@
 
           <hr>
 
-          <h2 id="move-3" tabindex="-1">第三招：领域事件 + 可靠投递与自动对账兜底</h2>
+          <h2 id="move-3" tabindex="-1">三、领域事件 + 可靠投递与自动对账兜底</h2>
 
           <div class="callout tip">
-            <div class="callout-title">专治：大事务强耦合、服务挂了丢同步、实物账与业务账劈叉无人知</div>
+            <div class="callout-title">核心解决：大事务强耦合、服务宕机漏同步、实物账与业务账偏差无人察觉</div>
             <p>真实汽配仓网本来就是一场环环相扣的接力赛：先用领域事件解耦业务链条，再用三道生产级工程防线死守双账最终一致。</p>
           </div>
 
@@ -184,7 +185,7 @@
 
           <hr>
 
-          <h2 id="move-4" tabindex="-1">第四招：领域服务与策略抽象</h2>
+          <h2 id="move-4" tabindex="-1">四、领域服务与策略抽象</h2>
 
           <p>把汽配 WMS 里最体现“大脑智慧”又最爱变化的多对象协同算法，全部抽离成可插拔的<strong>领域服务（Domain Service）与策略插件</strong>：</p>
           <ul>
@@ -237,27 +238,27 @@
 
           <hr>
 
-          <h2 id="conclusion" tabindex="-1">结语：领域驱动设计不是银弹，但它是复杂汽配仓网的“超级引擎”</h2>
+          <h2 id="conclusion" tabindex="-1">结语：领域驱动设计不是银弹，但是复杂汽配仓网的可靠底座</h2>
 
           <p>最后说一句实在话：<strong>领域驱动设计从来不是银弹（No Silver Bullet）。</strong></p>
 
-          <p>如果只是汽配城里一间几十平米、老板拿手写单出货的夫妻档口，用简单进销存或普通 CRUD 系统反而省钱高效——杀鸡真不用牛刀。</p>
+          <p>如果只是汽配城里一间几十平米、老板拿手写单出货的小门店，用简单进销存或普通 CRUD 系统反而更省成本、交付更快——确实没必要过度设计。</p>
 
-          <p>但当你面对的是<strong>百万级 SKU、覆盖全国“中心仓—区域仓—前置仓”三级仓网、既要守住实物与业务双账绝对精准、管死高速路上奔跑的巨额在途库存与精细批次效期，又要靠 PDA 扫码、智能库位推荐和不停业盘点去跟修理厂举升机抢 30 分钟时效</strong>的现代汽配后市场供应链时，领域驱动设计的价值就是决定性的。它把原本只藏在资深仓管和老架构师脑子里的“隐性行业暗规则”，沉淀成了清晰、严谨、可持续演进的代码资产。</p>
+          <p>但当你面对的是<strong>百万级 SKU、覆盖全国“中心仓—区域仓—前置仓”三级仓网、既要守住实物与业务双账精准、管清高速路上奔跑的巨额在途库存与精细批次效期，又要靠 PDA 扫码、智能库位推荐和不停业盘点去跟修理厂举升机抢 30 分钟时效</strong>的现代汽配后市场供应链时，领域驱动设计的价值就是决定性的。它把原本只藏在资深仓管和老架构师脑子里的隐性行业规则，沉淀成了清晰、严谨、可持续演进的工程资产。</p>
 
           <blockquote>
-            <p><strong>好的系统架构，就像一台调校极佳的汽车发动机：平时平稳安静，但无论业务是急加速扩张全车件，还是面对高峰期排山倒海的急修订单，它都能动力澎湃、严丝合缝。而领域驱动设计，正是帮我们造出这台“汽配供应链超级引擎”的精密图纸。</strong></p>
+            <p><strong>好的系统架构，就像一台调校精准的汽车发动机：平时平稳安静，但无论业务加速扩张全车件，还是面对高峰期密集的急修订单，依然能动力充沛、严丝合缝。而领域驱动设计，正是帮我们画出这张精密图纸的工程方法。</strong></p>
           </blockquote>
         </div>
 
         <nav class="ep-pager" aria-label="上下篇切换">
           <a class="prev" href="part2.html">
             <span class="dir">← 回到中篇</span>
-            <span class="ep-t">血泪史！不做领域驱动设计，汽配 WMS 必踩的 5 个深坑</span>
+            <span class="ep-t">不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？</span>
           </a>
-          <a class="next" href="index.html">
-            <span class="dir">浏览全部 8 张高清配图 →</span>
-            <span class="ep-t">返回系列总览与 1080×1080 视频号配图素材库</span>
+          <a class="next" href="part4.html">
+            <span class="dir">继续阅读终篇（AI 时代再思考）→</span>
+            <span class="ep-t">当代码被 AI 接管，领域驱动设计还有多少价值？</span>
           </a>
         </nav>
       </article>

@@ -55,9 +55,9 @@
   <rect width="1080" height="1080" fill="url(#glowRed)"/>
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
-  <rect x="56" y="46" width="200" height="34" rx="17" fill="#450A0A" stroke="#F87171" stroke-width="1.2"/>
-  <text x="156" y="69" text-anchor="middle" fill="#F87171" font-size="16" font-weight="700" class="sans">中篇 · 痛点警示</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">没有领域驱动设计：传统架构 5 大翻车现场</text>
+  <rect x="56" y="46" width="236" height="34" rx="17" fill="#450A0A" stroke="#F87171" stroke-width="1.2"/>
+  <text x="174" y="69" text-anchor="middle" fill="#F87171" font-size="16" font-weight="700" class="sans">中篇 · 典型架构隐患</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">没有领域驱动设计：传统架构的 5 个典型问题</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Zone 1: Spaghetti 8000-line God Service + Concept Chaos -->
   <rect x="56" y="176" width="968" height="232" rx="18" fill="#1F1218" stroke="#EF4444" stroke-width="2.2"/>
@@ -106,28 +106,28 @@
   <!-- Zone 3: Physical vs Business Split Brain + Big Ball of Mud -->
   <rect x="56" y="658" width="968" height="332" rx="18" fill="#2A0B10" stroke="#EF4444" stroke-width="2.6"/>
   <rect x="84" y="684" width="160" height="32" rx="8" fill="#DC2626"/>
-  <text x="164" y="706" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">最痛生产噩梦</text>
-  <text x="262" y="709" fill="#FFFFFF" font-size="25" font-weight="800" class="sans">④ 实物账 vs 业务账频频劈叉（半夜修数据）</text>
+  <text x="164" y="706" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">高频生产隐患</text>
+  <text x="262" y="709" fill="#FFFFFF" font-size="25" font-weight="800" class="sans">④ 实物库存与业务总库存不一致（人工修账）</text>
 
   <!-- Failure Strip A -->
   <rect x="84" y="736" width="912" height="72" rx="12" fill="#0F172A" stroke="#EF4444" stroke-width="1.8"/>
   <rect x="100" y="752" width="150" height="40" rx="8" fill="#7F1D1D"/>
   <text x="175" y="778" text-anchor="middle" fill="#FEE2E2" font-size="18" font-weight="800" class="sans">服务突然宕机</text>
-  <text x="270" y="778" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">WMS 扣完实物货已发走 → 发 MQ 前挂掉 →</text>
-  <text x="688" y="778" fill="#F87171" font-size="20" font-weight="800" class="sans">业务账虚高超卖！</text>
+  <text x="270" y="778" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">WMS 扣完实物货已发走 → 发 MQ 前中断 →</text>
+  <text x="684" y="778" fill="#F87171" font-size="20" font-weight="800" class="sans">业务账虚高引发超卖</text>
 
   <!-- Failure Strip B -->
   <rect x="84" y="822" width="912" height="72" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
   <rect x="100" y="838" width="150" height="40" rx="8" fill="#78350F"/>
   <text x="175" y="864" text-anchor="middle" fill="#FEF3C7" font-size="18" font-weight="800" class="sans">消息重复消费</text>
-  <text x="270" y="864" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">MQ 抖动投递 2 次 → 消费端无严格幂等 →</text>
-  <text x="688" y="864" fill="#FBBF24" font-size="20" font-weight="800" class="sans">连扣两遍库存蒸发！</text>
+  <text x="270" y="864" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">MQ 抖动投递 2 次 → 消费端未做幂等 →</text>
+  <text x="684" y="864" fill="#FBBF24" font-size="20" font-weight="800" class="sans">连扣两遍致库存虚减</text>
 
   <!-- Bottom Mud Bar -->
   <rect x="84" y="910" width="912" height="58" rx="12" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
-  <text x="540" y="946" text-anchor="middle" fill="#CBD5E1" font-size="19" font-weight="700" class="sans">⑤ 叠加换季库位、多品类效期、全车件与新能源扩张 → 大事务狂堆 if-else，彻底僵化成“大泥球”</text>
+  <text x="540" y="946" text-anchor="middle" fill="#CBD5E1" font-size="19" font-weight="700" class="sans">⑤ 叠加换季库位、多品类效期、全车件与新能源扩张 → 大事务不断叠 if-else，演变成“大泥球”</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 05 / 08 · 传统 CRUD 痛点全景</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 05 / 11 · 传统架构典型隐患</text>
 </svg>

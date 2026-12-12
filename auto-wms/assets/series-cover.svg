@@ -55,30 +55,35 @@
   <rect width="1921" height="819" fill="url(#glowBlue)"/>
   <rect width="1921" height="819" fill="url(#glowGreen)"/>
   <!-- Left Editorial Typography -->
-  <rect x="104" y="102" width="460" height="46" rx="23" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
-  <text x="334" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度三部曲 · 含 8 张矢量图</text>
+  <rect x="104" y="102" width="474" height="46" rx="23" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+  <text x="341" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度四部曲 · 含 11 张矢量图</text>
 
-  <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">跟举升机抢时间的</text>
-  <text x="104" y="336" fill="#38BDF8" font-size="68" font-weight="900" class="sans" letter-spacing="1">“超级引擎”</text>
+  <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">跟举升机抢时间</text>
+  <text x="104" y="336" fill="#38BDF8" font-size="62" font-weight="900" class="sans" letter-spacing="0.5">汽配后市场 WMS 架构</text>
 
-  <text x="104" y="424" fill="#CBD5E1" font-size="31" font-weight="600" class="sans">百万 SKU 汽配后市场 WMS 实战：三级仓网调度、</text>
-  <text x="104" y="472" fill="#CBD5E1" font-size="31" font-weight="600" class="sans">双层库存与在途治理，以及领域驱动设计破局之路</text>
+  <text x="104" y="424" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">百万 SKU 三级仓网调度、双层库存与在途治理，</text>
+  <text x="104" y="472" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">以及领域驱动设计在传统与 AI 时代的架构演进</text>
 
-  <!-- Bottom 3 Episode Pills -->
-  <rect x="104" y="556" width="278" height="128" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
-  <text x="130" y="598" fill="#7DD3FC" font-size="20" font-weight="800" class="sans">上篇 · 业务与仓网</text>
-  <text x="130" y="636" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">三级仓网与五大功能</text>
-  <text x="130" y="666" fill="#94A3B8" font-size="18" class="sans">PDA · 库位 · 在途 · 效期</text>
+  <!-- Bottom 4 Episode Pills -->
+  <rect x="104" y="556" width="212" height="128" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
+  <text x="124" y="596" fill="#7DD3FC" font-size="18" font-weight="800" class="sans">上篇 · 业务仓网</text>
+  <text x="124" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">三级仓网核心功能</text>
+  <text x="124" y="662" fill="#94A3B8" font-size="15" class="sans">PDA · 库位 · 在途 · 效期</text>
 
-  <rect x="404" y="556" width="278" height="128" rx="16" fill="#2A0B10" stroke="#EF4444" stroke-width="2"/>
-  <text x="430" y="598" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">中篇 · 血泪踩坑</text>
-  <text x="430" y="636" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">传统架构五大深坑</text>
-  <text x="430" y="666" fill="#94A3B8" font-size="18" class="sans">上帝类 · 幽灵 · 双账劈叉</text>
+  <rect x="330" y="556" width="212" height="128" rx="16" fill="#2A0B10" stroke="#EF4444" stroke-width="2"/>
+  <text x="350" y="596" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">中篇 · 架构隐患</text>
+  <text x="350" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">传统架构五个问题</text>
+  <text x="350" y="662" fill="#94A3B8" font-size="15" class="sans">上帝类 · 幽灵 · 双账偏差</text>
 
-  <rect x="704" y="556" width="278" height="128" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
-  <text x="730" y="598" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">下篇 · 架构破局</text>
-  <text x="730" y="636" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">领域驱动设计四招</text>
-  <text x="730" y="666" fill="#94A3B8" font-size="18" class="sans">聚合根 · 代码 · 对账自愈</text>
+  <rect x="556" y="556" width="212" height="128" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+  <text x="576" y="596" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">下篇 · 领域重构</text>
+  <text x="576" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">领域驱动设计实践</text>
+  <text x="576" y="662" fill="#94A3B8" font-size="15" class="sans">聚合根 · 代码 · 对账自愈</text>
+
+  <rect x="782" y="556" width="212" height="128" rx="16" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
+  <text x="802" y="596" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">终篇 · AI 时代</text>
+  <text x="802" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">还有多少长期价值</text>
+  <text x="802" y="662" fill="#94A3B8" font-size="15" class="sans">业务契约 · 7 大资产</text>
 
   <!-- Right Mini Visual Blueprint Card -->
   <rect x="1064" y="96" width="756" height="626" rx="24" fill="#0F172A" stroke="#334155" stroke-width="2"/>
@@ -121,7 +126,7 @@
   <text x="1447" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">实物 · 业务 · 在途</text>
 
   <rect x="1574" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="1677" y="628" text-anchor="middle" fill="#34D399" font-size="30" font-weight="900" class="sans">8 张配图</text>
+  <text x="1677" y="628" text-anchor="middle" fill="#34D399" font-size="30" font-weight="900" class="sans">11 张配图</text>
   <text x="1677" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">1080×1080 可下载</text>
 
 </svg>

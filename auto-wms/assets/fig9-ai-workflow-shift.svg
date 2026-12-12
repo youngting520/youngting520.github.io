@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="16%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowBlue)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="210" height="34" rx="17" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="161" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">终篇 · 研发范式跃迁</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="37" font-weight="800" class="sans" letter-spacing="0.3">从“读代码建立信任”到“定规则 + 验结果”</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Left Column: Past Workflow -->
+  <rect x="56" y="174" width="440" height="476" rx="18" fill="#131B2E" stroke="#475569" stroke-width="2"/>
+  <rect x="82" y="196" width="210" height="32" rx="8" fill="#334155"/>
+  <text x="187" y="218" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="800" class="sans">过去：靠人读代码建立信任</text>
+
+  <rect x="86" y="246" width="380" height="52" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.3"/>
+  <text x="276" y="279" text-anchor="middle" fill="#CBD5E1" font-size="19" font-weight="700" class="sans">1. 人提出业务需求</text>
+  <line x1="276" y1="298" x2="276" y2="322" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrSlate)"/>
+
+  <rect x="86" y="328" width="380" height="52" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.3"/>
+  <text x="276" y="361" text-anchor="middle" fill="#CBD5E1" font-size="19" font-weight="700" class="sans">2. 人设计系统架构</text>
+  <line x1="276" y1="380" x2="276" y2="404" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrSlate)"/>
+
+  <rect x="86" y="410" width="380" height="52" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.3"/>
+  <text x="276" y="443" text-anchor="middle" fill="#CBD5E1" font-size="19" font-weight="700" class="sans">3. 人手写业务代码</text>
+  <line x1="276" y1="462" x2="276" y2="486" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrSlate)"/>
+
+  <rect x="86" y="492" width="380" height="52" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="276" y="525" text-anchor="middle" fill="#FDE68A" font-size="19" font-weight="700" class="sans">4. 人逐行 Code Review</text>
+  <line x1="276" y1="544" x2="276" y2="568" stroke="#64748B" stroke-width="2.2" marker-end="url(#arrSlate)"/>
+
+  <rect x="86" y="574" width="380" height="52" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.3"/>
+  <text x="276" y="607" text-anchor="middle" fill="#CBD5E1" font-size="19" font-weight="700" class="sans">5. 人手工测试与功能验收</text>
+
+  <!-- Center Transition Arrow -->
+  <line x1="504" y1="412" x2="546" y2="412" stroke="#38BDF8" stroke-width="4" marker-end="url(#arrBlue)"/>
+
+  <!-- Right Column: AI Era Workflow -->
+  <rect x="556" y="174" width="468" height="476" rx="18" fill="#062825" stroke="#10B981" stroke-width="2.4"/>
+  <rect x="582" y="196" width="296" height="32" rx="8" fill="#059669"/>
+  <text x="730" y="218" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">未来：靠可验证规则 + 评测建立信任</text>
+
+  <rect x="584" y="242" width="412" height="48" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>
+  <text x="790" y="272" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" class="sans">1. 人定义业务目标、规则与不可破约束</text>
+  <line x1="790" y1="290" x2="790" y2="306" stroke="#34D399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="584" y="310" width="412" height="44" rx="10" fill="#0F2942" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="790" y="338" text-anchor="middle" fill="#BAE6FD" font-size="18" font-weight="700" class="sans">2. AI 设计架构并生成实现代码</text>
+  <line x1="790" y1="354" x2="790" y2="370" stroke="#34D399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="584" y="374" width="412" height="44" rx="10" fill="#0F2942" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="790" y="402" text-anchor="middle" fill="#BAE6FD" font-size="18" font-weight="700" class="sans">3. 自动化测试 · 静态检查 · 运行验证</text>
+  <line x1="790" y1="418" x2="790" y2="434" stroke="#34D399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="584" y="438" width="412" height="44" rx="10" fill="#0F2942" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="790" y="466" text-anchor="middle" fill="#BAE6FD" font-size="18" font-weight="700" class="sans">4. AI 辅助审查、定位与自动修复</text>
+  <line x1="790" y1="482" x2="790" y2="498" stroke="#34D399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="584" y="502" width="412" height="48" rx="10" fill="#451A03" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="790" y="532" text-anchor="middle" fill="#FEF3C7" font-size="18" font-weight="800" class="sans">5. 人重点审查高风险决策并验收结果</text>
+  <line x1="790" y1="550" x2="790" y2="566" stroke="#34D399" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="584" y="570" width="412" height="56" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+  <text x="790" y="604" text-anchor="middle" fill="#A7F3D0" font-size="18" font-weight="800" class="sans">6. 生产环境持续监控、对账与反馈闭环</text>
+
+  <!-- Bottom Block: 4 Ultimate Questions -->
+  <rect x="56" y="676" width="968" height="316" rx="20" fill="#171E35" stroke="#818CF8" stroke-width="2.4"/>
+  <rect x="84" y="700" width="246" height="32" rx="8" fill="#4F46E5"/>
+  <text x="207" y="722" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">点几个按钮验收远远不够</text>
+  <text x="348" y="724" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">未来开发者必须答清的 4 个终极问题</text>
+
+  <rect x="84" y="752" width="444" height="98" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="108" y="790" fill="#38BDF8" font-size="21" font-weight="800" class="sans">① 系统应该做什么？</text>
+  <text x="108" y="826" fill="#CBD5E1" font-size="17" class="sans">清晰界定业务边界、核心流转与成功标准</text>
+
+  <rect x="552" y="752" width="444" height="98" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="576" y="790" fill="#F87171" font-size="21" font-weight="800" class="sans">② 什么情况下绝对不能出错？</text>
+  <text x="576" y="826" fill="#CBD5E1" font-size="17" class="sans">划死库存、资金、效期、召回等硬性红线</text>
+
+  <rect x="84" y="868" width="444" height="98" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
+  <text x="108" y="906" fill="#34D399" font-size="21" font-weight="800" class="sans">③ 如何证明 AI 生成的系统达标？</text>
+  <text x="108" y="942" fill="#CBD5E1" font-size="17" class="sans">不靠肉眼扫代码，靠自动化评测与对抗压测</text>
+
+  <rect x="552" y="868" width="444" height="98" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="576" y="906" fill="#FBBF24" font-size="21" font-weight="800" class="sans">④ 出问题如何发现、定位和恢复？</text>
+  <text x="576" y="942" fill="#CBD5E1" font-size="17" class="sans">建好可观测监控、准实时对账与应急冲正</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × AI 时代的领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 09 / 11 · AI 研发流程变革</text>
+</svg>

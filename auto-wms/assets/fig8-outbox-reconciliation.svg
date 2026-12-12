@@ -55,8 +55,8 @@
   <rect width="1080" height="1080" fill="url(#glowGreen)"/>
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
-  <rect x="56" y="46" width="326" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
-  <text x="219" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 第三招：生产级容错闭环</text>
+  <rect x="56" y="46" width="290" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="201" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 三：可靠事件与对账</text>
   <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">可靠领域事件与自动对账自愈架构</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Step 1: Local DB Transaction (Outbox) -->
@@ -139,5 +139,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 08 / 08 · 终治双账劈叉</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 08 / 11 · 双账最终一致闭环</text>
 </svg>

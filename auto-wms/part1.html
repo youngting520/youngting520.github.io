@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>上篇｜揭秘汽配“30 分钟极速达”：三级仓网与 WMS 五大硬核功能 · youngting520</title>
+  <title>上篇｜汽配“30 分钟极速达”背后：三级仓网与 WMS 五大核心功能 · youngting520</title>
   <meta name="description" content="深度拆解百万 SKU 汽配后市场供应链：中心仓、区域仓、前置仓三级仓网与三条调度动脉，以及 PDA 扫码入库、智能库位推荐、双层库存与在途账本、效期批次召回、不停业盘点与双轨出库。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
@@ -23,19 +23,20 @@
     </header>
 
     <nav class="series-bar" aria-label="系列导航">
-      <span class="series-bar-label">汽配 WMS 三部曲：</span>
-      <a class="series-pill" href="index.html">总览与 8 张配图</a>
-      <a class="series-pill active" href="part1.html" aria-current="page">上篇 · 三级仓网与五大功能</a>
-      <a class="series-pill" href="part2.html">中篇 · 传统架构五大深坑</a>
-      <a class="series-pill" href="part3.html">下篇 · 领域驱动设计破局</a>
+      <span class="series-bar-label">汽配 WMS 四部曲：</span>
+      <a class="series-pill" href="index.html">总览与 11 张配图</a>
+      <a class="series-pill active" href="part1.html" aria-current="page">上篇 · 仓网与五大功能</a>
+      <a class="series-pill" href="part2.html">中篇 · 传统架构五个问题</a>
+      <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
+      <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
     </nav>
 
     <main class="content-grid">
       <article class="heti">
         <header>
           <span class="ep-badge blue">上篇 · 业务与仓网篇（含 4 张高清架构图）</span>
-          <h1 class="post-title">揭秘汽配“30 分钟极速达”：三级仓网与 WMS 五大硬核功能</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（1/3） · 预计阅读 / 口播 7~8 分钟</p>
+          <h1 class="post-title">汽配“30 分钟极速达”背后：三级仓网与 WMS 五大核心功能</h1>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（1/4） · 预计阅读 / 口播 7~8 分钟</p>
         </header>
 
         <details class="compact">
@@ -57,7 +58,7 @@
             <p>师傅掏出手机，拍下这台车的 <strong>VIN 码（车架号）</strong>，在汽配采购端下了一单。<strong>30 分钟后</strong>，一名配送员骑着电动车冲进修理厂，把完全匹配这台车的机油、机滤、刹车片和防冻液稳稳交到师傅手里。</p>
           </div>
 
-          <p>大家平时习惯了电商的“次日达”，但在<strong>汽配后市场</strong>，次日达是不及格的。车架在举升机上占着工位，配件晚到一小时，修理厂就少修一台车，车主分分钟要发火。行业里卷的是 <strong>“30 分钟极速达”</strong>。</p>
+          <p>大家平时习惯了电商的“次日达”，但在<strong>汽配后市场</strong>，次日达是不及格的。车架在举升机上占着工位，配件晚到一小时，修理厂就少修一台车，车主也很难接受。行业普遍追求的是 <strong>“30 分钟极速达”</strong>。</p>
 
           <p>可问题来了：中国路面上跑着几十万种车型配置，配件 <strong>SKU</strong> 动辄<strong>几十万甚至上百万</strong>——小的像几克的传感器，大的像 1.8 米长的保险杠和挡风玻璃，重的像 20 公斤的铅酸蓄电池，还有易燃易渗漏的机油桶。没有哪家仓库能把一百万种零件全塞在修理厂门口。</p>
 
@@ -126,7 +127,7 @@
 
           <h2 id="core-inbound" tabindex="-1">二、核心功能 1：PDA 扫码入库与智能库位推荐</h2>
 
-          <p>站在这张多级仓网上，汽配 WMS 每天到底在管哪五件硬核大事？第一关就是入库验货与智能上架。</p>
+          <p>站在这张多级仓网上，汽配 WMS 每天核心要管好哪五件事？第一关就是入库验货与智能上架。</p>
 
           <p>货车到了月台，收货员掏出 <strong>PDA 手持扫码枪</strong>，先扫一下 <strong>ASN（预到货通知）</strong> 单号调出待收任务，全流程用 <strong>PDA 扫码入库</strong>，彻底告别纸笔手抄和人工录单。</p>
 
@@ -145,7 +146,7 @@
 
           <h3>1. PDA 扫码核数：实收 vs 应收，把住账实第一闸门</h3>
           <ul>
-            <li><strong>收少了（短收）</strong>：收货员逐箱、逐件扫码清点，PDA 实时累加实收数并硬碰 ASN 预期到货数。一旦发现实收少于应收（工厂漏发、分批到货或干线途损），系统立刻按实收记账并标记<strong>短收差异</strong>，联动上游采购对账或在途理赔，绝不糊里糊涂按应收全额入账。</li>
+            <li><strong>收少了（短收）</strong>：收货员逐箱、逐件扫码清点，PDA 实时累加实收数并自动比对 ASN 预期到货数。一旦发现实收少于应收（工厂漏发、分批到货或干线途损），系统立刻按实收记账并标记<strong>短收差异</strong>，联动上游采购对账或在途理赔，避免按应收盲目全额入账。</li>
             <li><strong>收多了（超收）</strong>：供应商多送了货，WMS 按<strong>超收管控策略</strong>严格拦截——超过允差的部分要么 PDA 直接亮红灯报警拒收，要么触发异常审批，杜绝“账外黑货”混进仓库把账面和财务全搞乱。</li>
           </ul>
 
@@ -192,7 +193,7 @@
           <h3>2. 全链路“在途库存（In-Transit Inventory）”</h3>
           <p>在拥有几十个区域仓、上千个前置仓的巨型网络里，<strong>每一秒钟都有价值几千万的配件不在货架上，而是跑在高速公路的干线车或骑手箱子里</strong>。WMS 必须像管实物货架一样，把<strong>采购在途、仓间调拨/补货在途、逆向退货在途、配送待签收在途</strong>管成清晰的虚拟账本：</p>
           <ul>
-            <li><strong>防重复补货</strong>：前置仓机油安全水位 50 桶，架上剩 10 桶，但区域仓昨晚发出的 40 桶已在高速公路上（在途 = 40）。算清楚在途，今天才不会傻傻地再补 40 桶导致爆仓压资金。</li>
+            <li><strong>防重复补货</strong>：前置仓机油安全水位 50 桶，架上剩 10 桶，但区域仓昨晚发出的 40 桶已在高速公路上（在途 = 40）。算清楚在途，系统才不会误判缺货、重复再补 40 桶导致积压和资金占用。</li>
             <li><strong>支撑“在途可售（ATP）”与越库</strong>：架上断货但补货车 1 小时后就到门口且车上带着这件货，前置仓就能提前锁定在途、大胆接急单，货一卸车直接越库交给骑手。</li>
             <li><strong>死盯途中损耗与 SN 断链</strong>：区域仓发了 10 块电瓶，前置仓收货一扫只剩 9 块，少的那 1 块 SN 码掉在哪趟车上、找谁理赔，必须依靠在途账本精准核销闭环。</li>
           </ul>
@@ -223,7 +224,7 @@
           </ul>
 
           <h3>2. 不停业精细盘点（Cycle Count）</h3>
-          <p>城市前置仓每天连轴转十几个小时，根本不可能关门停单搞全仓大盘点——停一小时，周边修理厂就要骂街。WMS 靠三板斧实现<strong>边接急单、边保账实相符</strong>：</p>
+          <p>城市前置仓每天连轴转十几个小时，根本不可能关门停单搞全仓大盘点——停一小时就会直接影响周边修理厂的正常交付。WMS 通过三种盘点机制实现<strong>边接急单、边保账实相符</strong>：</p>
           <ul>
             <li><strong>动碰盘点</strong>：今天哪个库位发生了拣货、退货、移库或报缺，说明它“动过”，系统自动生成轻量盘点任务，趁热核对，把误差消灭在萌芽期。</li>
             <li><strong>ABC 循环盘点</strong>：高价值、高周转的 A 类爆款（高端全合成机油、热销电瓶）每周甚至每天循环抽盘，冷门件按月轮盘。</li>
@@ -248,19 +249,19 @@
           <p>向下联动 PDA 扫码枪与中心仓自动化分拣线；向上打通 <strong>OMS</strong>、<strong>库存中心</strong> 和 <strong>EPC（电子配件目录）</strong>；向外无缝衔接 <strong>TMS（干线车队与末端骑手排线调度）</strong>；同时持续监控整个异步同步链路的健康与双账核对。</p>
 
           <div class="callout amber">
-            <div class="callout-title">下篇预告：为什么这么清晰的业务，上线半年就会崩成“大泥球”？</div>
-            <p>听完这一整套流程，很多工程师第一反应是：“不就是建几张表写增删改查嘛，一个月就能上线！”但现实中，无数团队写完不到半年，就被 8000 行上帝 Service、幽灵库存、僵尸在途，以及半夜对不上的实物账和业务账折磨崩溃。中篇我们直接掀开盖子，复盘没有引入<strong>领域驱动设计</strong>必踩的 5 个血泪深坑。</p>
+            <div class="callout-title">中篇预告：为什么清晰的业务，上线半年就容易演变成“大泥球”？</div>
+            <p>听完这一整套流程，很多工程师第一反应是：“不就是建几张表写增删改查嘛，一个月就能上线。”但现实中，不少团队上线不到半年，就会被 8000 行上帝 Service、幽灵库存、僵尸在途，以及实物账和业务账对不上的问题反复消耗。中篇我们直接复盘没有引入<strong>领域驱动设计</strong>最容易遇到的 5 个典型架构问题。</p>
           </div>
         </div>
 
         <nav class="ep-pager" aria-label="上下篇切换">
           <a class="prev" href="index.html">
             <span class="dir">← 返回目录</span>
-            <span class="ep-t">汽配 WMS 三部曲总览与 8 张配图库</span>
+            <span class="ep-t">汽配 WMS 四部曲总览与 11 张配图库</span>
           </a>
           <a class="next" href="part2.html">
             <span class="dir">继续阅读中篇 →</span>
-            <span class="ep-t">血泪史！不做领域驱动设计，汽配 WMS 必踩的 5 个深坑</span>
+            <span class="ep-t">不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？</span>
           </a>
         </nav>
       </article>

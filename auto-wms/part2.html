@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>中篇｜血泪史！不做领域驱动设计，汽配 WMS 必踩的 5 个深坑 · youngting520</title>
-  <meta name="description" content="复盘传统三层 CRUD 贫血模型在复杂汽配 WMS 中的 5 大翻车现场：8000 行上帝 Service、概念打架、幽灵库存与僵尸在途、服务宕机与消息重复消费导致实物账与业务账劈叉，以及规则大泥球。">
+  <title>中篇｜不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？ · youngting520</title>
+  <meta name="description" content="复盘传统三层 CRUD 贫血模型在复杂汽配 WMS 中的 5 个典型问题：8000 行上帝 Service、概念打架、幽灵库存与僵尸在途、服务宕机与消息重复消费导致实物账与业务账不一致，以及规则僵化。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -23,55 +23,56 @@
     </header>
 
     <nav class="series-bar" aria-label="系列导航">
-      <span class="series-bar-label">汽配 WMS 三部曲：</span>
-      <a class="series-pill" href="index.html">总览与 8 张配图</a>
-      <a class="series-pill" href="part1.html">上篇 · 三级仓网与五大功能</a>
-      <a class="series-pill active" href="part2.html" aria-current="page">中篇 · 传统架构五大深坑</a>
-      <a class="series-pill" href="part3.html">下篇 · 领域驱动设计破局</a>
+      <span class="series-bar-label">汽配 WMS 四部曲：</span>
+      <a class="series-pill" href="index.html">总览与 11 张配图</a>
+      <a class="series-pill" href="part1.html">上篇 · 仓网与五大功能</a>
+      <a class="series-pill active" href="part2.html" aria-current="page">中篇 · 传统架构五个问题</a>
+      <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
+      <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
     </nav>
 
     <main class="content-grid">
       <article class="heti">
         <header>
-          <span class="ep-badge warn">中篇 · 血泪踩坑篇（含全景翻车警示图）</span>
-          <h1 class="post-title">血泪史！不做领域驱动设计，汽配 WMS 为什么必成“大泥球”？</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（2/3） · 预计阅读 / 口播 5~6 分钟</p>
+          <span class="ep-badge warn">中篇 · 典型架构隐患篇（含全景结构图）</span>
+          <h1 class="post-title">不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？</h1>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（2/4） · 预计阅读 / 口播 5~6 分钟</p>
         </header>
 
         <details class="compact">
           <summary>本篇目录</summary>
           <nav aria-label="文章目录">
-            <a href="#why-crud-breaks">开场：为什么上线很爽，半年后却天天救火？</a>
-            <a href="#pit-1">深坑 1：“8000 行上帝 Service”，改一条规则满仓惊魂</a>
-            <a href="#pit-2">深坑 2：概念彻底打架，财务、仓管和研发“鸡同鸭讲”</a>
-            <a href="#pit-3">深坑 3：仓内“幽灵库存” + 跨仓“僵尸在途”</a>
-            <a href="#pit-4">深坑 4：实物库存与业务总库存频繁“劈叉”，半夜修数据</a>
-            <a href="#pit-5">深坑 5：规则天天变，系统僵化成“大泥球”</a>
+            <a href="#why-crud-breaks">开场：初期交付很快，半年后为何频频救火？</a>
+            <a href="#pit-1">问题 1：8000 行上帝 Service，改一条规则牵一发而动全身</a>
+            <a href="#pit-2">问题 2：概念边界不清，财务、仓管和研发“鸡同鸭讲”</a>
+            <a href="#pit-3">问题 3：仓内“幽灵库存” + 跨仓“僵尸在途”</a>
+            <a href="#pit-4">问题 4：实物库存与业务总库存频繁不一致，被迫人工修账</a>
+            <a href="#pit-5">问题 5：规则持续变化，系统逐渐僵化成“大泥球”</a>
           </nav>
         </details>
 
         <div id="post-content">
           <div class="lead-box" id="why-crud-breaks">
             <p>上篇我们拆完了汽配后市场“30 分钟极速达”背后的三级仓网和 WMS 五大核心功能。业务刚起步、只有几个仓和几百种标准机油滤芯时，团队习惯用经典的 <strong>三层架构（Controller → Service → DAO）+ 贫血模型（Anemic Domain Model）</strong>，面向数据库表写增删改查（CRUD），一个月就能交付上线。</p>
-            <p><strong>可一旦铺开三级仓网、接入百万 SKU、叠加双层库存同步、批次效期管控、在途调度和边卖边盘，没有引入领域驱动设计的系统，很快就会爆出五个致命深坑。</strong></p>
+            <p><strong>可一旦铺开三级仓网、接入百万 SKU、叠加双层库存同步、批次效期管控、在途调度和不停业盘点，没有引入领域驱动设计的系统，往往会集中暴露出五个典型架构问题。</strong></p>
           </div>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig5-legacy-pain-points.svg" alt="没有领域驱动设计的传统汽配 WMS 五大翻车现场：8000 行上帝 Service、概念混战、幽灵库存、僵尸在途、服务宕机与消息重复消费导致双账劈叉" width="1080" height="1080">
+              <img src="assets/fig5-legacy-pain-points.svg" alt="没有领域驱动设计的传统汽配 WMS 五个典型问题：8000 行上帝 Service、概念混战、幽灵库存、僵尸在途、服务宕机与消息重复消费导致双账不一致" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 05｜没有领域驱动设计：传统架构 5 大翻车现场全景</strong></span>
+              <span class="diagram-caption"><strong>图 05｜没有领域驱动设计：传统架构的 5 个典型问题全景</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图5_传统架构五大翻车现场_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图5_传统架构的五个典型问题_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
 
           <hr>
 
-          <h2 id="pit-1" tabindex="-1">深坑 1：“8000 行上帝 Service”，改一条规则满仓惊魂</h2>
+          <h2 id="pit-1" tabindex="-1">问题 1：8000 行上帝 Service，改一条规则牵一发而动全身</h2>
 
           <p>在汽配仓里，动库存和库位的业务入口实在太多了：PDA 扫码上架、退货鉴损重上架、跨仓发调拨挂在途、收货消在途、前置仓急单出库、动碰盘点调盈亏、临期和质量召回批量冻结、电瓶亏电冻结充电……</p>
 
@@ -81,9 +82,9 @@
 
           <hr>
 
-          <h2 id="pit-2" tabindex="-1">深坑 2：概念彻底打架，财务、仓管和研发“鸡同鸭讲”</h2>
+          <h2 id="pit-2" tabindex="-1">问题 2：概念边界不清，财务、仓管和研发“鸡同鸭讲”</h2>
 
-          <p>汽配领域的概念重叠程度堪称地狱级，如果不在设计初期划清语义边界，团队很快就会陷入跨国翻译般的沟通噩梦：</p>
+          <p>汽配领域的业务概念重叠度极高，如果不在设计初期划清语义边界，团队很快就会陷入跨部门沟通损耗：</p>
 
           <ul>
             <li><strong>同样叫“零件号”</strong>：修理厂口头报的是车型 <strong>OE 码</strong>，上游系统匹配出博世、天合、菲罗多好几个可互换替代的<strong>品牌 SKU</strong>，而仓库货架上 PDA 扫码管的是具体那一盒带 <strong>SN 序列号</strong> 和<strong>批次号</strong> 的实物。</li>
@@ -95,7 +96,7 @@
 
           <hr>
 
-          <h2 id="pit-3" tabindex="-1">深坑 3：仓内“幽灵库存” + 跨仓“僵尸在途”</h2>
+          <h2 id="pit-3" tabindex="-1">问题 3：仓内“幽灵库存” + 跨仓“僵尸在途”</h2>
 
           <p>当高并发物理作业遇上多级仓网流转，缺乏统一保护边界的系统会在仓内和跨仓同时失守：</p>
 
@@ -106,11 +107,11 @@
 
           <hr>
 
-          <h2 id="pit-4" tabindex="-1">深坑 4：实物库存与业务总库存频繁“劈叉”，半夜爬起来修数据</h2>
+          <h2 id="pit-4" tabindex="-1">问题 4：实物库存与业务总库存频繁不一致，被迫人工修账</h2>
 
           <div class="callout warn">
-            <div class="callout-title">这是所有做过供应链开发的同学最痛的生产噩梦</div>
-            <p>WMS 管实物库存，中台库存中心管业务总库存，两者靠异步消息（MQ）保持最终一致。在缺乏严谨容错与对账设计的系统里，只要遇上一次网络抖动、发版重启或下游超时，两套账瞬间劈叉！</p>
+            <div class="callout-title">这是供应链研发团队最常见、也最耗费精力的生产隐患</div>
+            <p>WMS 管实物库存，中台库存中心管业务总库存，两者靠异步消息（MQ）保持最终一致。在缺乏严谨容错与对账设计的系统里，只要遇上网络抖动、发版重启或下游超时，两套账就会迅速出现偏差。</p>
           </div>
 
           <table>
@@ -124,13 +125,13 @@
             <tbody>
               <tr>
                 <td><strong>服务突然宕机</strong></td>
-                <td>WMS 本地事务扣完实物库存、包裹已装车发走，正要发 MQ 通知中台时服务挂了</td>
-                <td>业务总库存一直没扣，<strong>账比实多</strong>，前台继续接单超卖</td>
+                <td>WMS 本地事务扣完实物库存、包裹已装车发走，正要发 MQ 通知中台时服务中断</td>
+                <td>业务总库存一直没扣，<strong>账比实多</strong>，前台继续接单引发超卖</td>
               </tr>
               <tr>
                 <td><strong>消息重复消费</strong></td>
                 <td>MQ 抖动把同一条“出库确认”或“盘点调增”消息投递两次，消费端未做强幂等</td>
-                <td>业务总库存被<strong>连扣两遍</strong>，好端端一批货凭空“蒸发”</td>
+                <td>业务总库存被<strong>连扣两遍</strong>，账面库存虚减导致误判缺货</td>
               </tr>
               <tr>
                 <td><strong>消息乱序到达</strong></td>
@@ -139,15 +140,15 @@
               </tr>
               <tr>
                 <td><strong>缺乏监控与自动对账</strong></td>
-                <td>两套账劈叉了一周无人察觉，直到修理厂投诉断货或财务月结对不上</td>
-                <td>研发半夜爬起来翻几百万行日志、<strong>手工写 SQL 救火改库</strong>，越改越乱</td>
+                <td>两套账偏差了一周无人察觉，直到修理厂投诉断货或财务月结对不上</td>
+                <td>研发只能深夜翻查海量日志、<strong>手工写 SQL 补账</strong>，风险极高且越改越乱</td>
               </tr>
             </tbody>
           </table>
 
           <hr>
 
-          <h2 id="pit-5" tabindex="-1">深坑 5：规则天天变，系统僵化成“大泥球（Big Ball of Mud）”</h2>
+          <h2 id="pit-5" tabindex="-1">问题 5：规则持续变化，系统逐渐僵化成“大泥球（Big Ball of Mud）”</h2>
 
           <p>汽配供应链的演进速度极快，几乎每个季度都在长出新规则：</p>
           <ul>
@@ -159,31 +160,31 @@
           <p>如果把寻源、在途、上架、效期、盘点、TMS 派车和财务过账全焊死在臃肿的大事务里，每次加需求都像拆定时炸弹。开发不敢动老逻辑，只能在上面硬打补丁——最后整套系统彻底僵化成一座谁也不敢重构的<strong>“大泥球”</strong>，新业务上线从一周拖成两个月，技术直接拖住了商业的后腿。</p>
 
           <div class="callout tip">
-            <div class="callout-title">下篇破局：怎么把“大通铺”改造成精密运转的发动机？</div>
-            <p>这五个深坑，绝不是靠多招人、多加班就能填平的。在下篇，我们撕掉<strong>领域驱动设计</strong>的神秘包装，用四招实战打法——并附上<strong>贫血写法 vs 充血聚合根的真实代码对比</strong>与<strong>可靠事件对账自愈架构</strong>——手把手拆解如何彻底重塑百万 SKU 汽配 WMS。</p>
+            <div class="callout-title">下篇预告：如何把混乱的“大通铺”改造成清晰可控的仓配架构？</div>
+            <p>这五个问题，绝不是靠堆人力和加班就能填平的。在下篇，我们抛开晦涩的术语包装，通过四个核心实践——并附上<strong>贫血写法 vs 充血聚合根的真实代码对比</strong>与<strong>可靠事件对账自愈架构</strong>——系统拆解如何用领域驱动设计重构百万 SKU 汽配 WMS。</p>
           </div>
         </div>
 
         <nav class="ep-pager" aria-label="上下篇切换">
           <a class="prev" href="part1.html">
             <span class="dir">← 回到上篇</span>
-            <span class="ep-t">揭秘汽配“30 分钟极速达”：三级仓网与 WMS 五大硬核功能</span>
+            <span class="ep-t">汽配“30 分钟极速达”背后：三级仓网与 WMS 五大核心功能</span>
           </a>
           <a class="next" href="part3.html">
-            <span class="dir">继续阅读下篇（大结局）→</span>
-            <span class="ep-t">架构破局！用领域驱动设计重塑百万 SKU 汽配 WMS</span>
+            <span class="dir">继续阅读下篇 →</span>
+            <span class="ep-t">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</span>
           </a>
         </nav>
       </article>
 
       <aside class="toc" aria-label="文章目录">
         <div class="toc-title">本篇目录</div>
-        <a href="#why-crud-breaks">上线很爽，半年崩溃</a>
-        <a href="#pit-1">深坑 1：8000 行上帝 Service</a>
-        <a href="#pit-2">深坑 2：概念彻底打架</a>
-        <a href="#pit-3">深坑 3：幽灵库存与僵尸在途</a>
-        <a href="#pit-4">深坑 4：实物账与业务账劈叉</a>
-        <a href="#pit-5">深坑 5：规则僵化成大泥球</a>
+        <a href="#why-crud-breaks">初期交付快，后期为何救火</a>
+        <a href="#pit-1">问题 1：8000 行上帝 Service</a>
+        <a href="#pit-2">问题 2：概念边界不清</a>
+        <a href="#pit-3">问题 3：幽灵库存与僵尸在途</a>
+        <a href="#pit-4">问题 4：实物账与业务账偏差</a>
+        <a href="#pit-5">问题 5：规则僵化成大泥球</a>
       </aside>
     </main>
 

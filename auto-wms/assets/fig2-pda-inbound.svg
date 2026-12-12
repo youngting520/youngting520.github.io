@@ -64,7 +64,7 @@
   <circle cx="96" cy="216" r="20" fill="#0284C7"/>
   <text x="96" y="223" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">1</text>
   <text x="130" y="224" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">PDA 扫 ASN 单号 · 核对数量</text>
-  <text x="80" y="264" fill="#BAE6FD" font-size="19" font-weight="600" class="sans">逐箱/逐件扫码累加，实时硬碰预期到货数</text>
+  <text x="80" y="264" fill="#BAE6FD" font-size="19" font-weight="600" class="sans">逐箱/逐件扫码累加，实时比对预期到货数</text>
   <text x="80" y="294" fill="#94A3B8" font-size="18" class="sans">彻底告别纸笔手抄，把住账实相符第一道闸门</text>
 
   <!-- Branch Arrows from Step 1 -->
@@ -138,5 +138,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 02 / 08 · 入库验货与智能上架</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 02 / 11 · 入库验货与智能上架</text>
 </svg>
