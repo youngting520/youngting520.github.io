@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowGreen)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="326" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="219" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 第三招：生产级容错闭环</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">可靠领域事件与自动对账自愈架构</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Step 1: Local DB Transaction (Outbox) -->
+  <rect x="56" y="184" width="300" height="278" rx="18" fill="#062E2B" stroke="#10B981" stroke-width="2.4" stroke-dasharray="8 5"/>
+  <rect x="68" y="168" width="276" height="32" rx="16" fill="#059669"/>
+  <text x="206" y="190" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线①：同一本地数据库事务</text>
+
+  <rect x="76" y="220" width="260" height="84" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.8"/>
+  <text x="206" y="256" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="800" class="sans">1. 扣减 WMS 实物账</text>
+  <text x="206" y="284" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">库位 / SN 物理出库</text>
+
+  <text x="206" y="330" text-anchor="middle" fill="#34D399" font-size="22" font-weight="900" class="sans">+</text>
+
+  <rect x="76" y="346" width="260" height="90" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="206" y="382" text-anchor="middle" fill="#7DD3FC" font-size="20" font-weight="800" class="sans">2. 写本地消息表 Outbox</text>
+  <text x="206" y="410" text-anchor="middle" fill="#A7F3D0" font-size="16" font-weight="600" class="sans">扛住宕机：重启自动补发</text>
+
+  <!-- Arrow Outbox -> MQ -->
+  <line x1="358" y1="324" x2="432" y2="324" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <text x="398" y="308" text-anchor="middle" fill="#7DD3FC" font-size="15" font-weight="700" class="sans">可靠投递</text>
+
+  <!-- Step 2: MQ + Real-time Monitoring -->
+  <rect x="440" y="206" width="210" height="236" rx="18" fill="#132A43" stroke="#6366F1" stroke-width="2.2"/>
+  <text x="545" y="254" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">MQ 消息队列</text>
+  <text x="545" y="286" text-anchor="middle" fill="#C7D2FE" font-size="17" class="sans">领域事件异步分发</text>
+  <rect x="462" y="314" width="166" height="104" rx="12" fill="#451A03" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="545" y="344" text-anchor="middle" fill="#FCD34D" font-size="16" font-weight="800" class="sans">防线②：秒级监控</text>
+  <text x="545" y="370" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 消费延迟 P99</text>
+  <text x="545" y="394" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 死信队列 &amp; 负库存</text>
+
+  <!-- Arrow MQ -> Business Inventory -->
+  <line x1="650" y1="324" x2="708" y2="324" stroke="#10B981" stroke-width="3.2" marker-end="url(#arrGreen)"/>
+  <text x="679" y="308" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700" class="sans">强幂等</text>
+
+  <!-- Step 3: Business Inventory Consumer -->
+  <rect x="716" y="184" width="308" height="278" rx="18" fill="#0F2942" stroke="#38BDF8" stroke-width="2.4"/>
+  <rect x="742" y="206" width="256" height="32" rx="8" fill="#0284C7"/>
+  <text x="870" y="228" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">唯一流水索引防重复消费</text>
+  <text x="870" y="282" text-anchor="middle" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">中台业务总库存</text>
+  <text x="870" y="320" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 核销预占、扣减总账</text>
+  <text x="870" y="352" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 状态机拦乱序消息</text>
+  <text x="870" y="384" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">• 重发 3 次只扣 1 次</text>
+  <text x="870" y="424" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">兼顾高并发与最终一致</text>
+
+  <!-- Dotted Reconciliation Feeds -->
+  <path d="M 206 462 L 206 588 L 304 588" fill="none" stroke="#818CF8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrIndigo)"/>
+  <path d="M 870 462 L 870 588 L 776 588" fill="none" stroke="#818CF8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrIndigo)"/>
+  <text x="188" y="534" text-anchor="end" fill="#C7D2FE" font-size="17" font-weight="700" class="sans">实物流水增量</text>
+  <text x="888" y="534" text-anchor="start" fill="#C7D2FE" font-size="17" font-weight="700" class="sans">业务流水增量</text>
+
+  <!-- Reconciliation Engine Box -->
+  <rect x="312" y="514" width="456" height="148" rx="18" fill="#1E1B4B" stroke="#818CF8" stroke-width="2.6"/>
+  <rect x="404" y="498" width="272" height="32" rx="16" fill="#6366F1"/>
+  <text x="540" y="520" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线③：自动化对账引擎</text>
+  <text x="540" y="568" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">准实时流水对账 + 低峰快照轧差</text>
+  <text x="540" y="604" text-anchor="middle" fill="#C7D2FE" font-size="18" class="sans">自动剔除正常在途时间窗，避免误报</text>
+  <text x="540" y="634" text-anchor="middle" fill="#A5B4FC" font-size="17" class="sans">精准揪出每一笔漏推、重消或物理货差单据</text>
+
+  <!-- Two Resolution Branches -->
+  <path d="M 424 662 L 424 708 L 288 708 L 288 742" fill="none" stroke="#10B981" stroke-width="3.4" marker-end="url(#arrGreen)"/>
+  <path d="M 656 662 L 656 708 L 792 708 L 792 742" fill="none" stroke="#F59E0B" stroke-width="3.4" marker-end="url(#arrAmber)"/>
+
+  <!-- Left Outcome: Tech Auto-Heal -->
+  <rect x="56" y="750" width="464" height="236" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.4"/>
+  <rect x="84" y="776" width="164" height="32" rx="8" fill="#10B981"/>
+  <text x="166" y="798" text-anchor="middle" fill="#022C22" font-size="17" font-weight="900" class="sans">技术类差异自愈</text>
+  <text x="84" y="846" fill="#FFFFFF" font-size="24" font-weight="800" class="sans">自动补推 / 逆向冲红平账</text>
+  <text x="84" y="886" fill="#D1FAE5" font-size="18" class="sans">• 判定属于网络抖动漏推或消费失败</text>
+  <text x="84" y="918" fill="#D1FAE5" font-size="18" class="sans">• 系统自动触发补偿重放，无需人工值守</text>
+  <text x="84" y="954" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">✓ 彻底告别半夜手写 SQL 改数据库</text>
+
+  <!-- Right Outcome: Physical Audit Workflow -->
+  <rect x="560" y="750" width="464" height="236" rx="18" fill="#271705" stroke="#F59E0B" stroke-width="2.4"/>
+  <rect x="588" y="776" width="164" height="32" rx="8" fill="#D97706"/>
+  <text x="670" y="798" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">物理类差异闭环</text>
+  <text x="588" y="846" fill="#FEF3C7" font-size="24" font-weight="800" class="sans">差异工单 → 盲盘复核冲正</text>
+  <text x="588" y="886" fill="#FDE68A" font-size="18" class="sans">• 判定属于丢货、破损或现场误拿</text>
+  <text x="588" y="918" fill="#FDE68A" font-size="18" class="sans">• 自动派发盲盘复核工单给仓管员</text>
+  <text x="588" y="954" fill="#FBBF24" font-size="18" font-weight="700" class="sans">✓ 审批后走标准冲正接口，账实留痕</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 08 / 08 · 终治双账劈叉</text>
+</svg>

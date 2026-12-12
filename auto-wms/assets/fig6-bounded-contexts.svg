@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowGreen)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="290" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="201" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 第一招：战略划地盘</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">领域驱动设计：汽配 WMS 限界上下文地图</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Upstream External Systems -->
+  <rect x="106" y="174" width="868" height="68" rx="14" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
+  <text x="540" y="216" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">上游外部系统：EPC 电子配件目录 / OMS（复杂 VIN 解析 · 百万 OE 互换）</text>
+
+  <!-- Arrow -> ACL Top -->
+  <line x1="540" y1="242" x2="540" y2="274" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrAmber)"/>
+
+  <!-- ACL Shield Bar Top -->
+  <rect x="106" y="280" width="868" height="58" rx="14" fill="#451A03" stroke="#F59E0B" stroke-width="2.4"/>
+  <text x="540" y="317" text-anchor="middle" fill="#FDE68A" font-size="22" font-weight="800" class="sans">ACL 防腐层（海关安检）：屏蔽外部脏概念，翻译为纯净内部通用语言</text>
+
+  <!-- Arrow -> Core Domain -->
+  <line x1="540" y1="338" x2="540" y2="372" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
+
+  <!-- Core Clean Modular Workshop Frame -->
+  <rect x="56" y="378" width="968" height="444" rx="20" fill="#0D192B" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 6"/>
+  <rect x="86" y="362" width="330" height="32" rx="16" fill="#0284C7"/>
+  <text x="251" y="384" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">现代化总装车间 · 6 大纯净限界上下文</text>
+
+  <!-- Row 1 of 3 Contexts -->
+  <rect x="84" y="416" width="292" height="174" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
+  <rect x="104" y="436" width="136" height="28" rx="7" fill="#0284C7"/>
+  <text x="172" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">交易可售事实源</text>
+  <text x="104" y="496" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">业务库存上下文</text>
+  <text x="104" y="530" fill="#BAE6FD" font-size="17" class="sans">• 高并发可售与预占</text>
+  <text x="104" y="558" fill="#BAE6FD" font-size="17" class="sans">• 全网一盘货视图</text>
+
+  <rect x="394" y="416" width="292" height="174" rx="16" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
+  <rect x="414" y="436" width="136" height="28" rx="7" fill="#059669"/>
+  <text x="482" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">物理唯一事实源</text>
+  <text x="414" y="496" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">单仓实物库存上下文</text>
+  <text x="414" y="530" fill="#A7F3D0" font-size="17" class="sans">• 库位 · 批次效期 · SN码</text>
+  <text x="414" y="558" fill="#A7F3D0" font-size="17" class="sans">• 自营 / 寄售货权账本</text>
+
+  <rect x="704" y="416" width="292" height="174" rx="16" fill="#271705" stroke="#F59E0B" stroke-width="2.2"/>
+  <rect x="724" y="436" width="136" height="28" rx="7" fill="#D97706"/>
+  <text x="792" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">跨仓流转独立边界</text>
+  <text x="724" y="496" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">仓网调度与在途上下文</text>
+  <text x="724" y="530" fill="#FDE68A" font-size="17" class="sans">• 三级仓补货与平调</text>
+  <text x="724" y="558" fill="#FDE68A" font-size="17" class="sans">• 独立在途虚拟账本</text>
+
+  <!-- Row 2 of 3 Contexts -->
+  <rect x="84" y="618" width="292" height="174" rx="16" fill="#172554" stroke="#818CF8" stroke-width="2.2"/>
+  <rect x="104" y="638" width="118" height="28" rx="7" fill="#4F46E5"/>
+  <text x="163" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">入库与逆向</text>
+  <text x="104" y="698" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">入库与鉴损上下文</text>
+  <text x="104" y="732" fill="#C7D2FE" font-size="17" class="sans">• PDA 核数与库位推荐</text>
+  <text x="104" y="760" fill="#C7D2FE" font-size="17" class="sans">• 退货鉴损定级分流</text>
+
+  <rect x="394" y="618" width="292" height="174" rx="16" fill="#1E1B4B" stroke="#A78BFA" stroke-width="2.2"/>
+  <rect x="414" y="638" width="118" height="28" rx="7" fill="#7C3AED"/>
+  <text x="473" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">库内精准控账</text>
+  <text x="414" y="698" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">效期与盘点上下文</text>
+  <text x="414" y="732" fill="#DDD6FE" font-size="17" class="sans">• 盲盘 / 动碰 / 循环盘</text>
+  <text x="414" y="760" fill="#DDD6FE" font-size="17" class="sans">• 临期冻结与批次召回</text>
+
+  <rect x="704" y="618" width="292" height="174" rx="16" fill="#0F2F2E" stroke="#2DD4BF" stroke-width="2.2"/>
+  <rect x="724" y="638" width="118" height="28" rx="7" fill="#0D9488"/>
+  <text x="783" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">双轨极速履约</text>
+  <text x="724" y="698" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">履约作业上下文</text>
+  <text x="724" y="732" fill="#99F6E4" font-size="17" class="sans">• 大仓波次播种分拣</text>
+  <text x="724" y="760" fill="#99F6E4" font-size="17" class="sans">• 前置仓 2 分钟急单</text>
+
+  <!-- Arrow -> ACL Bottom -->
+  <line x1="540" y1="822" x2="540" y2="852" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
+
+  <!-- ACL Shield Bar Bottom -->
+  <rect x="106" y="858" width="868" height="48" rx="12" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+  <text x="540" y="889" text-anchor="middle" fill="#FDE68A" font-size="20" font-weight="800" class="sans">ACL 防腐层：解耦末端配送协议与车队排线变更</text>
+
+  <!-- Arrow -> Downstream TMS -->
+  <line x1="540" y1="906" x2="540" y2="932" stroke="#94A3B8" stroke-width="2.8" marker-end="url(#arrSlate)"/>
+  <rect x="106" y="938" width="868" height="58" rx="14" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
+  <text x="540" y="975" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">下游外部系统：TMS 干线车队调度 · 末端骑手 30 分钟达 · 财务结算</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 06 / 08 · 限界上下文与防腐层</text>
+</svg>

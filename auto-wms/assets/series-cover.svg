@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1921 819" width="1921" height="819">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1921" height="819" fill="#0B1220"/>
+  <rect width="1921" height="819" fill="url(#bgGrid)"/>
+  <rect width="1921" height="819" fill="url(#glowBlue)"/>
+  <rect width="1921" height="819" fill="url(#glowGreen)"/>
+  <!-- Left Editorial Typography -->
+  <rect x="104" y="102" width="460" height="46" rx="23" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+  <text x="334" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度三部曲 · 含 8 张矢量图</text>
+
+  <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">跟举升机抢时间的</text>
+  <text x="104" y="336" fill="#38BDF8" font-size="68" font-weight="900" class="sans" letter-spacing="1">“超级引擎”</text>
+
+  <text x="104" y="424" fill="#CBD5E1" font-size="31" font-weight="600" class="sans">百万 SKU 汽配后市场 WMS 实战：三级仓网调度、</text>
+  <text x="104" y="472" fill="#CBD5E1" font-size="31" font-weight="600" class="sans">双层库存与在途治理，以及领域驱动设计破局之路</text>
+
+  <!-- Bottom 3 Episode Pills -->
+  <rect x="104" y="556" width="278" height="128" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
+  <text x="130" y="598" fill="#7DD3FC" font-size="20" font-weight="800" class="sans">上篇 · 业务与仓网</text>
+  <text x="130" y="636" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">三级仓网与五大功能</text>
+  <text x="130" y="666" fill="#94A3B8" font-size="18" class="sans">PDA · 库位 · 在途 · 效期</text>
+
+  <rect x="404" y="556" width="278" height="128" rx="16" fill="#2A0B10" stroke="#EF4444" stroke-width="2"/>
+  <text x="430" y="598" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">中篇 · 血泪踩坑</text>
+  <text x="430" y="636" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">传统架构五大深坑</text>
+  <text x="430" y="666" fill="#94A3B8" font-size="18" class="sans">上帝类 · 幽灵 · 双账劈叉</text>
+
+  <rect x="704" y="556" width="278" height="128" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+  <text x="730" y="598" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">下篇 · 架构破局</text>
+  <text x="730" y="636" fill="#F8FAFC" font-size="22" font-weight="700" class="sans">领域驱动设计四招</text>
+  <text x="730" y="666" fill="#94A3B8" font-size="18" class="sans">聚合根 · 代码 · 对账自愈</text>
+
+  <!-- Right Mini Visual Blueprint Card -->
+  <rect x="1064" y="96" width="756" height="626" rx="24" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text x="1104" y="150" fill="#94A3B8" font-size="20" font-weight="700" class="mono">ARCHITECTURE BLUEPRINT // 30-MIN FULFILLMENT</text>
+  <line x1="1104" y1="170" x2="1780" y2="170" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Mini Network Flow -->
+  <rect x="1114" y="200" width="188" height="84" rx="14" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
+  <text x="1208" y="238" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">中心仓 CDC</text>
+  <text x="1208" y="268" text-anchor="middle" fill="#7DD3FC" font-size="16" class="sans">总蓄水池 · 全车件</text>
+
+  <line x1="1302" y1="242" x2="1348" y2="242" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
+
+  <rect x="1356" y="200" width="188" height="84" rx="14" fill="#132A43" stroke="#6366F1" stroke-width="2"/>
+  <text x="1450" y="238" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">区域仓 RDC</text>
+  <text x="1450" y="268" text-anchor="middle" fill="#C7D2FE" font-size="16" class="sans">省仓中转 · 干线补</text>
+
+  <line x1="1544" y1="242" x2="1590" y2="242" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
+
+  <rect x="1598" y="200" width="182" height="84" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+  <text x="1689" y="238" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800" class="sans">前置仓 FDC</text>
+  <text x="1689" y="268" text-anchor="middle" fill="#6EE7B7" font-size="16" class="sans">30 分钟极速达</text>
+
+  <!-- Mini Code Window -->
+  <rect x="1114" y="320" width="666" height="234" rx="16" fill="#090D16" stroke="#10B981" stroke-width="2"/>
+  <circle cx="1144" cy="348" r="6" fill="#EF4444"/><circle cx="1164" cy="348" r="6" fill="#F59E0B"/><circle cx="1184" cy="348" r="6" fill="#10B981"/>
+  <text x="1208" y="354" fill="#6EE7B7" font-size="16" font-weight="700" class="mono">StockUnitAggregate.java</text>
+  <text x="1140" y="398" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">public void</tspan> <tspan fill="#D2A8FF" font-weight="700">allocate</tspan>(<tspan fill="#FF7B72">int</tspan> qty, <tspan fill="#79C0FF">String</tspan> flowNo) &#123;</text>
+  <text x="1168" y="438" fill="#7EE787" font-size="20" class="mono">assertIdempotent(flowNo);        <tspan fill="#6EE7B7" class="sans" font-size="17">// 强幂等防重</tspan></text>
+  <text x="1168" y="478" fill="#79C0FF" font-size="20" class="mono">assertHealthyAndNotRecalled();   <tspan fill="#7DD3FC" class="sans" font-size="17">// 效期/召回把关</tspan></text>
+  <text x="1168" y="518" fill="#FFA657" font-size="20" class="mono">recordOutboxEvent(StockAllocatedEvent);</text>
+
+  <!-- Bottom Metrics Strip -->
+  <rect x="1114" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="1217" y="628" text-anchor="middle" fill="#38BDF8" font-size="30" font-weight="900" class="sans">百万级</text>
+  <text x="1217" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">汽配多车型 SKU</text>
+
+  <rect x="1344" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="1447" y="628" text-anchor="middle" fill="#FBBF24" font-size="30" font-weight="900" class="sans">双账对账</text>
+  <text x="1447" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">实物 · 业务 · 在途</text>
+
+  <rect x="1574" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="1677" y="628" text-anchor="middle" fill="#34D399" font-size="30" font-weight="900" class="sans">8 张配图</text>
+  <text x="1677" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">1080×1080 可下载</text>
+
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowBlue)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="254" height="34" rx="17" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="183" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 核心功能 02</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">双层库存体系与全链路在途库存</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Top Half: Dual Inventory Systems -->
+  <!-- Left: Logical Business Inventory -->
+  <rect x="56" y="180" width="424" height="330" rx="18" fill="#0F2942" stroke="#38BDF8" stroke-width="2.4"/>
+  <rect x="82" y="204" width="218" height="32" rx="8" fill="#0284C7"/>
+  <text x="191" y="226" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">交易调度层 · 库存中心</text>
+  <text x="82" y="276" fill="#F8FAFC" font-size="28" font-weight="800" class="sans">中台业务总库存</text>
+  <text x="82" y="310" fill="#7DD3FC" font-size="19" font-weight="700" class="sans">目标：高并发 · 毫秒级防超卖</text>
+  <line x1="82" y1="330" x2="454" y2="330" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="82" y="366" fill="#E2E8F0" font-size="19" class="sans">• 汇聚全网仓，支撑“全网一盘货”</text>
+  <text x="82" y="402" fill="#E2E8F0" font-size="19" class="sans">• 管理总账可售、订单预占与冻结</text>
+  <text x="82" y="438" fill="#E2E8F0" font-size="19" class="sans">• 支撑 B2B / 门店 / 零售渠道分配</text>
+  <text x="82" y="478" fill="#94A3B8" font-size="17" class="sans">不关心货在货架第几排第几层</text>
+
+  <!-- Middle Sync Bridge -->
+  <line x1="484" y1="305" x2="594" y2="305" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <line x1="594" y1="395" x2="484" y2="395" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <rect x="486" y="320" width="108" height="60" rx="12" fill="#1E293B" stroke="#818CF8" stroke-width="1.8"/>
+  <text x="540" y="346" text-anchor="middle" fill="#C7D2FE" font-size="17" font-weight="800" class="sans">MQ 异步</text>
+  <text x="540" y="370" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="600" class="sans">同步+对账</text>
+  <text x="540" y="288" text-anchor="middle" fill="#7DD3FC" font-size="15" font-weight="700" class="sans">下单预占下发</text>
+  <text x="540" y="422" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700" class="sans">实操出库回传</text>
+
+  <!-- Right: Physical WMS Inventory -->
+  <rect x="600" y="180" width="424" height="330" rx="18" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
+  <rect x="626" y="204" width="184" height="32" rx="8" fill="#059669"/>
+  <text x="718" y="226" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">物理唯一事实源</text>
+  <text x="626" y="276" fill="#F8FAFC" font-size="28" font-weight="800" class="sans">WMS 实物库存</text>
+  <text x="626" y="310" fill="#6EE7B7" font-size="19" font-weight="700" class="sans">目标：精细库位 · 绝对账实相符</text>
+  <line x1="626" y1="330" x2="998" y2="330" stroke="#115E59" stroke-width="1.5"/>
+  <text x="626" y="366" fill="#E2E8F0" font-size="19" class="sans">• 精确到库区、库位、批次与效期</text>
+  <text x="626" y="402" fill="#E2E8F0" font-size="19" class="sans">• 追踪 SN 一物一码与良品/次品态</text>
+  <text x="626" y="438" fill="#E2E8F0" font-size="19" class="sans">• 区分自营 / 供应商寄售 VMI 货权</text>
+  <text x="626" y="478" fill="#94A3B8" font-size="17" class="sans">同步记录电瓶在库补电养护状态</text>
+
+  <!-- Connector to In-Transit -->
+  <line x1="540" y1="510" x2="540" y2="556" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrAmber)"/>
+
+  <!-- Bottom Half: Full-Chain In-Transit Inventory -->
+  <rect x="56" y="562" width="968" height="428" rx="20" fill="#271705" stroke="#F59E0B" stroke-width="2.4"/>
+  <rect x="86" y="588" width="218" height="34" rx="8" fill="#D97706"/>
+  <text x="195" y="611" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">跑在高速与骑手箱里的货</text>
+  <text x="322" y="614" fill="#FEF3C7" font-size="27" font-weight="800" class="sans">全链路在途库存（虚拟账本）</text>
+
+  <!-- 4 In-Transit Types -->
+  <rect x="86" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="192" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">① 采购在途</text>
+  <text x="192" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">品牌工厂已发</text>
+  <text x="192" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">正运往中心仓</text>
+
+  <rect x="318" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="424" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">② 调拨/补货在途</text>
+  <text x="424" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">区域仓已扣现货</text>
+  <text x="424" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">干线车尚未签收</text>
+
+  <rect x="550" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="656" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">③ 逆向退货在途</text>
+  <text x="656" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">修理厂退件/三包</text>
+  <text x="656" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">尚未抵达质检台</text>
+
+  <rect x="782" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="888" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">④ 配送待签收</text>
+  <text x="888" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">骑手已提货出发</text>
+  <text x="888" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">修理厂尚未签收</text>
+
+  <!-- 3 Value Pillars -->
+  <text x="86" y="796" fill="#FDE68A" font-size="20" font-weight="800" class="sans">管好在途库存的三大硬核价值：</text>
+
+  <rect x="86" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="108" y="852" fill="#38BDF8" font-size="20" font-weight="800" class="sans">防重复补货</text>
+  <text x="108" y="886" fill="#CBD5E1" font-size="17" class="sans">架上剩 10 桶、在途 40 桶</text>
+  <text x="108" y="914" fill="#CBD5E1" font-size="17" class="sans">补货算清在途，避免爆仓</text>
+  <text x="108" y="942" fill="#64748B" font-size="16" class="sans">彻底告别资金白白压死</text>
+
+  <rect x="397" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
+  <text x="419" y="852" fill="#34D399" font-size="20" font-weight="800" class="sans">支撑在途可售越库</text>
+  <text x="419" y="886" fill="#CBD5E1" font-size="17" class="sans">补货车 1 小时后到门口</text>
+  <text x="419" y="914" fill="#CBD5E1" font-size="17" class="sans">提前锁在途、大胆接急单</text>
+  <text x="419" y="942" fill="#64748B" font-size="16" class="sans">卸车即越库转交骑手</text>
+
+  <rect x="708" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="730" y="852" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">死盯途损与 SN 追责</text>
+  <text x="730" y="886" fill="#CBD5E1" font-size="17" class="sans">发 10 块电瓶实收 9 块</text>
+  <text x="730" y="914" fill="#CBD5E1" font-size="17" class="sans">锁定丢失 SN 码在哪趟车</text>
+  <text x="730" y="942" fill="#64748B" font-size="16" class="sans">理赔核销闭环平账</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 03 / 08 · 双账协同与在途管理</text>
+</svg>

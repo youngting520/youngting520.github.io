@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowBlue)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="254" height="34" rx="17" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="183" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 核心功能 01</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">PDA 扫码入库与智能库位推荐</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Step 1: ASN & Quantity Check -->
+  <rect x="56" y="176" width="528" height="142" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
+  <circle cx="96" cy="216" r="20" fill="#0284C7"/>
+  <text x="96" y="223" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">1</text>
+  <text x="130" y="224" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">PDA 扫 ASN 单号 · 核对数量</text>
+  <text x="80" y="264" fill="#BAE6FD" font-size="19" font-weight="600" class="sans">逐箱/逐件扫码累加，实时硬碰预期到货数</text>
+  <text x="80" y="294" fill="#94A3B8" font-size="18" class="sans">彻底告别纸笔手抄，把住账实相符第一道闸门</text>
+
+  <!-- Branch Arrows from Step 1 -->
+  <line x1="584" y1="215" x2="636" y2="215" stroke="#F59E0B" stroke-width="2.8" marker-end="url(#arrAmber)"/>
+  <line x1="584" y1="284" x2="636" y2="284" stroke="#EF4444" stroke-width="2.8" marker-end="url(#arrRed)"/>
+
+  <!-- Short & Over Receipt Alerts -->
+  <rect x="642" y="176" width="382" height="66" rx="12" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+  <text x="662" y="206" fill="#FCD34D" font-size="19" font-weight="800" class="sans">短收预警：实收 ＜ 应收</text>
+  <text x="662" y="230" fill="#FDE68A" font-size="16" class="sans">按实收记账 · 触发采购对账或在途理赔</text>
+
+  <rect x="642" y="252" width="382" height="66" rx="12" fill="#450A0A" stroke="#EF4444" stroke-width="2"/>
+  <text x="662" y="282" fill="#FCA5A5" font-size="19" font-weight="800" class="sans">超收拦截：实收 ＞ 允差</text>
+  <text x="662" y="306" fill="#FECACA" font-size="16" class="sans">PDA 红灯拒收或审批 · 严防账外黑货</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="320" y1="318" x2="320" y2="366" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <text x="340" y="348" fill="#6EE7B7" font-size="17" font-weight="700" class="sans">数量核对通过</text>
+
+  <!-- Step 2: Traceability & Expiry Gate -->
+  <rect x="56" y="372" width="600" height="156" rx="16" fill="#132A43" stroke="#6366F1" stroke-width="2.2"/>
+  <circle cx="96" cy="412" r="20" fill="#4F46E5"/>
+  <text x="96" y="419" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">2</text>
+  <text x="130" y="420" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">扫码建档 + 批次效期源头卡口</text>
+  <text x="80" y="458" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 核 OE 原厂号 + 高端件逐件扫 SN 一物一码</text>
+  <text x="80" y="488" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 强录生产批次、失效日期、轮胎 DOT 年份、电瓶电量</text>
+  <text x="80" y="514" fill="#94A3B8" font-size="17" class="sans">为三包质保防伪、临期预警与质量召回打牢数据地基</text>
+
+  <!-- Expiry Gate Reject Branch -->
+  <line x1="656" y1="450" x2="704" y2="450" stroke="#EF4444" stroke-width="2.8" marker-end="url(#arrRed)"/>
+  <rect x="710" y="388" width="314" height="124" rx="14" fill="#450A0A" stroke="#EF4444" stroke-width="2"/>
+  <text x="732" y="424" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">允收效期红灯拦截</text>
+  <text x="732" y="456" fill="#FECACA" font-size="17" class="sans">临期防冻液 / 超年份旧轮胎</text>
+  <text x="732" y="484" fill="#FECACA" font-size="17" class="sans">PDA 当场拒收，挡在仓门外</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="356" y1="528" x2="356" y2="574" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 3: Smart Slotting Recommendation -->
+  <rect x="56" y="580" width="968" height="248" rx="18" fill="#172554" stroke="#818CF8" stroke-width="2.4"/>
+  <circle cx="96" cy="620" r="20" fill="#6366F1"/>
+  <text x="96" y="627" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">3</text>
+  <text x="130" y="628" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">PDA 实时弹出最优推荐库位（四维智能算法）</text>
+
+  <!-- 2x2 Rule Cards inside Step 3 -->
+  <rect x="82" y="652" width="446" height="72" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="102" y="684" fill="#38BDF8" font-size="19" font-weight="800" class="sans">① 按热销度（ABC 分类）</text>
+  <text x="102" y="710" fill="#CBD5E1" font-size="16" class="sans">爆款机油机滤进黄金快拣位 · 冷门豪车放远端</text>
+
+  <rect x="552" y="652" width="446" height="72" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="572" y="684" fill="#FBBF24" font-size="19" font-weight="800" class="sans">② 按物理规格与消防隔离</text>
+  <text x="572" y="710" fill="#CBD5E1" font-size="16" class="sans">重货电瓶放底层 · 玻璃保险杠进立式架 · 清洗剂隔离</text>
+
+  <rect x="82" y="738" width="446" height="72" rx="12" fill="#0F172A" stroke="#10B981" stroke-width="1.5"/>
+  <text x="102" y="770" fill="#34D399" font-size="19" font-weight="800" class="sans">③ 同批次合并 · 关联就近 · 防混放</text>
+  <text x="102" y="796" fill="#CBD5E1" font-size="16" class="sans">保养三件套放相邻通道 · 外观相似刹车片防混放</text>
+
+  <rect x="552" y="738" width="446" height="72" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5"/>
+  <text x="572" y="770" fill="#C4B5FD" font-size="19" font-weight="800" class="sans">④ 随季节动态库位优化（Slotting）</text>
+  <text x="572" y="796" fill="#CBD5E1" font-size="16" class="sans">冬天防冻液/电瓶进黄金位 · 夏天切空调滤芯/冷媒</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="540" y1="828" x2="540" y2="874" stroke="#10B981" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Step 4: Scan Putaway Confirmation -->
+  <rect x="56" y="880" width="968" height="110" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.4"/>
+  <circle cx="100" cy="935" r="22" fill="#10B981"/>
+  <text x="100" y="943" text-anchor="middle" fill="#022C22" font-size="22" font-weight="900" class="sans">4</text>
+  <text x="140" y="928" fill="#FFFFFF" font-size="26" font-weight="800" class="sans">PDA“扫商品码 + 扫库位码”确认上架</text>
+  <text x="140" y="964" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">实物货架与 WMS 实物库位账瞬间绑定，随时可被极速拣选</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 02 / 08 · 入库验货与智能上架</text>
+</svg>

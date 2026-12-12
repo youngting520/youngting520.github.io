@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowBlue)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="200" height="34" rx="17" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="156" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 仓网架构</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">汽配三级仓网与三条调度动脉</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- Upstream Factory -->
+  <rect x="240" y="172" width="600" height="62" rx="12" fill="#1E293B" stroke="#475569" stroke-width="1.6"/>
+  <text x="540" y="211" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">上游品牌零部件工厂（博世 · 马勒 · 壳牌等大宗集采）</text>
+
+  <!-- Arrow Factory -> CDC -->
+  <line x1="540" y1="234" x2="540" y2="274" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
+
+  <!-- Tier 1: CDC -->
+  <rect x="86" y="280" width="760" height="122" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
+  <rect x="108" y="300" width="118" height="32" rx="8" fill="#0284C7"/>
+  <text x="167" y="322" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">一级 · 主动脉</text>
+  <text x="242" y="324" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">全国 / 大区中心仓（CDC）</text>
+  <text x="108" y="362" fill="#BAE6FD" font-size="20" font-weight="600" class="sans">定位：总蓄水池 · 面积最大 · 品类最全</text>
+  <text x="108" y="390" fill="#94A3B8" font-size="18" class="sans">承接冷门长尾 SKU、全车件（碰撞/底盘件）与整箱大宗备货</text>
+
+  <!-- Arrow CDC -> RDC -->
+  <line x1="466" y1="402" x2="466" y2="454" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <rect x="260" y="411" width="194" height="32" rx="16" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="357" y="432" text-anchor="middle" fill="#7DD3FC" font-size="17" font-weight="700" class="sans">① 纵向干线补货</text>
+
+  <!-- Tier 2: RDC -->
+  <rect x="86" y="460" width="760" height="122" rx="16" fill="#132A43" stroke="#6366F1" stroke-width="2.2"/>
+  <rect x="108" y="480" width="128" height="32" rx="8" fill="#4F46E5"/>
+  <text x="172" y="502" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">二级 · 分支血管</text>
+  <text x="252" y="504" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">区域仓 / 省仓（RDC）</text>
+  <text x="108" y="542" fill="#C7D2FE" font-size="20" font-weight="600" class="sans">定位：区域中转枢纽 · 辐射整省 / 核心城市群</text>
+  <text x="108" y="570" fill="#94A3B8" font-size="18" class="sans">囤中高频件与南北季节备货，夜间高频干线补货下级前置仓</text>
+
+  <!-- Arrows RDC -> FDC A & B -->
+  <path d="M 330 582 L 330 618 L 266 618 L 266 654" fill="none" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <path d="M 602 582 L 602 618 L 666 618 L 666 654" fill="none" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+  <rect x="350" y="601" width="232" height="32" rx="16" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="466" y="622" text-anchor="middle" fill="#7DD3FC" font-size="17" font-weight="700" class="sans">① 夜间干线定时补水</text>
+
+  <!-- Tier 3: FDC A & FDC B -->
+  <rect x="86" y="660" width="350" height="148" rx="16" fill="#0F2F2E" stroke="#14B8A6" stroke-width="2.2"/>
+  <rect x="106" y="678" width="128" height="30" rx="8" fill="#0D9488"/>
+  <text x="170" y="699" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">三级 · 毛细血管</text>
+  <text x="106" y="738" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">城市前置仓 A（FDC）</text>
+  <text x="106" y="768" fill="#99F6E4" font-size="18" font-weight="600" class="sans">距修理厂 3~5 公里 · 仓配一体</text>
+  <text x="106" y="794" fill="#94A3B8" font-size="17" class="sans">20%高频易损件覆盖 80%刚需</text>
+
+  <rect x="496" y="660" width="350" height="148" rx="16" fill="#0F2F2E" stroke="#14B8A6" stroke-width="2.2"/>
+  <rect x="516" y="678" width="128" height="30" rx="8" fill="#0D9488"/>
+  <text x="580" y="699" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">三级 · 毛细血管</text>
+  <text x="516" y="738" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">城市前置仓 B / 微仓</text>
+  <text x="516" y="768" fill="#99F6E4" font-size="18" font-weight="600" class="sans">同城兄弟仓 · 下沉县域网点</text>
+  <text x="516" y="794" fill="#94A3B8" font-size="17" class="sans">库存共享互助 · 盘活区域滞销</text>
+
+  <!-- Arrow ② Lateral Transfer between FDC A and B -->
+  <line x1="440" y1="734" x2="492" y2="734" stroke="#F59E0B" stroke-width="3.5" marker-start="url(#arrAmberStart)" marker-end="url(#arrAmber)"/>
+  <rect x="372" y="820" width="194" height="34" rx="17" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="469" y="843" text-anchor="middle" fill="#FCD34D" font-size="17" font-weight="700" class="sans">② 横向平级调拨救火</text>
+  <line x1="466" y1="820" x2="466" y2="752" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+  <!-- Arrow FDC A -> Repair Shop -->
+  <line x1="266" y1="808" x2="266" y2="876" stroke="#10B981" stroke-width="3.8" marker-end="url(#arrGreen)"/>
+  <rect x="108" y="822" width="144" height="32" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="1.4"/>
+  <text x="180" y="843" text-anchor="middle" fill="#6EE7B7" font-size="17" font-weight="800" class="sans">30分钟极速达</text>
+
+  <!-- Arrow ③ Cross-docking / Direct Dispatch on Right Lane -->
+  <path d="M 846 520 L 946 520 L 946 936 L 856 936" fill="none" stroke="#10B981" stroke-width="3.4" stroke-dasharray="9 6" marker-end="url(#arrGreen)"/>
+  <rect x="866" y="636" width="160" height="122" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1.6"/>
+  <text x="946" y="670" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">③ 动态寻源</text>
+  <text x="946" y="700" text-anchor="middle" fill="#ECFDF5" font-size="17" font-weight="700" class="sans">冷门件跨级直发</text>
+  <text x="946" y="726" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">或到货不入架</text>
+  <text x="946" y="748" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">直接越库转骑手</text>
+
+  <!-- Bottom Target: Repair Shop -->
+  <rect x="86" y="884" width="760" height="106" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.6"/>
+  <text x="122" y="930" fill="#FFFFFF" font-size="28" font-weight="800" class="sans">终端汽修厂 · 举升机工位</text>
+  <text x="122" y="966" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">VIN 码精准下单 → 专职骑手/微面极速履约，保工位高周转</text>
+  <rect x="650" y="906" width="172" height="58" rx="14" fill="#10B981"/>
+  <text x="736" y="943" text-anchor="middle" fill="#022C22" font-size="22" font-weight="900" class="sans">空间换时间</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 01 / 08 · 多级仓网调度</text>
+</svg>

@@ -1,0 +1,83 @@
+/* Lightweight reading progress, diagram lightbox zoom, and code copy */
+(function () {
+  // 1. Reading progress bar
+  const bar = document.getElementById("readProgress");
+  if (bar) {
+    const update = () => {
+      const h = document.documentElement;
+      const total = h.scrollHeight - h.clientHeight;
+      bar.style.width = total > 0 ? Math.min(100, (h.scrollTop / total) * 100) + "%" : "0%";
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  // 2. Lightbox modal for 1:1 diagrams
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.innerHTML =
+    '<div class="lightbox-inner">' +
+    '<img id="lbImg" alt="架构图高清预览">' +
+    '<div class="lightbox-bar">' +
+    '<span id="lbTitle"></span>' +
+    '<a id="lbDl" class="btn-tool primary" download>⬇ 下载 1080×1080 PNG</a>' +
+    '<button type="button" id="lbClose" class="btn-tool">关闭 (ESC)</button>' +
+    "</div></div>";
+  document.body.appendChild(lb);
+
+  const lbImg = document.getElementById("lbImg");
+  const lbTitle = document.getElementById("lbTitle");
+  const lbDl = document.getElementById("lbDl");
+  const closeLb = () => lb.classList.remove("open");
+
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb) closeLb();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLb();
+  });
+
+  const openFromCard = (card) => {
+    const img = card.querySelector(".diagram-stage img");
+    const dl = card.querySelector("a[download]");
+    const cap = card.querySelector(".diagram-caption strong");
+    if (!img) return;
+    lbImg.src = img.getAttribute("src");
+    lbImg.alt = img.getAttribute("alt") || "";
+    lbTitle.textContent = cap ? cap.textContent : "";
+    if (dl) {
+      lbDl.href = dl.getAttribute("href");
+      lbDl.setAttribute("download", dl.getAttribute("download") || "diagram.png");
+      lbDl.style.display = "inline-flex";
+    } else {
+      lbDl.style.display = "none";
+    }
+    lb.classList.add("open");
+  };
+
+  document.querySelectorAll(".diagram-card").forEach((card) => {
+    const stage = card.querySelector(".diagram-stage");
+    const zoomBtn = card.querySelector(".js-zoom");
+    if (stage) stage.addEventListener("click", () => openFromCard(card));
+    if (zoomBtn) zoomBtn.addEventListener("click", () => openFromCard(card));
+  });
+
+  // 3. Copy code button
+  document.querySelectorAll(".js-copy-code").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.innerText);
+        const old = btn.textContent;
+        btn.textContent = "✓ 已复制代码";
+        setTimeout(() => (btn.textContent = old), 1800);
+      } catch (_) {
+        btn.textContent = "请手动全选复制";
+      }
+    });
+  });
+})();

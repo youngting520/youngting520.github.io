@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="85%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="80%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="18%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrAmberStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="progExpiry" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1080" height="1080" fill="#0B1220"/>
+  <rect width="1080" height="1080" fill="url(#bgGrid)"/>
+  <rect width="1080" height="1080" fill="url(#glowGreen)"/>
+  <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
+  <!-- Header -->
+  <rect x="56" y="46" width="290" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="201" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 第二招：充血聚合根</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">代码对比：贫血写法 vs 充血聚合根</text>
+  <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
+  <!-- TOP CARD: Legacy Anemic Service -->
+  <rect x="56" y="176" width="968" height="278" rx="16" fill="#0D1117" stroke="#EF4444" stroke-width="2.4"/>
+  <path d="M 72 176 L 1008 176 Q 1024 176 1024 192 L 1024 228 L 56 228 L 56 192 Q 56 176 72 176 Z" fill="#450A0A"/>
+  <circle cx="88" cy="202" r="7" fill="#EF4444"/>
+  <circle cx="112" cy="202" r="7" fill="#F59E0B"/>
+  <circle cx="136" cy="202" r="7" fill="#475569"/>
+  <text x="164" y="209" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">✕ 传统贫血写法：规则散落，谁都能伸手乱改数</text>
+
+  <!-- Legacy Code Lines -->
+  <text x="86" y="274" fill="#8B949E" font-size="19" class="mono">1</text>
+  <text x="122" y="274" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#79C0FF">InventoryDO</tspan> inv = mapper.<tspan fill="#D2A8FF">selectById</tspan>(id);</text>
+
+  <rect x="114" y="294" width="884" height="36" rx="6" fill="#EF4444" opacity="0.16"/>
+  <text x="86" y="319" fill="#F87171" font-size="19" class="mono">2</text>
+  <text x="122" y="319" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">if</tspan> (inv.<tspan fill="#D2A8FF">getAvailableQty</tspan>() &gt;= qty) &#123; <tspan fill="#FCA5A5" class="sans" font-size="18">// 漏过期/召回/电瓶/幂等!</tspan></text>
+
+  <text x="86" y="364" fill="#8B949E" font-size="19" class="mono">3</text>
+  <text x="154" y="364" fill="#E6EDF3" font-size="20" class="mono">inv.<tspan fill="#FCA5A5">setAvailableQty</tspan>(inv.getAvailableQty() - qty);</text>
+
+  <text x="86" y="408" fill="#8B949E" font-size="19" class="mono">4</text>
+  <text x="154" y="408" fill="#E6EDF3" font-size="20" class="mono">mapper.<tspan fill="#D2A8FF">updateById</tspan>(inv); <tspan fill="#8B949E" class="sans" font-size="18">// 30处地方各写各的，漏改必崩</tspan></text>
+
+  <text x="86" y="442" fill="#8B949E" font-size="19" class="mono">5</text>
+  <text x="122" y="442" fill="#E6EDF3" font-size="20" class="mono">&#125;</text>
+
+  <!-- BOTTOM CARD: Rich Aggregate Root -->
+  <rect x="56" y="480" width="968" height="414" rx="16" fill="#0D1117" stroke="#10B981" stroke-width="2.6"/>
+  <path d="M 72 480 L 1008 480 Q 1024 480 1024 496 L 1024 532 L 56 532 L 56 496 Q 56 480 72 480 Z" fill="#064E3B"/>
+  <circle cx="88" cy="506" r="7" fill="#34D399"/>
+  <circle cx="112" cy="506" r="7" fill="#38BDF8"/>
+  <circle cx="136" cy="506" r="7" fill="#818CF8"/>
+  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">✓ 领域驱动设计：聚合根守死唯一大门 + 值对象 + 强幂等</text>
+
+  <!-- Rich Code Lines -->
+  <text x="86" y="576" fill="#8B949E" font-size="19" class="mono">1</text>
+  <text x="122" y="576" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">public class</tspan> <tspan fill="#7EE787" font-weight="700">StockUnitAggregate</tspan> &#123;</text>
+
+  <text x="86" y="616" fill="#8B949E" font-size="19" class="mono">2</text>
+  <text x="148" y="616" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">private final</tspan> <tspan fill="#79C0FF">BatchExpiryInfo</tspan> batchExpiry; <tspan fill="#7DD3FC" class="sans" font-size="18">// 批次效期值对象</tspan></text>
+
+  <text x="86" y="656" fill="#8B949E" font-size="19" class="mono">3</text>
+  <text x="148" y="656" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">public void</tspan> <tspan fill="#D2A8FF" font-weight="700">allocate</tspan>(<tspan fill="#FF7B72">int</tspan> qty, <tspan fill="#79C0FF">String</tspan> bizFlowNo) &#123;</text>
+
+  <rect x="114" y="672" width="884" height="36" rx="6" fill="#10B981" opacity="0.18"/>
+  <text x="86" y="697" fill="#34D399" font-size="19" class="mono">4</text>
+  <text x="176" y="697" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#7EE787" font-weight="700">assertIdempotent</tspan>(bizFlowNo);     <tspan fill="#6EE7B7" class="sans" font-size="18">// 1. 唯一流水防重复消费</tspan></text>
+
+  <rect x="114" y="712" width="884" height="36" rx="6" fill="#38BDF8" opacity="0.16"/>
+  <text x="86" y="737" fill="#38BDF8" font-size="19" class="mono">5</text>
+  <text x="176" y="737" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#79C0FF" font-weight="700">assertHealthyAndNotRecalled</tspan>();  <tspan fill="#7DD3FC" class="sans" font-size="18">// 2. 过期/召回/亏电拒发</tspan></text>
+
+  <text x="86" y="777" fill="#8B949E" font-size="19" class="mono">6</text>
+  <text x="176" y="777" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#D2A8FF">assertAvailableEnough</tspan>(qty);       <tspan fill="#8B949E" class="sans" font-size="18">// 3. 守住不变量防超卖</tspan></text>
+
+  <text x="86" y="817" fill="#8B949E" font-size="19" class="mono">7</text>
+  <text x="176" y="817" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">this</tspan>.availableQty -= qty; <tspan fill="#FF7B72">this</tspan>.allocatedQty += qty;</text>
+
+  <text x="86" y="857" fill="#8B949E" font-size="19" class="mono">8</text>
+  <text x="176" y="857" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FFA657">recordEvent</tspan>(<tspan fill="#FF7B72">new</tspan> <tspan fill="#79C0FF">StockAllocatedEvent</tspan>(id, qty, bizFlowNo));</text>
+
+  <text x="86" y="886" fill="#8B949E" font-size="19" class="mono">9</text>
+  <text x="148" y="886" fill="#E6EDF3" font-size="20" class="mono">&#125; &#125;</text>
+
+  <!-- Bottom 3 Sibling Aggregates Summary Strip -->
+  <rect x="56" y="914" width="306" height="82" rx="14" fill="#172554" stroke="#818CF8" stroke-width="1.6"/>
+  <text x="76" y="948" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">在途账本聚合</text>
+  <text x="76" y="978" fill="#94A3B8" font-size="15" class="sans">发车挂账 · 短少强制理赔</text>
+
+  <rect x="387" y="914" width="306" height="82" rx="14" fill="#172554" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="407" y="948" fill="#7DD3FC" font-size="18" font-weight="800" class="sans">库位聚合</text>
+  <text x="407" y="978" fill="#94A3B8" font-size="15" class="sans">自检承重 · 防混放 · 盘点锁库</text>
+
+  <rect x="718" y="914" width="306" height="82" rx="14" fill="#172554" stroke="#2DD4BF" stroke-width="1.6"/>
+  <text x="738" y="948" fill="#99F6E4" font-size="18" font-weight="800" class="sans">盘点任务聚合</text>
+  <text x="738" y="978" fill="#94A3B8" font-size="15" class="sans">盲盘→复盘→审批→调平闭环</text>
+  <!-- Footer -->
+  <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 07 / 08 · 代码级架构对比</text>
+</svg>
