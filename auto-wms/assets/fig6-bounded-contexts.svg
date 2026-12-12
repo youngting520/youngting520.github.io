@@ -68,7 +68,7 @@
 
   <!-- ACL Shield Bar Top -->
   <rect x="106" y="280" width="868" height="58" rx="14" fill="#451A03" stroke="#F59E0B" stroke-width="2.4"/>
-  <text x="540" y="317" text-anchor="middle" fill="#FDE68A" font-size="22" font-weight="800" class="sans">ACL 防腐层（海关安检）：屏蔽外部脏概念，翻译为纯净内部通用语言</text>
+  <text x="540" y="317" text-anchor="middle" fill="#FDE68A" font-size="22" font-weight="800" class="sans">ACL 防腐层（海关安检）：隔离外部变化，翻译为统一内部语言</text>
 
   <!-- Arrow -> Core Domain -->
   <line x1="540" y1="338" x2="540" y2="372" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
@@ -76,7 +76,7 @@
   <!-- Core Clean Modular Workshop Frame -->
   <rect x="56" y="378" width="968" height="444" rx="20" fill="#0D192B" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 6"/>
   <rect x="86" y="362" width="330" height="32" rx="16" fill="#0284C7"/>
-  <text x="251" y="384" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">现代化总装车间 · 6 大纯净限界上下文</text>
+  <text x="251" y="384" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">现代化总装车间 · 6 大核心限界上下文</text>
 
   <!-- Row 1 of 3 Contexts -->
   <rect x="84" y="416" width="292" height="174" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>

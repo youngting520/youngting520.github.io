@@ -42,7 +42,7 @@
   <rect x="56" y="176" width="474" height="632" rx="20" fill="#062E2B" stroke="#10B981" stroke-width="2.6"/>
   <rect x="84" y="202" width="236" height="34" rx="8" fill="#059669"/>
   <text x="202" y="225" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">灵魂升维 · AI 时代愈发关键</text>
-  <text x="84" y="276" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">人必须牢牢掌控的 5 件事</text>
+  <text x="84" y="276" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">人需要重点把控的 5 件事</text>
 
   <!-- 5 Rising Items -->
   <rect x="84" y="302" width="418" height="82" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
@@ -79,7 +79,7 @@
   <rect x="550" y="176" width="474" height="632" rx="20" fill="#141B2D" stroke="#64748B" stroke-width="2"/>
   <rect x="578" y="202" width="236" height="34" rx="8" fill="#475569"/>
   <text x="696" y="225" text-anchor="middle" fill="#F1F5F9" font-size="17" font-weight="800" class="sans">外壳降维 · 给 AI 自主空间</text>
-  <text x="578" y="276" fill="#CBD5E1" font-size="26" font-weight="800" class="sans">不必死磕的 4 类编码套路</text>
+  <text x="578" y="276" fill="#CBD5E1" font-size="26" font-weight="800" class="sans">优先级下降的 4 类编码规范</text>
 
   <!-- 4 Lower-Priority Items -->
   <rect x="578" y="308" width="418" height="102" rx="12" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>

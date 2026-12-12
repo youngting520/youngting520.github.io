@@ -90,7 +90,7 @@
   <circle cx="88" cy="506" r="7" fill="#34D399"/>
   <circle cx="112" cy="506" r="7" fill="#38BDF8"/>
   <circle cx="136" cy="506" r="7" fill="#818CF8"/>
-  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">✓ 领域驱动设计：聚合根守死唯一大门 + 值对象 + 强幂等</text>
+  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">✓ 领域驱动设计：聚合根收口唯一入口 + 值对象 + 强幂等</text>
 
   <!-- Rich Code Lines -->
   <text x="86" y="576" fill="#8B949E" font-size="19" class="mono">1</text>

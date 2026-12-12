@@ -101,7 +101,7 @@
   <text x="582" y="508" fill="#FEF3C7" font-size="19" font-weight="700" class="sans">区域仓发 10 桶机油 → 干线途丢 2 桶：</text>
   <text x="582" y="542" fill="#E2E8F0" font-size="18" class="sans">前置仓实收 8 桶，缺口无差异核销闭环</text>
   <rect x="582" y="562" width="414" height="50" rx="10" fill="#450A0A" stroke="#EF4444" stroke-width="1.4"/>
-  <text x="789" y="593" text-anchor="middle" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">2 桶永久悬空 → 对账崩溃 + 门店长期断货</text>
+  <text x="789" y="593" text-anchor="middle" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">2 桶长期悬空 → 对账失真 + 门店持续断货</text>
 
   <!-- Zone 3: Physical vs Business Split Brain + Big Ball of Mud -->
   <rect x="56" y="658" width="968" height="332" rx="18" fill="#2A0B10" stroke="#EF4444" stroke-width="2.6"/>

@@ -97,7 +97,7 @@
   <rect x="56" y="676" width="968" height="316" rx="20" fill="#171E35" stroke="#818CF8" stroke-width="2.4"/>
   <rect x="84" y="700" width="246" height="32" rx="8" fill="#4F46E5"/>
   <text x="207" y="722" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">点几个按钮验收远远不够</text>
-  <text x="348" y="724" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">未来开发者必须答清的 4 个终极问题</text>
+  <text x="348" y="724" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">未来开发者必须答清的 4 个核心问题</text>
 
   <rect x="84" y="752" width="444" height="98" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
   <text x="108" y="790" fill="#38BDF8" font-size="21" font-weight="800" class="sans">① 系统应该做什么？</text>
@@ -105,7 +105,7 @@
 
   <rect x="552" y="752" width="444" height="98" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
   <text x="576" y="790" fill="#F87171" font-size="21" font-weight="800" class="sans">② 什么情况下绝对不能出错？</text>
-  <text x="576" y="826" fill="#CBD5E1" font-size="17" class="sans">划死库存、资金、效期、召回等硬性红线</text>
+  <text x="576" y="826" fill="#CBD5E1" font-size="17" class="sans">明确库存、资金、效期、召回等核心红线</text>
 
   <rect x="84" y="868" width="444" height="98" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
   <text x="108" y="906" fill="#34D399" font-size="21" font-weight="800" class="sans">③ 如何证明 AI 生成的系统达标？</text>

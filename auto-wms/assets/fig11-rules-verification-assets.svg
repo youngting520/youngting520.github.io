@@ -40,7 +40,7 @@
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Top Panel: Rules -> AI 100k Automated Verification -->
   <rect x="56" y="174" width="968" height="394" rx="18" fill="#101B30" stroke="#38BDF8" stroke-width="2.2"/>
-  <text x="84" y="216" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">用“硬规则 + AI 十万次随机压测”，替代人眼硬读几千行代码</text>
+  <text x="84" y="216" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">用“可验证规则 + AI 十万次随机压测”，超越人工读代码</text>
 
   <!-- Left: 5 WMS Invariants -->
   <rect x="84" y="240" width="440" height="300" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
@@ -117,7 +117,7 @@
   <!-- Contrast Strip -->
   <rect x="84" y="900" width="912" height="68" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.4"/>
   <text x="540" y="929" text-anchor="middle" fill="#6EE7B7" font-size="17" font-weight="800" class="sans">✓ 拥有这 7 大资产：将来哪怕推倒重写整套 WMS，迁移风险也能大幅降低</text>
-  <text x="540" y="955" text-anchor="middle" fill="#FCA5A5" font-size="17" font-weight="700" class="sans">✕ 只剩几百万行没人懂规则的祖传代码：AI 再强，重写依然步步惊心</text>
+  <text x="540" y="955" text-anchor="middle" fill="#FCA5A5" font-size="17" font-weight="700" class="sans">✕ 只剩几百万行缺乏规则说明的历史代码：AI 再强，重写仍伴随高风险</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × AI 时代的领域驱动设计</text>

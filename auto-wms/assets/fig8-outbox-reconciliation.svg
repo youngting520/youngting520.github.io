@@ -112,7 +112,7 @@
   <rect x="404" y="498" width="272" height="32" rx="16" fill="#6366F1"/>
   <text x="540" y="520" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线③：自动化对账引擎</text>
   <text x="540" y="568" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">准实时流水对账 + 低峰快照轧差</text>
-  <text x="540" y="604" text-anchor="middle" fill="#C7D2FE" font-size="18" class="sans">自动剔除正常在途时间窗，避免误报</text>
+  <text x="540" y="604" text-anchor="middle" fill="#C7D2FE" font-size="18" class="sans">剔除正常在途时间窗，降低延迟误报</text>
   <text x="540" y="634" text-anchor="middle" fill="#A5B4FC" font-size="17" class="sans">精准揪出每一笔漏推、重消或物理货差单据</text>
 
   <!-- Two Resolution Branches -->
@@ -126,7 +126,7 @@
   <text x="84" y="846" fill="#FFFFFF" font-size="24" font-weight="800" class="sans">自动补推 / 逆向冲红平账</text>
   <text x="84" y="886" fill="#D1FAE5" font-size="18" class="sans">• 判定属于网络抖动漏推或消费失败</text>
   <text x="84" y="918" fill="#D1FAE5" font-size="18" class="sans">• 系统自动触发补偿重放，无需人工值守</text>
-  <text x="84" y="954" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">✓ 彻底告别半夜手写 SQL 改数据库</text>
+  <text x="84" y="954" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">✓ 大幅减少人工连库手写 SQL 修账</text>
 
   <!-- Right Outcome: Physical Audit Workflow -->
   <rect x="560" y="750" width="464" height="236" rx="18" fill="#271705" stroke="#F59E0B" stroke-width="2.4"/>

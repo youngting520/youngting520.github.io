@@ -65,7 +65,7 @@
   <text x="96" y="223" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">1</text>
   <text x="130" y="224" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">PDA 扫 ASN 单号 · 核对数量</text>
   <text x="80" y="264" fill="#BAE6FD" font-size="19" font-weight="600" class="sans">逐箱/逐件扫码累加，实时比对预期到货数</text>
-  <text x="80" y="294" fill="#94A3B8" font-size="18" class="sans">彻底告别纸笔手抄，把住账实相符第一道闸门</text>
+  <text x="80" y="294" fill="#94A3B8" font-size="18" class="sans">取代纸笔手抄与人工录单，把住账实相符第一闸门</text>
 
   <!-- Branch Arrows from Step 1 -->
   <line x1="584" y1="215" x2="636" y2="215" stroke="#F59E0B" stroke-width="2.8" marker-end="url(#arrAmber)"/>
@@ -134,7 +134,7 @@
   <circle cx="100" cy="935" r="22" fill="#10B981"/>
   <text x="100" y="943" text-anchor="middle" fill="#022C22" font-size="22" font-weight="900" class="sans">4</text>
   <text x="140" y="928" fill="#FFFFFF" font-size="26" font-weight="800" class="sans">PDA“扫商品码 + 扫库位码”确认上架</text>
-  <text x="140" y="964" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">实物货架与 WMS 实物库位账瞬间绑定，随时可被极速拣选</text>
+  <text x="140" y="964" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">实物货架与 WMS 实物库位账实时绑定，随时可被极速拣选</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>

@@ -86,7 +86,7 @@
   <rect x="626" y="204" width="184" height="32" rx="8" fill="#059669"/>
   <text x="718" y="226" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">物理唯一事实源</text>
   <text x="626" y="276" fill="#F8FAFC" font-size="28" font-weight="800" class="sans">WMS 实物库存</text>
-  <text x="626" y="310" fill="#6EE7B7" font-size="19" font-weight="700" class="sans">目标：精细库位 · 绝对账实相符</text>
+  <text x="626" y="310" fill="#6EE7B7" font-size="19" font-weight="700" class="sans">目标：精细库位 · 精准账实相符</text>
   <line x1="626" y1="330" x2="998" y2="330" stroke="#115E59" stroke-width="1.5"/>
   <text x="626" y="366" fill="#E2E8F0" font-size="19" class="sans">• 精确到库区、库位、批次与效期</text>
   <text x="626" y="402" fill="#E2E8F0" font-size="19" class="sans">• 追踪 SN 一物一码与良品/次品态</text>
@@ -139,7 +139,7 @@
   <text x="419" y="942" fill="#64748B" font-size="16" class="sans">卸车即越库转交骑手</text>
 
   <rect x="708" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
-  <text x="730" y="852" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">死盯途损与 SN 追责</text>
+  <text x="730" y="852" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">追踪途损与 SN 核销</text>
   <text x="730" y="886" fill="#CBD5E1" font-size="17" class="sans">发 10 块电瓶实收 9 块</text>
   <text x="730" y="914" fill="#CBD5E1" font-size="17" class="sans">锁定丢失 SN 码在哪趟车</text>
   <text x="730" y="942" fill="#64748B" font-size="16" class="sans">理赔核销闭环平账</text>
