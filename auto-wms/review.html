@@ -51,7 +51,18 @@
     .subnav { padding-left:10px; margin:1px 0 6px 6px; border-left:1px solid var(--line); }
     .subnav a { color:var(--ink-muted); font-size:13px; }
     .parts { display:flex; flex-wrap:wrap; gap:12px; }
+    .heti #post-content .review-table th:first-child,
+    .heti #post-content .review-table td:nth-child(2),
+    .heti #post-content .review-table td:nth-child(3) { white-space:nowrap; }
+    .heti #post-content .review-table td:first-child { min-width:165px; }
+    .heti #post-content .review-table td:last-child { min-width:260px; }
+    .heti #post-content .badge-agree { display:inline-block; font-weight:700; color:var(--green); }
+    .heti #post-content .badge-strong { display:inline-block; font-weight:700; color:#a32f25; }
+    .heti #post-content .badge-partial { display:inline-block; font-weight:700; color:#954608; }
+    .heti #post-content .sub-meta { font-size:14px; color:var(--ink-muted); margin:-6px 0 16px; }
     @media (max-width:700px) {
+      .heti #post-content .review-table table { min-width:720px; }
+      .heti #post-content .review-table::before { content:"左右滑动查看完整复审表"; display:block; font-size:12px; color:var(--ink-muted); margin-bottom:5px; }
       .heti #post-content :is(td,th) { font-size:14px; padding:8px 7px; }
       .heti .post-title { font-size:clamp(25px,7.6vw,30px); }
       .heti #post-content pre { font-size:13px; padding:10px; }
@@ -71,7 +82,7 @@
   <div class="shell">
     <header class="site-head">
       <a href="https://youngting520.github.io/index.html" class="brand">youngting520</a>
-      <nav aria-label="网站导航"><a href="https://youngting520.github.io/auto-wms/index.html">系列总览</a><a href="#priorities">修改清单</a></nav>
+      <nav aria-label="网站导航"><a href="https://youngting520.github.io/auto-wms/index.html">系列总览</a><a href="#priorities">修改清单</a><a href="#gemini-review">Gemini 复审</a></nav>
     </header>
     <main class="content-grid">
       <article class="heti">
@@ -95,7 +106,9 @@
 <a href="#diagrams">五、架构图的展示</a>
 <a href="#story">六、贯穿四篇的案例</a>
 <a href="#priorities">七、修改优先级</a>
-<a href="#verdict">八、最终评价</a></nav>
+<a href="#verdict">八、最终评价</a>
+<a href="#gemini-review">九、独立复审意见（Gemini）</a>
+<div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div></nav>
         </details>
         <div id="post-content">
           <div class="lead-box">
@@ -609,6 +622,143 @@ BATTERY_LOW</code></pre>
 </ul>
 <p>我个人最看好的是终篇那个反直觉的库存案例。它有机会成为整套系列里最容易被观众记住、讨论和转发的一段。</p>
 <p><strong>图文版已经接近定稿，口播版值得再做一次专门面向观众的精修。</strong></p>
+
+<section id="gemini-review">
+  <h2>九、独立复审意见（Gemini）</h2>
+  <p class="sub-meta">复审基准：<a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿版本 b06be40</a>（完整核对 4 篇图文、4 篇口播稿、12 张 SVG 及站点封面图） · 2026-12-13</p>
+
+  <div class="lead-box">
+    <p><strong>总体评价：这是一份扎实、高含金量的评审，但建议筛选采纳，不宜 12 条照单全收。</strong></p>
+    <p>经脚本与原文逐行复验，原评审的统计数据（4 篇汉字数 <code>3,691 / 2,041 / 3,113 / 2,982</code>、上篇 19 个英文缩写、194 字与 284 字长段落、SVG 字符密度）基本全部准确；指出的业务概念错误、并发衔接缺口以及终篇“可售量同为 9”的反直觉对照，均具备生产级价值。</p>
+    <p>但同时存在<strong>一处核心策略矛盾</strong>、<strong>一项正文遗漏进清单的项（<code>#past</code>）</strong>，以及几处<strong>优先级偏高或改动波及面未充分提示</strong>的建议。</p>
+  </div>
+
+  <h3 id="gemini-tension">1. 原评审自身的核心内部张力</h3>
+  <ul>
+    <li><strong>一边呼吁做减法</strong>：第三节与第八节指出口播信息密度偏高、时长普遍偏乐观 30%~40%，明确建议“不建议继续无限扩充 WMS 知识点，避免变成仓储教材”。</li>
+    <li><strong>一边继续做加法</strong>：第二节与第七节又同时引入 <strong>5 个新的深度异常或状态机支线</strong>（拣货短缺重分配 6 行表、在途短少预占优先级重算、预占 5 阶段状态机、持久化并发版本区分、多冻结原因叠加）。</li>
+  </ul>
+  <p>如果把这 5 个支线全量写入图文与口播，文章会进一步向教材膨胀。因此落刀前必须先明确一条分流原则：<strong>图文版定位为“深度技术参考”</strong>（纠硬伤 + 1~2 句话极简补丁，严控篇幅）；<strong>口播版若用于录视频，就必须放弃当前页面顶部“与图文版结构完全同步”的约束</strong>，正式升级为面向听众的视频精简脚本。</p>
+
+  <h3 id="gemini-table">2. 对第七节 12 项建议（含 1 项清单遗漏）的逐条复审</h3>
+  <div class="scroll review-table" role="region" tabindex="0" aria-label="Gemini 对 12 项修改建议及 1 项遗漏项的逐条复审">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">原建议与原级别</th>
+          <th scope="col">复审结论与建议级别</th>
+          <th scope="col">性质定性</th>
+          <th scope="col">原文核对与复审理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="p0">P0</span> · <a href="#loss">包装破损直接报盘亏</a></td>
+          <td><span class="badge-agree">完全认同</span><br>维持 <strong>P0 必改</strong></td>
+          <td>事实 / 业务概念错误</td>
+          <td>核对 <a href="https://youngting520.github.io/auto-wms/part2.html#pit-3">part2.html</a>（L112）与 <a href="https://youngting520.github.io/auto-wms/part2-script.html#pit-3">part2-script.html</a>（L90）确有此句。实物仍在货架仅外包装破损，属于<strong>质量异常 / 冻结待检</strong>（在库=1、可分配=0），不是数量缺失的盘亏。改为“账上有最后 1 件、现场找不到发起差异复盘”既准确又紧扣“幽灵库存”。图 06 未出现该句，无需动图。</td>
+        </tr>
+        <tr>
+          <td><span class="p0">P0</span> · <a href="#concurrency">聚合根校验与数据库并发衔接</a></td>
+          <td><span class="badge-agree">完全认同</span><br>维持 <strong>P0 必补</strong>（2 句话）</td>
+          <td>需补充的关键前提</td>
+          <td>核对 <a href="https://youngting520.github.io/auto-wms/part3.html#move-2">part3.html</a>（L141–L163），聚合根代码只写了内存校验，直到 L217 才顺带提了一句乐观锁。在代码框下补 2 句：聚合根负责业务规则校验，持久化层靠库存单元 ID + 余额版本号（区别于防乱序的单据版本）的乐观锁或条件更新保证并发仅一单落库，即可闭环中篇“抢最后 1 件”。（极热点场景可顺口提一句行锁或条件扣减，无需展开。）</td>
+        </tr>
+        <tr>
+          <td><span class="p0">P0</span> · <a href="#expiry">发运消息延迟期间预占先过期超卖</a></td>
+          <td><span class="badge-partial">部分认同</span><br>建议降为 <strong>P1</strong>（轻补 2 句）</td>
+          <td>需补充的前提 / 可选设计</td>
+          <td>技术洞察很准，起因是 <a href="https://youngting520.github.io/auto-wms/part2.html#pit-4">part2.html</a>（L137）写了“若对应预占到期释放，前台可能超卖”。但真实仓配中，<strong>自动释放 TTL 只用于支付前临时锁库存</strong>；一旦支付成功并下发 WMS 履约，本就是不可自动释放的“履约强占用”，不会因 MQ 延迟几分钟就定时释放。下篇补 2 句区分“支付前临时预占 vs 履约期强占用（超时告警查单不盲释）”即可，口播版不必展开 5 步状态机。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#counterexample">终篇增加“可售同为 9”双状态对照</a></td>
+          <td><span class="badge-strong">强烈认同</span><br>建议升为 <strong>P0</strong></td>
+          <td>高价值内容升级</td>
+          <td><strong>全篇评审最具传播力的一条。</strong><a href="https://youngting520.github.io/auto-wms/part4.html#wms-invariants">part4.html</a>（L109–L134）原本已具备全部素材，但未将“正常发运同步（9/9/0 → 可售 9）”与“漏发运消息（9/10/1 → 可售也是 9）”并排呈现。显性对照后，能一针见血说明“AI 只断言表面可售数会漏掉致命账差”。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#scripts">四篇口播减负、案例前移</a></td>
+          <td><span class="badge-strong">强烈认同</span><br>维持 <strong>P1</strong>（录视频前提）</td>
+          <td>表达与结构优化</td>
+          <td>数据完全属实：上篇 19 个英文缩写、“10 件买 2 件”到第 2,325 字才出现；中篇“零件号 / 库存 / 单据”单段 194 字；终篇“七大资产”单段 284 字且连抛 7 组清单。四篇的开场改造与“业务问题先行、DDD 术语后置”方向极好。但需同步修改 8 个页面顶部的“图文版与口播版结构完全同步”文案。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#shortpick">拣货报缺后的订单履约补救</a></td>
+          <td><span class="badge-partial">部分认同</span><br>建议降为 <strong>P2</strong>（图文 2 句）</td>
+          <td>可选业务扩展</td>
+          <td>“30 分钟整单准时履约率”与短缺重分配体现产品深度，但上篇图文已近 3,700 字，新增 6 行异常处理表容易把 WMS 主线冲散成 OMS 教材。图文版在拣货报缺旁补 2 句（同仓其他货位重分配；本仓无货回传 OMS 重寻源或更新预计送达时间）即可，口播版不加。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#intransit">在途短少对已预占订单的影响</a></td>
+          <td><span class="badge-partial">部分认同</span><br>建议降为 <strong>P2</strong>（图文 1 句）</td>
+          <td>可选业务扩展</td>
+          <td>将 10 块电瓶短少 1 块与在途预占串联很巧妙，同样宜克制篇幅。在 <a href="https://youngting520.github.io/auto-wms/part1.html#wms-challenges">part1.html</a>（L288）后追加 1 句“若该批在途已关联急单预占，差异数量须立即退出有效供给，并按履约优先级通知 OMS 重寻源或调整承诺时效”即可，口播版不加。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#holds">多个冻结原因叠加</a></td>
+          <td><span class="badge-partial">部分认同</span><br>建议降为 <strong>P2</strong>（图文 1 句）</td>
+          <td>可选实现细节</td>
+          <td>“电瓶既亏电又被召回，补电完仍不可售”是经典真坑。但 <code>StockUnitAggregate</code> 定位为教学骨架，无需重写代码结构；在代码注释或下方补 1 句“生产中同一库存可能叠加多项冻结原因，须全部解除后才恢复可分配”即可，不进口播。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#ddd">DDD 与传统架构的因果表述</a></td>
+          <td><span class="badge-partial">部分认同</span><br>建议降为 <strong>P2</strong></td>
+          <td>防御性措辞微调</td>
+          <td>核对 <a href="https://youngting520.github.io/auto-wms/part2.html#why-crud-breaks">part2.html</a>（L64–L65），原文其实已较克制（肯定了初期三层 CRUD 的交付效率）。不过在导语顺手补 1 句“DDD 解决的是复杂业务的建模与边界问题，并发控制、可靠消息与对账等工程机制同样不可替代”，可有效规避架构师质疑，改动成本极低。</td>
+        </tr>
+        <tr>
+          <td><span class="p1">P1</span> · <a href="#testing">十万次压测的技术严谨性</a></td>
+          <td><span class="badge-partial">部分认同</span><br>建议降为 <strong>P2</strong>（仅改文字）</td>
+          <td>术语严谨性</td>
+          <td>区分属性测试、状态机、并发、故障注入与性能压测在技术上完全成立。正文把“十万次自动化压测”微调为“十万次量级的自动化验证”较稳妥；但原评审未提示<strong>配图联动成本</strong>（详见下文第 3 节），作为配图短标签暂不必为此重画 3 张图。</td>
+        </tr>
+        <tr>
+          <td><span class="p2">P2</span> · <a href="#audit">审计全盘和批次号限定</a></td>
+          <td><span class="badge-agree">完全认同</span><br>维持 <strong>P2 顺手改</strong></td>
+          <td>行业与合规严谨度</td>
+          <td>核对 <a href="https://youngting520.github.io/auto-wms/part1.html#wms-five-steps">part1.html</a>（L228），“仅当全年 100% 轮盘覆盖……审计才可能豁免”确偏绝对（口播版无此句）；<a href="https://youngting520.github.io/auto-wms/part1.html#wms-challenges">part1.html</a>（L309）与 <a href="https://youngting520.github.io/auto-wms/part1-script.html#wms-challenges">part1-script.html</a>（L165）将召回口径限定为“按商品、厂家 / 供应商与批次号联合定位（或全网唯一内部批次 ID）”也很地道，可避免不同 SKU 撞批号。</td>
+        </tr>
+        <tr>
+          <td><span class="p2">P2</span> · <a href="#timing">口播预计时长重新校准</a></td>
+          <td><span class="badge-agree">完全认同</span><br>维持 <strong>P2</strong>（精简后再改）</td>
+          <td>事实校准</td>
+          <td>11,827 汉字标 27~32 分钟明显偏乐观（按技术口播 260~300 字/分钟应为 40~45 分钟）。建议先决定口播是否精简 20%~30%，定稿后再一次性校准全部 <code>.meta</code> 时长。</td>
+        </tr>
+        <tr>
+          <td><strong>（清单遗漏）</strong> · <a href="#past">终篇对过去工程信任方式概括过绝对</a></td>
+          <td><span class="badge-agree">完全认同</span><br>建议补入 <strong>P1 / P2</strong></td>
+          <td>事实严谨性</td>
+          <td>核对 <a href="https://youngting520.github.io/auto-wms/part4.html#workflow-shift">part4.html</a>（L82）与 <a href="https://youngting520.github.io/auto-wms/part4-script.html#workflow-shift">part4-script.html</a>（L78），均写了“过去建立软件信任的方式很单一 / 非常单一，靠人手写、人评审、手工测试”，易遭老工程师反驳（忽视单测、CI 与静态分析）。<strong>原评审在终篇正文写了这一条，但第七节 12 项优先级表遗漏了它</strong>，其实比多条 P1 更值得顺手修正。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="gemini-blindspots">3. 对原评审本身的 4 点补充与纠偏</h3>
+  <ol>
+    <li><strong>遗漏配图联动成本</strong>：第五节认为“不需要推翻现有 12 张图”，但如果采纳 <a href="#testing"><code>#testing</code></a> 或 <a href="#audit"><code>#audit</code></a> 的字面修改，当前 <a href="https://youngting520.github.io/auto-wms/assets/fig9-ai-workflow-shift.svg">图 10</a>（对抗压测）、<a href="https://youngting520.github.io/auto-wms/assets/fig11-rules-verification-assets.svg">图 12</a>（十万次自动化压测）、<a href="https://youngting520.github.io/auto-wms/assets/fig4-expiry-recall.svg">图 05</a>（输入缺陷批次号）及站点首页封面图 <code>assets/auto-wms-cover.png</code>（十万次规则压测）均印有旧词。建议文字改严谨，配图作为浓缩视觉标签可保留或留待下次统一刷新，避免为了个别词重出多张 PNG。</li>
+    <li><strong>第七节清单漏项</strong>：终篇 <a href="#past">问题二</a> 是非常准确的技术严谨性提醒，却未进入第七节 12 项优先级表，复核时建议补入。</li>
+    <li><strong>第 5、6 节评价</strong>：强烈赞同第五节“全图 → 局部放大 + 压暗背景 → 回全图”的视频后期展示法；<strong>更强烈赞同第六节将四篇库存案例统一为“10 件买 2 件、剩 8 件”</strong>——目前上篇和下篇是“10 件买 2 件”，终篇突然变为“10 件买 1 件”，统一后四篇闭环感会显著增强，且只改终篇几处数字、不伤配图。</li>
+    <li><strong>评分与统计微核</strong>：评分表整体公允，准确反映了“图文专业度高于口播消化效率、后两篇口播门槛更高”的客观落差；仅上篇口播 7.8 分对技术向目标受众略偏严格（主要缺开场钩子而非内容失焦）。字数统计仅一处微小差异：上篇“10 件买 2 件”前文实测为 <code>2,325</code> 汉字（原评审写约 <code>2,344</code> 字），不影响结论。</li>
+  </ol>
+
+  <h3 id="gemini-top3">4. 录制 / 定稿前最值得改的 3 处（按投入产出比排序）</h3>
+  <ol>
+    <li><strong>先修 2 个硬缺口 + 1 处绝对表述（约 10 分钟，必改）</strong>：中篇改掉“外包装破损报盘亏”（<a href="#loss"><code>#loss</code></a>）；下篇在聚合根代码框下补 2 句持久化并发控制衔接（<a href="#concurrency"><code>#concurrency</code></a>）；终篇修正“过去信任方式非常单一”（<a href="#past"><code>#past</code></a>）。</li>
+    <li><strong>升级终篇反直觉案例并统一四篇数字（高记忆点，强烈建议）</strong>：将上、下、终三篇统一为“10 件买 2 件”，在终篇显性加入“正常发运同步 vs 漏发运消息，可售同为 8 件”的 4 行对照表（<a href="#counterexample"><code>#counterexample</code></a> + <a href="#story">第六节</a>）。</li>
+    <li><strong>按使用场景决定口播动刀幅度（二选一，避免两头不靠）</strong>：
+      <ul>
+        <li><strong>方案 A（准备实录视频）</strong>：正式将图文版与口播版解耦，按 <a href="#scripts">第四节</a> 思路对 4 篇口播减负 20%~30%、案例与业务问题前移、缩写放画面，完成后重算 <a href="#timing">时长</a> 并更新顶部版本提示。</li>
+        <li><strong>方案 B（目前以图文阅读为主）</strong>：不大拆口播结构，仅完成上述第 1、2 项，再在图文版顺手补入 4 处 1~2 句话的轻量补丁（<a href="#expiry"><code>#expiry</code></a>、<a href="#audit"><code>#audit</code></a>、<a href="#holds"><code>#holds</code></a>、<a href="#ddd"><code>#ddd</code></a>）即可封版，不再新增表格或长分支。</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="action">
+    <button id="copy-gpt" type="button">复制给 GPT 的复核请求</button>
+    <span id="notice-gpt" role="status">请 GPT 结合第九节复审意见收敛最终修改清单</span>
+  </div>
+</section>
         </div>
       </article>
       <aside class="toc" aria-label="评审目录">
@@ -623,6 +773,8 @@ BATTERY_LOW</code></pre>
 <a href="#story">六、贯穿四篇的案例</a>
 <a href="#priorities">七、修改优先级</a>
 <a href="#verdict">八、最终评价</a>
+<a href="#gemini-review">九、独立复审意见（Gemini）</a>
+<div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div>
       </aside>
     </main>
     <footer class="footer">
@@ -652,6 +804,31 @@ BATTERY_LOW</code></pre>
         field.style.width = '100%';
         field.readOnly = true;
         field.setAttribute('aria-label', '复审请求全文');
+        notice.replaceChildren('请手动复制下方文字', field);
+        field.select();
+      }
+    });
+    document.getElementById('copy-gpt').addEventListener('click', async () => {
+      const message = [
+        '请复核本页底部「九、独立复审意见（Gemini）」对你原评审意见的回应：',
+        'https://youngting520.github.io/auto-wms/review.html#gemini-review',
+        '重点确认以下四点，并给出一份可直接执行的最终精简修改清单（不要直接改原稿）：',
+        '1. 对“图文完整版 vs 视频精简口播版”分流原则是否认同？',
+        '2. 对升降级建议（#counterexample 升 P0；#expiry 降 P1 轻补 2 句；#shortpick/#intransit/#holds/#ddd/#testing 降 P2 克制篇幅；补回清单遗漏的 #past）有哪些同意或不同意？',
+        '3. 是否同意统一四篇库存案例为“10 件买 2 件、剩 8 件”，且仅修改正文文字、不返工现有 12 张配图？',
+        '4. 分别给出“方案 A（准备录视频）”和“方案 B（图文定稿为主）”的最终最小改动清单。'
+      ].join('\n');
+      const notice = document.getElementById('notice-gpt');
+      try {
+        await navigator.clipboard.writeText(message);
+        notice.textContent = '已复制，可粘贴给 GPT 复核';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = message;
+        field.rows = 6;
+        field.style.width = '100%';
+        field.readOnly = true;
+        field.setAttribute('aria-label', '给 GPT 的复核请求全文');
         notice.replaceChildren('请手动复制下方文字', field);
         field.select();
       }
