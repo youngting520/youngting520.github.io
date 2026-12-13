@@ -1,0 +1,72 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #142f37;
+  background: #f5f7f5;
+  font: 17px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-wrap: anywhere;
+}
+main { margin: auto; max-width: 1020px; padding: 32px 30px }
+a { color: #006459; text-underline-offset: 4px }
+header,footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; color: #536c70; font-size: 15px }
+header { border-top: 5px solid #00675d; padding-top: 16px }
+header a,nav a,.episode { text-decoration: none; font-weight: 600 }
+footer { padding: 25px 0 }
+h1,h2,h3,h4,p { margin: 0 }
+h1 { font: 700 clamp(27px,4vw,40px)/1.35 "Songti SC",STSong,serif; margin: 24px 0 10px }
+.intro { max-width: 44em; color: #425b61; margin: 6px 0 }
+nav { margin: 20px 0 28px; display: flex; flex-wrap: wrap; gap: 9px }
+nav a { border: 1px solid #b8d1cc; padding: 9px 14px; border-radius: 8px; font-size: 15px; text-align: center }
+nav .primary { color: white; background: #07685e; border-color: #07685e }
+.episodes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.episode {
+  display: grid; grid-template-columns: 96px 1fr auto; gap: 17px; align-items: center;
+  padding: 17px; border: 1px solid #d3e1de; border-radius: 14px;
+  color: inherit; background: white; font-weight: 400
+}
+.episode:hover, nav a:hover { border-color: #07685e }
+.episode img { display: block; width: 100%; height: auto; border-radius: 7px }
+.episode h2 { margin: 5px 0; font-size: 20px; line-height: 1.35 }
+.episode p { font-size: 15px; line-height: 1.5; color: #456067 }
+.episode small,.label,.meta { font-variant-numeric: tabular-nums; font-size: 14px; color: #4d696e }
+.label,.go { font-weight: 650; color: #07685e }
+.go { font-size: 22px }
+.episode small { display: block; margin-top: 7px }
+section { max-width: 760px; margin: 34px 0; padding-top: 20px; border-top: 3px solid #07685e }
+section h2 { font-size: 24px; line-height: 1.45; margin-bottom: 8px }
+article { margin: 20px 0; padding: 22px; border: 1px solid #d3e1de; border-radius: 12px; background: white }
+article h3 { font-size: 20px; line-height: 1.45 }
+article p+p, h4 { margin-top: 7px }
+article:target,.step:target { outline: 2px solid #129589 }
+.speech { margin: 16px 0; padding-left: 14px; border-left: 3px solid #a8c2bc }
+.step { padding: 14px; margin-top: 13px; background: #f0f6f4; border-radius: 6px; font-size: 16px }
+.step a,.step strong { color: #07685e; font-weight: 600 }
+ul { margin: 6px 0; padding-left: 1.4em }
+table { border-collapse: collapse; margin: 10px 0; width: 100% }
+th,td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #cadaD7 }
+@media(max-width: 860px) {
+  main { padding: 18px 16px }
+  .episodes { grid-template-columns: 1fr; gap: 12px }
+  .episode { grid-template-columns: 82px minmax(0,1fr) auto; gap: 12px; padding: 13px }
+  .episode h2 { font-size: 18px }
+  .episode p { font-size: 14px }
+  .episode small,.label { font-size: 13px }
+  nav { gap: 6px; margin: 17px 0 20px }
+  nav a { padding: 9px 7px; font-size: 14px; flex: 1 0 auto }
+  header,footer { font-size: 14px }
+  .intro { font-size: 16px }
+  article { padding: 15px 12px }
+  .step { padding: 12px 10px }
+  h1 { margin-top: 20px }
+}
+@media(max-width: 420px) {
+  .go { display: none }
+  .episode { grid-template-columns: 25% minmax(0,1fr) }
+}
+@media (max-width: 580px) {
+  nav[aria-label="跳到分集"] { display: grid; grid-template-columns: repeat(3,1fr) }
+  h1 { font-size: clamp(23px,7.1vw,31px) }
+}
+@media (max-width: 360px) {
+  nav[aria-label="配套资料"] a { font-size: 13px; padding-inline: 4px }
+}
