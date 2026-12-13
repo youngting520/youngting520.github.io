@@ -36,15 +36,15 @@
         <div class="mode-switch" role="region" aria-label="版本切换">
           <div class="mode-switch-tabs">
             <a class="mode-tab active" href="part2.html" aria-current="page">完整图文版（含全景图）</a>
-            <a class="mode-tab" href="part2-script.html">纯文字口播版（提词器友好）</a>
+            <a class="mode-tab" href="part2-script.html">精简口播版</a>
           </div>
-          <span class="mode-switch-hint">图文版与口播版结构完全同步，可随时切换</span>
+          <span class="mode-switch-hint">结合仓内和跨仓案例，查看五个架构问题与故障对照表。</span>
         </div>
 
         <header>
           <span class="ep-badge warn">中篇 · 典型架构隐患篇（含全景结构图）</span>
           <h1 class="post-title">不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（2/4） · 预计阅读 / 口播 5~6 分钟</p>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（2/4） · 预计阅读 5 分钟</p>
         </header>
 
         <details class="compact">
@@ -62,7 +62,7 @@
         <div id="post-content">
           <div class="lead-box" id="why-crud-breaks">
             <p>上篇拆解了汽配后市场的三级仓网，以及 WMS 的<strong>“五步核心主线 + 三大汽配重点”</strong>。在业务起步阶段，仓库数量少、商品形态简单，采用经典的<strong>三层架构（Controller → Service → DAO）+ 贫血模型（Anemic Domain Model）</strong>面向数据库表做增删改查（CRUD），配合严格的开发规范，完全可以快速交付并稳定运行。</p>
-            <p><strong>真正引发架构拐点的，是复杂度的叠加。</strong>一旦铺开三级仓网、接入百万级 SKU，把入库、验货、上架、库内管理、出库五步主线，叠加上双层库存同步、全链路在途、多品类效期召回三大重点，传统面向表结构的写法维护成本会非线性攀升，往往集中暴露出五个典型问题。</p>
+            <p>铺开三级仓网后，同一件配件会经历订单预占、仓内分配、跨仓调拨和召回冻结。如果每个入口各写一套校验，改一条规则就要追查多条链路。下面五个问题常出现在这类系统中。<strong>领域驱动设计（DDD）帮助团队划清业务边界、统一规则。</strong>要扛住并发抢单和消息故障，还得落实并发控制、可靠投递和对账。</p>
           </div>
 
           <figure class="diagram-card">
@@ -109,7 +109,7 @@
           <p>当高并发物理作业遇上多级仓网流转，缺乏统一保护边界的系统容易在仓内和跨仓同时出现账实失真：</p>
 
           <ul>
-            <li><strong>仓内冲突 → “幽灵库存”</strong>：城市前置仓面积有限、单品备货很浅，许多配件货架上<strong>只剩最后 1 件</strong>。高峰期，A 修理厂刚下单抢占这一件，B 门店的跨店平调也在申请调拨，同时库管员在 PDA 上对该货位做<strong>动碰盘点</strong>，发现外包装破损需要报盘亏。若多路 Service 各自直接更新明细行，轻则频繁触发数据库 <strong>Deadlock（死锁）</strong> 阻塞急单，重则产生<strong>“幽灵库存”</strong>：系统已承诺修理厂按时送达，拣货员到货架前却无货可拣。</li>
+            <li><strong>前置仓的最后 1 件刹车片</strong>。修理厂的急单和门店的平调单可能同时读到可分配量为 1。若两边只在内存里检查余量，保存时又不校验库存是否已变，两张单都可能分配成功。另一种风险是<strong>“幽灵库存”</strong>。系统显示有 1 件，拣货员到货位却找不到。此时要先报缺、锁定异常货位，发起差异复盘，确认短少后再审批调账。</li>
             <li><strong>跨仓黑洞 → “僵尸在途”</strong>：例如区域仓发出 10 桶机油干线补货，途中破损丢失 2 桶。前置仓按实收 8 桶扫码入库后，若缺少强制的差异核销闭环，差额的 2 桶就会长期悬空，成为消不掉的<strong>“僵尸在途库存”</strong>。这不仅拖累月底财务对账，还会误导补货算法以为 2 桶仍在途中，造成前置仓持续缺货。</li>
           </ul>
 
@@ -134,7 +134,7 @@
               <tr>
                 <td><strong>服务突然宕机</strong></td>
                 <td>WMS 本地事务扣完实物库存、包裹已装车发走，正要发 MQ 通知中台时进程中断</td>
-                <td>业务总库存未扣减，<strong>账比实多</strong>。若对应预占到期释放，前台可能超卖</td>
+                <td>业务总库存未扣减，<strong>账比实多</strong>。如果系统仅凭超时就错误释放履约占用，前台可能超卖</td>
               </tr>
               <tr>
                 <td><strong>消息重复消费</strong></td>

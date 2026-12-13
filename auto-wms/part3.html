@@ -36,15 +36,15 @@
         <div class="mode-switch" role="region" aria-label="版本切换">
           <div class="mode-switch-tabs">
             <a class="mode-tab active" href="part3.html" aria-current="page">完整图文版（含 3 张图 + 代码）</a>
-            <a class="mode-tab" href="part3-script.html">纯文字口播版（提词器友好）</a>
+            <a class="mode-tab" href="part3-script.html">精简口播版</a>
           </div>
-          <span class="mode-switch-hint">图文版与口播版结构完全同步，可随时切换</span>
+          <span class="mode-switch-hint">查看领域边界、聚合根代码与对账流程。</span>
         </div>
 
         <header>
           <span class="ep-badge">下篇 · 领域驱动设计实践篇（含 3 张核心图 + 代码对比）</span>
           <h1 class="post-title">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/4） · 预计阅读 / 口播 7~8 分钟</p>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/4） · 预计阅读 9 分钟</p>
         </header>
 
         <details class="compact">
@@ -114,7 +114,7 @@
           <h2 id="move-2" tabindex="-1">二、充血模型 + 聚合根 + 值对象（附代码对比）</h2>
 
           <div class="callout tip">
-            <div class="callout-title">核心解决：8000 行上帝 Service、幽灵库存、僵尸在途、重复扣减与过期件误发</div>
+            <div class="callout-title">把库存校验集中到聚合根，防止漏检与重复分配</div>
             <p>把原本散落各处的业务规则，装回到领域对象自己身上；并用<strong>聚合（Aggregate）</strong>划出清晰的保护边界，外部想改内部数据，<strong>必须走聚合根（Aggregate Root）这一扇唯一大门</strong>。</p>
           </div>
 
@@ -158,13 +158,15 @@
 }</code></pre>
           </div>
 
-          <p><strong>重复和乱序要分开处理。</strong>同一订单明细分两次发货，每次都有独立的 <code>bizFlowNo</code>，重试沿用原号。操作记录和余额变更在同一事务内提交，数据库对操作号加唯一约束，防止一次操作重复生效。若“释放”先于“预占”到达，两个操作号都合法，消费端还要按单据版本和状态校验先后，缺失前序时暂缓处理并补查。</p>
+          <p><strong>最后 1 件，急单和平调单都通过了校验，谁能拿到？</strong>本例保存时按库存单元 ID 和读取时的<strong>余额版本</strong>做条件更新，成功后版本加一，两个请求只有一个能用原版本提交。另一个请求更新不到记录，须回滚事务，重读库存再判断。</p>
+
+          <p><strong>重复和乱序要分开处理。</strong>同一订单明细分两次发货，每次都有独立的 <code>bizFlowNo</code>，重试沿用原号。操作记录和余额变更在同一事务内提交，数据库对操作号加唯一约束，防止一次操作重复生效。若“释放”先于“预占”到达，两个操作号都合法，消费端还要按<strong>单据版本</strong>和状态校验先后，缺失前序时暂缓处理并补查。</p>
 
           <p><strong>余额回答“还剩多少”，流水回答“怎么变的”。</strong>每次变更都在同一事务内更新余额并追加库存变动流水，记录来源单据、操作号和数量变化。流水只追加，错账用关联原记录的冲正流水更正。需要通知下游时，同一事务还要写入本地消息表（Outbox）。</p>
 
           <h3>仓配协同中的四个核心聚合</h3>
           <ul>
-            <li><strong><code>StockUnitAggregate</code>（库存单元聚合）</strong>把批次号、生产和失效日期、轮胎 DOT 生产周与年份封装成不可变的<strong>值对象（Value Object）</strong>，通过 <code>allocate()</code>、<code>deduct()</code>、<code>freezeByRecall()</code>、<code>adjustByCount()</code> 等业务动作修改库存。分配时只把数量从可分配转为已分配，全仓在库量不变。</li>
+            <li><strong><code>StockUnitAggregate</code>（库存单元聚合）</strong>把批次号、生产和失效日期、轮胎 DOT 生产周与年份封装成不可变的<strong>值对象（Value Object）</strong>，通过 <code>allocate()</code>、<code>deduct()</code>、<code>freezeByRecall()</code>、<code>adjustByCount()</code> 等业务动作修改库存。分配时只把数量从可分配转为已分配，全仓在库量不变。示例简化了库存状态，实际业务中，同一件货可能同时因多个原因被冻结。电瓶补电合格后，若仍在召回范围内，就不能恢复分配。</li>
             <li><strong><code>InTransitLedgerAggregate</code>（在途账本聚合）</strong>属于仓网调度与在途上下文。<code>dispatch()</code> 按实发挂账，按需关联箱号和 SN。<code>receive()</code> 按实收核销。短收先挂差异，核查分批到货、漏扫或途损，再按结果补收、更正或理赔，跟踪至差异核销。</li>
             <li><strong><code>LocationAggregate</code>（库位聚合）</strong>：内聚承重上限、体积容量、批次隔离、防混放约束与盘点锁库状态。无论智能上架推荐还是仓内移库补货，只需统一调用 <code>location.canAccommodate(sku, batch, qty)</code>，校验规则始终收敛在一处。</li>
             <li><strong><code>CountTaskAggregate</code>（盘点任务聚合）</strong>：约束“盲盘初点 → 触发复盘 → 差异审批 → 账面调平”的状态流转，未经审批无法直接修改库存账本。</li>
@@ -207,7 +209,9 @@
             <li><strong>防线 ③ 事后自动对账与分级自愈</strong>。正常同步窗口结束后，按单据明细和操作流水号，核对两端共同记录的<strong>实收、实发与库存调整</strong>，统一仓库、SKU、货权和基本计量单位。纯库内移库不参与跨系统对账。WMS 验算在库余额，库存中心另行验算预占和可售量。漏发的事件可幂等补推，实物短少或破损则转<strong>差异工单</strong>，复核审批后调账。低峰期再按相同口径核对全量快照。</li>
           </ol>
 
-          <p>回到上篇修理厂订购 2 件配件的例子。仓里原有 10 件，库存中心预占 2 件后，可售 8 件。发运确认后，WMS 在库降到 8 件，库存中心扣减总库存并核销这 2 件预占。<strong>两边都记了实发 2 件，可售仍是 8 件。</strong></p>
+          <p>回到修理厂订购 2 件刹车片的例子。仓里原有 10 件，库存中心预占 2 件，可售 8 件。发运确认后，WMS 在库降到 8 件，库存中心收到消息后扣减总库存并核销对应预占。<strong>两边都记了实发 2 件，可售仍是 8 件。</strong></p>
+
+          <p><strong>如果发运消息迟迟没到呢？</strong>临时预占可以设有效期，订单进入正式履约后，超时先告警查单。确认取消且仓库已解除占用后才能释放，确认已发运则核销，避免把骑手手里的货再卖一次。</p>
 
           <div class="callout amber">
             <div class="callout-title">工程落地中的现实取舍（Trade-offs）</div>
