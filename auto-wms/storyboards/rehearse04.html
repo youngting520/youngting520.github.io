@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071620">
+<title>汽配 WMS · 第 4 集分镜预演｜同一件货，两张单怎么分？</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#86f1d4;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;padding:var(--top) 0 var(--bot);font:15px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 50% 0,#153a45,#071620 70%);color:#eff9ff}
+main{width:min(100%,500px)}
+header,.info,.tools{display:flex;align-items:center;justify-content:space-between}
+header{height:37px;font-size:13px;color:#c2d4dd;padding-inline:13px}
+header b{color:var(--mint);letter-spacing:.03em}
+#stage{position:relative;overflow:hidden;aspect-ratio:9/16;width:min(100%,calc((100vh - 160px)*.5625));width:min(100%,calc((100dvh - var(--top) - var(--bot) - 160px)*.5625));min-width:160px;margin:auto;container-type:inline-size;background:#0b1526;cursor:pointer;box-shadow:0 0 0 1px #e4f8ff12,0 8px 45px #0002}
+#stage img,#talk,#loading{position:absolute;inset:0;width:100%;height:100%}
+#talk{background:radial-gradient(ellipse at center,#264652,#102334);text-align:center;padding:20% 6%}
+#talk small{font-size:4.5cqw;letter-spacing:.08em;color:#c6dce5}
+#talk b{display:block;color:var(--mint);font-size:7.5cqw;margin:39% 0 15%}
+#talk strong{display:block;font-size:6.45cqw}
+#loading{background:#0b1526;font-size:5cqw;text-align:center;padding-top:70%;color:var(--mint)}
+#subtitle{position:absolute;inset:78.5% 12% auto 5%;display:grid;place-content:center;min-height:17cqw;font-size:5.28cqw;line-height:1.45;letter-spacing:-.04cqw;font-weight:630;color:white;text-shadow:0 2px 4px #000a;text-align:center;white-space:pre}
+footer{padding:8px 12px 10px}
+.info{height:24px;color:#a8c6d7;font-size:13px}
+#clip{color:var(--mint);font-weight:650}
+#elapsed{font-size:14px;color:white}
+#timeline{display:block;cursor:pointer;accent-color:var(--mint);width:100%;height:30px;margin:0 0 6px}
+.tools{gap:9px}
+button{font:inherit;font-weight:600;color:#ecf9ff;cursor:pointer;border:1px solid #344d5c;background:#142d3b;min-height:44px;border-radius:10px;padding:0 8px;flex:1;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:auto}
+#play{background:var(--mint);border-color:var(--mint);color:#0b3336;flex:1.22}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:359px){header{font-size:12px;padding-inline:10px}header b{letter-spacing:0}}
+@media(max-height:525px) and (orientation:landscape){main{display:grid;grid-template-columns:50% 50%;align-items:center}#stage{grid-area:1/1/3/2;width:min(100%,calc((100dvh - var(--top) - var(--bot) - 4px)*.5625))}header{align-self:end;flex-wrap:wrap;height:auto;gap:5px}footer{align-self:start}.info{flex-wrap:wrap;height:auto;gap:6px}.tools{flex-wrap:wrap}button{font-size:14px;padding:0 4px}}
+</style></head>
+<body><main>
+<header><b>汽配 WMS / 第 4 集</b><span>无声预演 · 等待正式素材</span></header>
+<div id="stage" title="点画面播放或暂停">
+<img data-num="0" fetchpriority="high" src="frames/04-07-03.png" alt="再检查数量" hidden>
+<img data-num="1" fetchpriority="low" src="frames/04-07-04.png" alt="入口不同，规则相同" hidden>
+<img data-num="2" fetchpriority="low" src="frames/04-08-01.png" alt="这条余额属于谁？" hidden>
+<img data-num="3" fetchpriority="low" src="frames/04-08-02.png" alt="先算出分配变化" hidden>
+<img data-num="4" fetchpriority="low" src="frames/04-08-03.png" alt="在库变了吗？" hidden>
+
+
+<img data-num="7" fetchpriority="low" src="frames/04-09-01.png" alt="同时读取 A-01" hidden>
+<img data-num="8" fetchpriority="low" src="frames/04-09-02.png" alt="直接覆盖会怎样？" hidden>
+<img data-num="9" fetchpriority="low" src="frames/04-10-01.png" alt="回到保存之前" hidden>
+<img data-num="10" fetchpriority="low" src="frames/04-10-02.png" alt="急单先提交" hidden>
+<img data-num="11" fetchpriority="low" src="frames/04-11-01.png" alt="旧版本写不进去" hidden>
+<img data-num="12" fetchpriority="low" src="frames/04-11-02.png" alt="系统处理冲突" hidden>
+<img data-num="13" fetchpriority="low" src="frames/04-12-01.png" alt="换库位，再校验" hidden>
+<img data-num="14" fetchpriority="low" src="frames/04-12-02.png" alt="如果备选也被冻结" hidden>
+<div id="talk" hidden><small>04-08　→　04-09</small><b>真人全屏占位</b><strong id="screen"></strong></div>
+<div id="subtitle"></div><div id="loading" hidden>正在载入画面…</div>
+</div>
+<footer>
+<div class="info"><span id="clip"></span><span>本集约 <span id="position"></span></span><span><b id="elapsed"></b> / 02:13</span></div>
+<input type="range" id="timeline" min="0" max="133" step=".1" value="0" aria-label="预演进度">
+<div class="tools"><button id="previous" type="button">上一步</button><button id="play" type="button">播放</button><button id="next" type="button">下一步</button></div>
+</footer></main>
+<script>
+const clips=[{"id": "04-07-03", "start": 0, "end": 5, "caps": [[0.0, "再看数量，申请量得大于零，"], [2.83, "也不能超过可分配量。"]], "screen": ""}, {"id": "04-07-04", "start": 5, "end": 16, "caps": [[5.0, "在这套设计里，\n库存单元就是聚合根，"], [8.9, "统一把这两道关。"], [10.73, "以后哪怕多开一个\n手工补发的入口，"], [14.4, "也得经过它。"]], "screen": ""}, {"id": "04-08-01", "start": 16, "end": 30, "caps": [[16.0, "回到刹车片。"], [17.51, "咱们按仓库、库位和商品编码\n来区分库存单元。"], [22.03, "同一个库位、同一款货，"], [24.4, "要是既有自有货，\n也有供应商寄售货，"], [28.06, "还得按货权分开记。"]], "screen": ""}, {"id": "04-08-02", "start": 30, "end": 37, "caps": [[30.0, "看 A-01 这件，分配给急单，"], [33.5, "可分配量减一，\n已分配量加一。"]], "screen": ""}, {"id": "04-08-03", "start": 37, "end": 44, "caps": [[37.0, "货还在原地，\n全仓在库还是两件。"], [40.09, "到这里，代码算出了\n这笔分配要改哪些数，"]], "screen": ""}, {"id": "04-08", "start": 44, "end": 47, "caps": [[44.0, "接下来还得把结果存进数据库。"]], "screen": "算完了，还得保存"}, {"id": "04-09", "start": 47, "end": 49, "caps": [[47.0, "问题就出在这儿。"]], "screen": "问题就出在这儿"}, {"id": "04-09-01", "start": 49, "end": 61, "caps": [[49.0, "假设两张单几乎同时查库存，"], [52.06, "读到的都是 A-01 的\n第七版余额，"], [55.82, "都看见还能分一件。"], [57.94, "刚才那两道检查，谁都能过。"]], "screen": ""}, {"id": "04-09-02", "start": 61, "end": 72, "caps": [[61.0, "要是两边直接把可分配量\n写成零，"], [64.3, "再各记一条分配明细，"], [66.5, "你查余额，没出现负数。"], [68.92, "可拣货员手里已经有两张单了。"]], "screen": ""}, {"id": "04-10-01", "start": 72, "end": 84, "caps": [[72.0, "咱们重新来一遍。"], [73.85, "这回保存的时候，\n给数据库加个条件。"], [77.77, "找到这个库存单元，"], [79.85, "只有余额版本还停在第七版，\n才能更新。"]], "screen": ""}, {"id": "04-10-02", "start": 84, "end": 93, "caps": [[84.0, "假设急单先提交成功，"], [86.37, "可分配量变成零，\n已分配量变成一，"], [90.16, "版本也跟着升到了第八版。"]], "screen": ""}, {"id": "04-11-01", "start": 93, "end": 99, "caps": [[93.0, "平调单还拿着第七版去更新，"], [96.12, "版本对不上，更新了零行。"]], "screen": ""}, {"id": "04-11-02", "start": 99, "end": 112, "caps": [[99.0, "系统检查到这个结果，"], [101.32, "知道刚才读到的余额已经变了，"], [104.57, "就主动回滚平调单\n这次分配的事务。"], [108.29, "急单刚分到的那件货，\n照样留给它。"]], "screen": ""}, {"id": "04-12-01", "start": 112, "end": 121, "caps": [[112.0, "系统重新查库存，\nB-02 还有一件。"], [115.64, "再查一遍状态和余量，"], [117.79, "都符合要求，才把它分给平调单。"]], "screen": ""}, {"id": "04-12-02", "start": 121, "end": 133, "caps": [[121.0, "要是这件货刚好也被冻结了，"], [123.89, "全仓再找不到合格的货，"], [126.33, "WMS 就得报缺，"], [128.11, "交给订单管理系统重新选仓，"], [131.0, "或者调整交付安排。"]], "screen": ""}];
+const byId=id=>document.getElementById(id);
+const timeline=byId('timeline'),play=byId('play'),back=byId('previous'),next=byId('next');
+const end=clips[clips.length-1].end;
+const clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+let elapsed=0,active=-1,playing=false,lastTime=0,request=0,caption='';
+function paint(t) {
+  elapsed=Math.min(end,Math.max(0,t));
+  let i=clips.findIndex(c=>elapsed<c.end);
+  if(i<0)i=clips.length-1;
+  const current=clips[i];
+  if(i!==active){
+    active=i;
+    byId('clip').textContent=current.id;
+    back.disabled=i===0;next.disabled=i===clips.length-1;
+    const image=document.querySelector('img[data-num="'+i+'"]');
+    document.querySelectorAll('#stage img').forEach(el=>el.hidden=el!==image);
+    byId('talk').hidden=!!image;
+    byId('screen').textContent=current.screen;
+    byId('loading').hidden=!image || image.naturalWidth>0;
+    if(image&&!image.naturalWidth){
+      const ready=()=>{if(active!==i)return;byId('loading').hidden=image.naturalWidth>0;if(!image.naturalWidth){pause();byId('loading').textContent='图片加载失败，请刷新页面。'}};
+      byId('loading').textContent='正在载入画面…';
+      image.onload=ready;image.onerror=ready;if(image.complete)ready();
+    }
+  }
+  const upcoming=current.caps.filter(c=>c[0]<=elapsed).pop()[1];
+  if(caption!==upcoming){caption=upcoming;byId('subtitle').textContent=caption}
+  timeline.value=elapsed;
+  byId('position').textContent=clock(elapsed+138);
+  byId('elapsed').textContent=clock(elapsed);
+  timeline.setAttribute('aria-valuetext',clock(elapsed)+' / 02:13');
+  if(elapsed===end)pause();
+  else play.textContent=playing?'暂停':'播放';
+}
+function pause(){playing=false;cancelAnimationFrame(request);play.textContent=elapsed===end?'重播':'播放'}
+function tick(now){
+  if(!playing)return;
+  if(byId('loading').hidden)paint(elapsed+Math.max(0,now-lastTime)/1000);
+  lastTime=now;
+  if(playing)request=requestAnimationFrame(tick);
+}
+function toggle(){
+  if(playing){pause();return}
+  if(elapsed===end)paint(0);
+  playing=true;lastTime=performance.now();play.textContent='暂停';request=requestAnimationFrame(tick);
+}
+function seek(t){lastTime=performance.now();paint(t)}
+play.onclick=byId('stage').onclick=toggle;
+back.onclick=()=>seek(clips[active-1].start);
+next.onclick=()=>seek(clips[active+1].start);
+timeline.oninput=()=>seek(Number(timeline.value));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',event=>{
+  if(event.target.matches('button,input'))return;
+  if(event.key===' '){event.preventDefault();toggle()}
+  if(event.key==='ArrowLeft')back.click();
+  if(event.key==='ArrowRight')next.click();
+});
+paint(0);
+</script></body></html>
