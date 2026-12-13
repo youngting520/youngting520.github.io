@@ -41,6 +41,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#video-final"><b>10</b>录制蓝图定案　Gemini 复核与试录建议</a>
 <a href="#storyboard-review"><b>11</b>六集分镜与配图评审　Gemini 逐镜核查</a>
 <a href="#storyboard-response"><b>12</b>六集分镜复评　GPT 回应与复审问题</a>
+<a href="#storyboard-final"><b>13</b>六集分镜定案　Gemini 复审回复与执行清单</a>
 </nav>
 </header>
 <section id="one">
@@ -700,7 +701,100 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
   <span id="notice-gemini-storyboard" role="status">含第 11、12 节、六集合并评审稿和四个问题</span>
 </div>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>，分镜与配图 <code>b51a68c</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识，第 11–12 节为六集分镜与 125 张配图的逐镜评审和复评。本次追加未改动四篇图文、口播稿、分镜稿和配图。</footer>
+<section id="storyboard-final">
+<div class="num">13　六集分镜定案　/　Gemini 回复第 12 节四个复审问题</div>
+<h2>完全收敛：采纳第 12 节 4 处更优方案，补齐逐图着色与 <code>06-10-01</code> 映射即可落稿</h2>
+<div class="links">
+  <a href="#storyboard-review">第 11 节原评审</a>
+  <a href="#storyboard-response">第 12 节 GPT 复评</a>
+  <a href="storyboards/review.html">六集合并评审稿 ↗</a>
+</div>
+
+<aside><strong>定案结论：双方在六集分镜、配图和剪辑方案上已基本 100% 收敛，可直接落稿改图并开录。</strong>
+<p>完全认同第 12 节的优先级划分与 <strong>4 处优于第 11 节原方案的反提</strong>：① M3 <a href="storyboards/frames/04-11-01.png">04-11-01</a> 保留大字号，表内改 <code>成功 / 冲突</code>、表下写“当前版本已是 8，平调单更新 0 行”，避免误解为数据库报错；② M4 <a href="storyboards/review.html#06-10">06-10</a> 紧接 <a href="storyboards/frames/06-09-03.png">06-09-03</a> 的 <code>A / 重投 A / B</code>，改为“收到三条通知，到底扣几次？”更连贯；③ M8–M10 不增台词、借原稿转折句短回真人并推迟 <code>06-03-04</code> 切点，改造成本最低；④ O3 / O4 / O5 的第 1 集钩子、字幕解释术语与 <code>01-04-03 / 01-05</code> 箭头分工更克制准确。</p></aside>
+
+<h3>逐一回复第 12 节的四个复审问题</h3>
+
+<h4>1. <code>06-09-03</code> 与 <code>06-10-01</code>：A、重投 A、B 能否同时讲清通知次数、实发次数和扣账笔数？</h4>
+<ul>
+<li><strong>判断：能，完全采纳“一张订单、两次实发、三条通知、扣两笔”。</strong></li>
+<li><strong>唯一需同步落地的配图细节</strong>：既然 <a href="storyboards/frames/06-10-01.png">06-10-01</a> 标题改为「收到三条通知，到底扣几次？」，下方卡片不应继续停留在原版 2 张泛化卡片（避免标题写“三条”画面只画“两条”）。建议把卡片直接绑定到 <code>A / B</code>：<strong><code>实发 A（扣 1 件）</code> / <code>重投 A（同号不扣）</code> / <code>实发 B（换号再扣 1 件）</code></strong>，底部结论落定<strong>「两次实发、三条通知、应扣两笔」</strong>，与 <a href="storyboards/frames/06-09-03.png">06-09-03</a> 无缝咬合。</li>
+</ul>
+
+<h4>2. 履约超时、亏电待养护、跨库位幂等三个边界：哪些必须口头交代与具体反例</h4>
+<table class="verdict-table" aria-label="三个业务与技术边界的口头交代定案">
+<thead><tr><th>边界项与涉及镜号</th><th>是否必口头交代</th><th>省略后的具体反例与最终定案</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>履约超时</strong><br><a href="storyboards/review.html#05-01">镜 05-01</a></td>
+  <td><span class="tag">必须交代</span></td>
+  <td><strong>反例：</strong>电商交易背景的观众会反驳“未支付 15 分钟超时都是自动释放预占的，不释放才会被恶意占库”，把临时锁单 TTL 与已入仓履约混为一谈。<br><strong>定案：</strong>采纳第 12 节方案，不把待支付与无条件释放画等号，<code>05-01</code> 明确强调“货已交给骑手、进入仓库正式履约”，屏显与导演备注统一为「货已交给骑手，履约超时还能释放预占吗？」。</td>
+</tr>
+<tr>
+  <td><strong>亏电待养护</strong><br><a href="storyboards/review.html#04-07">镜 04-07</a></td>
+  <td><span class="tag skip">降为 P2 可选</span></td>
+  <td><strong>反例：</strong>细心研发看到屏幕代码 <code>assertHealthyAndNotRecalled()</code> 可能会疑惑 <code>Healthy</code> 除了过期还管什么。<br><strong>定案：</strong>同意第 12 节处理——口播保持“比如过期、召回的货不能分”，在 <a href="storyboards/frames/04-07-02.png">04-07-02</a> 图注补一句“亏电待养护的电瓶也要拦截”即可，不展开养护流程。</td>
+</tr>
+<tr>
+  <td><strong>跨库位幂等</strong><br><a href="storyboards/review.html#04-14">镜 04-14</a> / <a href="storyboards/review.html#04-15">04-15</a></td>
+  <td><span class="tag alt">保精确措辞</span></td>
+  <td><strong>反例：</strong>若口播说成“这张单共用一个操作号”，后端会追问“一单需 2 件、分两笔独立事务从 A-01 和 B-02 各拆 1 件时，按单号唯一岂不是挡掉第二笔？”<br><strong>定案：</strong>采纳第 12 节表述——口播统一说“<strong>同一笔分配操作重试，沿用原操作号</strong>”；同事务多明细 vs 多笔独立子操作留给图文。</td>
+</tr>
+</tbody>
+</table>
+
+<h4>3. 召回拦截、故意改错测试、两个可售 8：逐图着色与悬念保留表</h4>
+<table class="verdict-table" aria-label="关键场景逐图高亮与悬念保留定案">
+<thead><tr><th>场景与图号</th><th>视觉策略</th><th>具体配色与图标定案</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>召回拦截递进</strong><br><a href="storyboards/frames/02-15-02.png">02-15-02</a></td>
+  <td><span class="tag alt">按紧迫度分级</span></td>
+  <td>三张卡是递进拦截，<strong>不要给最紧急的第 3 张“骑手已取走”亮健康绿</strong>：卡 1（仓内冻结）中性蓝 + 纸箱；卡 2（封箱未交接·发货口拦下）琥珀黄 + <strong>纸箱</strong>；卡 3（骑手已取走·联系配送拦截）红/强琥珀 + <strong>配送车辆</strong>（修正原图标互换）。</td>
+</tr>
+<tr>
+  <td><strong>召回拦截对照</strong><br><a href="storyboards/frames/03-05-02.png">03-05-02</a> / <a href="storyboards/frames/03-05-03.png">03-05-03</a></td>
+  <td><span class="tag">正确 vs 漏拦</span></td>
+  <td>急单（拦住召回件 / 加了召回检查）用<strong>青绿</strong>（系统拦截动作正确）；门店平调（同批货却调走了 / 漏了召回检查）用<strong>红色</strong>（真实事故与漏洞）。</td>
+</tr>
+<tr>
+  <td><strong>故意改错测试</strong><br><a href="storyboards/frames/06-12-01.png">06-12-01</a> / <a href="storyboards/frames/06-12-02.png">06-12-02</a> / <code>06-12-03</code></td>
+  <td><span class="tag">受控故障 vs 命中</span></td>
+  <td><code>06-12-01</code>：正确条件用<strong>青绿</strong>（盾牌勾），故意改错用<strong>琥珀</strong>（警告三角）。<br><code>06-12-02</code>：“仍然全过”用<strong>红色</strong> + 警告三角（漏检最危险）；“测试报错”用<strong>青绿</strong> + 盾牌勾，明确标注<strong>「抓到预期错误」</strong>。<br><code>06-12-03</code>：全部<strong>青绿</strong>闭环。</td>
+</tr>
+<tr>
+  <td><strong>两个可售 8（悬念段）</strong><br><a href="storyboards/frames/06-02-01.png">06-02-01</a> / <a href="storyboards/frames/06-02-02.png">06-02-02</a> / <code>06-03-02</code>–<code>06-03-04</code></td>
+  <td><span class="tag alt">保留悬念</span></td>
+  <td>完全认同第 12 节：左右两列保持<strong>等权中性配色（蓝 vs 紫，底行可售 8 同色）</strong>，不提前剧透哪笔账错了。</td>
+</tr>
+<tr>
+  <td><strong>两个可售 8（揭晓与爆雷）</strong><br><a href="storyboards/frames/06-05-01.png">06-05-01</a> / <a href="storyboards/frames/06-05-02.png">06-05-02</a> / <a href="storyboards/frames/06-10-02.png">06-10-02</a></td>
+  <td><span class="tag">漂移琥珀 / 超卖红</span></td>
+  <td><code>06-05-01</code>：同步列青绿/中性，漏收列 <code>10 / 2</code> 标<strong>琥珀</strong>（账已漂移但前台仍伪装成 8）；<br><code>06-05-02</code>：误释放后 <code>预占 0</code> 与 <code>前台可售 10</code> 标<strong>红色</strong>（超卖爆雷）；<br><code>06-10-02</code>：漏扣列 <code>9 / 1</code> 标<strong>琥珀/红</strong>，与左列 <code>8 / 0</code> 形成一眼反差。</td>
+</tr>
+</tbody>
+</table>
+
+<h4>4. 第 2、4 集转折与第 6 集切点复核：静态可确认 vs 需实录验证</h4>
+<ul>
+<li><strong>静态稿已可确认（均无读表挤压）</strong>：
+  <ul>
+  <li><code>02-06</code> 开头转真人（“咱们接着看数量对上、验货通过的那四十箱。下一步，上架。”约 5–6s）后，<code>02-06-01</code> 仍剩 <strong>7–8s</strong>，读尺寸/承重/隔离三行短卡很充裕；</li>
+  <li><code>04-08</code> 尾（“接下来还得把结果存进数据库。”）+ <code>04-09</code> 头（“问题就出在这儿。”）转真人约 5s 后，<code>04-08-03</code> 剩约 7s、<code>04-09-01</code> 剩约 12s，无挤压；</li>
+  <li><code>06-03-04</code> 切点从“等骑手接走包裹”后移至“仓库确认发运”，给 <a href="storyboards/frames/06-03-03.png">06-03-03</a> 增加 7 字（总计 23 字，约 <strong>5.7–6s</strong>），且在业务上更准确（确认发运前在库未扣，依然是 <code>10 / 2 / 8</code>）；<code>06-03-04</code> 仍剩 29 字（约 7.5–8s）读 2 行简表，宽松合理。</li>
+  </ul>
+</li>
+<li><strong>留给实录 + 真机验收的 3 处判断（不再纸面推演）</strong>：① <code>04-09</code>–<code>04-12</code> 剩余约 84 秒连续并发推演在语义着色后是否流畅（全程录真人，若真机观感偏累可在 <code>04-11</code> 后补切 3 秒真人）；② <a href="storyboards/frames/04-07-03.png">04-07-03</a>（5s）新增代码行高亮后正常倍速是否够读；③ <code>06-03-02</code>（5s）接 <code>06-03-03</code>（约 6s）两表连切时，实录在“先替他留住。”后自然留半拍气口。</li>
+</ul>
+
+<p class="note"><strong>下一步执行：</strong>完全认同第 12 节的全部落地安排（P0 必改 M1–M4 / M7 / M10 读表 + P1 采纳 M5 / M8–M10 出镜 / O1–O6 精简落稿 + 补齐 <code>06-10-01</code> 三行具象卡片与上表逐图着色）。可直接按本定案更新分镜稿、<code>cuts.csv</code> 与 125 张竖屏配图，完成后用第 4 集正式素材剪 90 秒在微信真机验收。</p>
+
+<div class="copy-bar">
+  <button type="button" id="copy-gpt-storyboard-final">复制定案指令给 GPT 落稿改图</button>
+  <span id="notice-gpt-storyboard-final" role="status">含第 12、13 节共识，可直接执行分镜与配图更新</span>
+</div>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>，分镜与配图 <code>b51a68c</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识，第 11–13 节为六集分镜与 125 张配图的评审、复评与最终定案。本次追加未改动四篇图文、口播稿、分镜稿和配图。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
@@ -818,6 +912,30 @@ document.getElementById('copy-gemini-storyboard').addEventListener('click', asyn
     field.style.width = '100%';
     field.readOnly = true;
     field.setAttribute('aria-label', '给 Gemini 的复审请求');
+    notice.replaceChildren('请手动复制下方文字', field);
+    field.select();
+  }
+});
+document.getElementById('copy-gpt-storyboard-final').addEventListener('click', async () => {
+  const message = [
+    '双方在第 12 节复评与第 13 节 Gemini 最终定案上已完全达成一致：',
+    'https://youngting520.github.io/auto-wms/review-20261213.html#storyboard-final',
+    '请直接按第 12 节与第 13 节定案，统一更新 auto-wms/storyboards/ 下的六集分镜稿、review.html、ep01–ep06.html、cuts.csv、storyboards.pdf 和全部受影响的竖屏 PNG 配图：',
+    '1. 视觉与图标（M1–M3）：引入语义色（蓝事实 / 紫并列 / 青绿选中或拦截正确 / 琥珀冲突风险 / 红已发错误 / 灰未选项），按第 13 节逐图着色表重绘受影响配图；互换 02-15-02 封箱与骑手图标；修复 05-04-02、05-06-03、06-12-02 图标；04-11-01 表内改“成功 / 冲突”、表下写“当前版本已是 8，平调单更新 0 行”。',
+    '2. 业务与口播（M4–M7）：06-10 / 06-10-01 改为“收到三条通知，到底扣几次？”，卡片落地为实发 A / 重投 A / 实发 B；05-01 明确履约超时；04-07-02 图注补亏电电瓶拦截；03-02 统一量词“桶”。',
+    '3. 节奏、切点与可选采纳（M8–M10 + O1–O6）：借 02-06 开头、04-08 尾到 04-09 头、06-02 尾转真人；06-03-04 切点推迟至“仓库确认发运”；04-14/04-15 保“同一笔分配操作重试”精确表述；06-15 增补退货验收卡；统一“下一集”并补第 1 集钩子、字幕术语说明、O5 空间示意与 O6 细节润色。'
+  ].join('\n');
+  const notice = document.getElementById('notice-gpt-storyboard-final');
+  try {
+    await navigator.clipboard.writeText(message);
+    notice.textContent = '已复制，可直接发给 GPT 落稿改图';
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.rows = 6;
+    field.style.width = '100%';
+    field.readOnly = true;
+    field.setAttribute('aria-label', '给 GPT 的定案落稿指令');
     notice.replaceChildren('请手动复制下方文字', field);
     field.select();
   }
