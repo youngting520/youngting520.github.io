@@ -36,6 +36,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#listen"><b>05</b>录制前　听感与窄屏预览</a>
 <a href="#gemini-review"><b>06</b>Gemini 复审　采纳与取舍清单</a>
 <a href="#gpt-final"><b>07</b>GPT 最终复核　修改范围与取舍</a>
+<a href="#video-plan"><b>08</b>微信视频号录制方案　Gemini 建议</a>
 </nav>
 </header>
 <section id="one">
@@ -263,7 +264,50 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <p>我收回上篇改倒叙和全系列把「件」改成「盒」的建议。开头先交代在库与可售的区别，就能缩短等待答案的时间。保留收货、验货、上架、库内管理、出库的顺序，也无需另加一件修车、一件备货的情节。选仓时点明要合计仓内作业与配送时间，省去虚构的 27 分钟算例。</p>
 <p>下篇保留原标题。两张单争同一件货只覆盖了并发分配，全文还讨论业务边界、领域事件和策略。图 07 不加跨区连线，终篇图 10 保持原位。「八千行服务类」保留为假设案例，中篇口播和下篇回顾都应让听众知道这是举例。</p>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。第 01–05 节为 GPT 初审，第 06 节为 Gemini 独立复审，第 07 节为 GPT 最终复核。四篇图文和口播稿均未改动。</footer>
+<section id="video-plan">
+<div class="num">08　微信视频号录制方案　/　Gemini 建议</div>
+<h2>保留专业术语与深度：原文为底 + 纯图局部放大讲解</h2>
+<div class="links"><a href="https://youngting520.github.io/auto-wms/index.html">四篇图文与 12 张配图</a><a href="#listen">回看窄屏实测</a><a href="#gpt-final">回看第 07 节共识</a></div>
+
+<aside><strong>作者诉求（本方案前提）</strong>
+<p>计划录制<strong>微信视频号短视频</strong>讲解这四篇文章：希望<strong>以图文原文为基础</strong>，遇到需要讲解的架构图时<strong>只显示图片 + 出现声音讲解</strong>，让观众看清图内细节；不希望使用过度简化的“纯大白话口播稿”，希望做出真正专业的同行分享。</p></aside>
+
+<h3><span class="tag alt">方向认可</span>为什么这个定位是对的？</h3>
+<ol>
+<li><strong>专业分享不该把核心术语全抹掉。</strong> 现版精简口播稿把英文缩写降到了 0 个（连 <code>WMS / DDD / SKU / LPN / Outbox / AI</code> 都被替换）。但在微信视频号的技术与供应链垂类里，真正会点赞、收藏、转发的精准受众（研发、架构师、供应链产品经理、仓储负责人），恰恰看重讲者像同行专家一样直说 <code>WMS / OMS / ATP / LPN / UOM / FEFO / Outbox / 乐观锁</code> 的专业气场。</li>
+<li><strong>讲图时全屏纯图 + 画外音，远比“人像挤占图面”清晰。</strong> 手机竖屏宽度有限，如果人像与架构图同屏并列，1080×1080 的高信息密度图必然被压糊。讲图、看代码和核对库存表时切纯图 + 声音讲解，是最干净专业的做法。</li>
+</ol>
+
+<h3><span class="tag">三个实拍坑</span>直接“照念原文 + 贴整张图”要避开的雷区</h3>
+<ul>
+<li><strong>坑 1：照念书面原文 ≠ 专业，反而像念课文且单集过长。</strong> 四篇图文原文实测为 <code>4,925 / 1,977 / 3,712 / 3,324</code> 汉字（上篇直接照念要 16～18 分钟），包含表格、括号注释与长定语。<strong>解法</strong>：不删专业深度和英文术语，只做“专业口语化”——把表格和长句拆成自然短句，去掉“本例中”“参见下图”等书面连接词，保留全部硬核术语，听起来像资深架构师面对面聊实战。</li>
+<li><strong>坑 2：就算全屏贴整张 1080×1080 原图，竖屏手机小字依然看不清。</strong> 结合<a href="#listen">第 05 节 390px 窄屏实测</a>，图 08 里 20px 的代码字缩放到手机全宽仅约 7px；再加上微信视频号底部的<strong>标题文案区</strong>与右侧的<strong>点赞转发按钮区</strong>，静态整图极易被遮挡或糊成蚂蚁字。<strong>解法（不用重画图，用“一图三切”）</strong>：① 全图停留 2～3 秒建立框架（置于竖屏中上部，避开视频号底部和右侧安全区）；② 讲到具体模块时将局部放大至 150%～180% 填满横宽并加高亮框（如分别推进图 08 的分散校验 / 聚合根代码，或图 09 的左侧 Outbox / 右侧库存中心）；③ 讲完回全图总结 2 秒，切回真人出镜。</li>
+<li><strong>坑 3：纯静态图静止超过 15 秒，完播率会明显掉线。</strong> <strong>解法</strong>：采用<strong>“真人出镜 ↔ 纯图局部放大”交替节奏</strong>——真人出镜讲开场钩子、修理厂 / 仓库现场故事、架构结论与金句收尾（建立个人 IP 信任感）；切纯图画面时，每 8～12 秒随讲解切换一次放大焦点或高亮框。</li>
+</ul>
+
+<h3><span class="tag alt">落地框架</span>集数拆分与画幅建议</h3>
+<table class="verdict-table" aria-label="微信视频号 5 集拆分与配图节奏规划">
+<thead><tr><th>建议集数与主题</th><th>预计时长</th><th>核心配图与镜头切法</th></tr></thead>
+<tbody>
+<tr><td><strong>第 1 集</strong>｜30 分钟达与三级仓网调度</td><td>5～6 分钟</td><td>图 01：全图看 CDC / RDC / FDC，依次放大纵向补货、横向平调与越库</td></tr>
+<tr><td><strong>第 2 集</strong>｜WMS 五步主线与三大难点</td><td>7～8 分钟</td><td>图 02–05：每讲一步放大对应区块；图 04 拆“双层账”与“四类在途”两镜</td></tr>
+<tr><td><strong>第 3 集</strong>｜汽配 WMS 五个常见架构问题</td><td>5～6 分钟</td><td>图 06：逐个高亮 5 个痛点区，重点放大双库位 A-01 / B-02 与消息漏发</td></tr>
+<tr><td><strong>第 4 集</strong>｜领域建模、乐观锁与 Outbox 对账</td><td>7～8 分钟</td><td>图 07–09：图 08 分上下半屏放大代码；图 09 按发端事务 → MQ → 收端 → 对账四步推进</td></tr>
+<tr><td><strong>第 5 集</strong>｜同样可售 8 件哪笔账错了？AI 与验收</td><td>6～7 分钟</td><td>图 10–12 + 五行库存表：先停在两个“8”留白，再逐行点亮总量与预占；图 12 拆验证与资产两镜</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><strong>画幅二选一</strong>：主攻微信视频号信息流推荐，选 <strong>9:16 竖屏</strong>（严格避开底部 20%+ 文案区与右侧按钮安全区，必须配合局部放大）；主攻专业深度课（方便转发技术群、让观众点“全屏”横屏看代码和架构图），可选 <strong>16:9 横屏</strong>，展示大图和代码更从容。</li>
+<li><strong>提词稿做法</strong>：放弃“零英文缩写版口播稿”，直接以四篇<strong>图文原文</strong>为底本，改写成<strong>保留全部核心专业术语 + 标出【真人出镜 / 切全图 / 放大某区域】分镜提示的专业提词脚本</strong>。</li>
+</ul>
+
+<div class="copy-bar">
+<button id="copy-gpt-video" type="button">复制给 GPT 的视频方案评审请求</button>
+<span id="notice-gpt-video" role="status">请 GPT 评审第 08 节的微信视频号录制与分镜方案</span>
+</div>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。第 01–05 节为 GPT 初审，第 06 节为 Gemini 独立复审，第 07 节为 GPT 最终复核，第 08 节为微信视频号录制方案建议。四篇图文和口播稿均未改动。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
@@ -279,6 +323,30 @@ document.getElementById('copy-gpt-final').addEventListener('click', async () => 
   try {
     await navigator.clipboard.writeText(message);
     notice.textContent = '已复制，可粘贴给 GPT 复核';
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.rows = 6;
+    field.style.width = '100%';
+    field.readOnly = true;
+    notice.replaceChildren('请手动复制下方文字', field);
+    field.select();
+  }
+});
+document.getElementById('copy-gpt-video').addEventListener('click', async () => {
+  const message = [
+    '请评审本页第 08 节「微信视频号录制方案 / Gemini 建议」：',
+    'https://youngting520.github.io/auto-wms/review-20261213.html#video-plan',
+    '背景：作者希望用图文原文做专业分享（认为现版零缩写的精简口播稿不够专业），讲到架构图时只显示图片 + 作者声音讲解，让观众看清细节。',
+    '请重点从微信视频号传播、手机清晰度、专业听众体验三个角度评审：',
+    '1. 保留专业术语（WMS/OMS/ATP/LPN/Outbox 等）但对图文原文做“专业口语化+分镜提词”是否合理？哪些术语适合直说，哪些只需放字幕/画面？',
+    '2. 9:16 竖屏（全图 2~3 秒 → 局部放大 150%~180% 跟随讲解 → 回全图）与 16:9 横屏，针对这 12 张 1080×1080 架构图你更推荐哪种，为什么？',
+    '3. 把四篇拆成 5 集（每集 5~8 分钟）以及“真人出镜 ↔ 纯图局部放大”的交替节奏有哪些可优化点或潜在问题？只给建议，不改原稿。'
+  ].join('\n');
+  const notice = document.getElementById('notice-gpt-video');
+  try {
+    await navigator.clipboard.writeText(message);
+    notice.textContent = '已复制，可粘贴给 GPT 评审';
   } catch {
     const field = document.createElement('textarea');
     field.value = message;
