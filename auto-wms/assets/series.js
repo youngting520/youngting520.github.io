@@ -80,4 +80,24 @@
       }
     });
   });
+
+  // 4. Copy pure-text spoken script button
+  document.querySelectorAll(".js-copy-script").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const paragraphs = Array.from(target.querySelectorAll("p"))
+        .map((p) => p.innerText.trim())
+        .filter(Boolean);
+      const plainText = paragraphs.join("\n\n");
+      try {
+        await navigator.clipboard.writeText(plainText);
+        const old = btn.textContent;
+        btn.textContent = "✓ 已复制全文，可直接粘贴提词器";
+        setTimeout(() => (btn.textContent = old), 2200);
+      } catch (_) {
+        btn.textContent = "请手动全选复制";
+      }
+    });
+  });
 })();
