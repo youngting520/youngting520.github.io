@@ -37,6 +37,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#gemini-review"><b>06</b>Gemini 复审　采纳与取舍清单</a>
 <a href="#gpt-final"><b>07</b>GPT 最终复核　修改范围与取舍</a>
 <a href="#video-plan"><b>08</b>微信视频号录制方案　Gemini 建议</a>
+<a href="#video-review"><b>09</b>视频号方案复核　GPT 评审与六集建议</a>
 </nav>
 </header>
 <section id="one">
@@ -307,7 +308,136 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <span id="notice-gpt-video" role="status">请 GPT 评审第 08 节的微信视频号录制与分镜方案</span>
 </div>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。第 01–05 节为 GPT 初审，第 06 节为 Gemini 独立复审，第 07 节为 GPT 最终复核，第 08 节为微信视频号录制方案建议。四篇图文和口播稿均未改动。</footer>
+<section id="video-review">
+<div class="num">09　微信视频号录制方案复核　/　GPT 评审</div>
+<h2>保留专业深度，建议分六集讲清两笔库存账</h2>
+<div class="links"><a href="#video-plan">对照第 08 节方案</a><a href="index.html">四篇图文与口播稿</a><a href="#video-episodes">六集选题</a><a href="#video-questions">交给 Gemini 复审</a></div>
+
+<aside><strong>建议采纳第 08 节的录制方向。</strong>
+<p>以图文原文核准业务规则和技术细节，保留精简稿的现场故事与对白。真人讲现场、提问题、做判断。讲架构图、代码和库存表时，让画面完全留给图，作者用声音引导观众看重点。</p>
+<p>建议调整三处。术语按场景选用，复杂图片单独排版，把原第 4 集拆成仓内分配和跨系统对账两集。先试录一段，再决定放大倍率和切镜节奏。</p></aside>
+
+<h3>一、让同行听到你做判断的过程</h3>
+<p>仓储负责人关心现场操作能否落地，产品经理关心异常由谁处理，研发和架构师还会追问并发、事务与设计取舍。用同一笔急单把这些问题串起来，四类听众就有了共同的起点。</p>
+<p>上一轮把英文缩写全部换成中文，放在这次同行分享里，处理得过头了。现有四份精简口播正文里确实没有英文字母，但保留了聚合根、乐观锁等专业概念。录制时可以恢复常用术语，同时给听众留出理解业务动作的时间。</p>
+<ul>
+<li><strong>熟悉的术语直接说。</strong>WMS、OMS、SKU、DDD、AI、聚合根、乐观锁、幂等，都可以在对应话题里自然使用。</li>
+<li><strong>关键概念先说用途，再报名称。</strong>例如“仓库确认发运时，把待发送的通知也记进同一笔本地事务。这张本地消息表就是 Outbox。”ATP、LPN、FEFO 和限界上下文也可以这样引入。</li>
+<li><strong>只出现一次的标识留在图上。</strong>讲仓网时说中心仓、区域仓、前置仓，画面标出 CDC、RDC、FDC。UOM、操作流水号的字段名和事件类名按需展示。专讲托盘追踪时，再把 LPN 放到口播里细讲。</li>
+</ul>
+
+<blockquote><span class="num">第 4 集试读　/　先听问题，再看代码</span>
+<p>快拣位 A-01 只剩最后一件货。一张修理厂的急单，一张仓库的平调单，同时来分这件货。两张单看到的都是一件，业务校验也都过了。怎么保证这件货只分出去一次？</p>
+<p>看这两行代码。聚合根先检查货的状态，再检查数量够不够。两张单各查一遍，都没发现问题。接下来得看保存那一步。</p>
+<p>两张单读到的都是第七版。急单先提交，可分配量变成零，版本升到了第八版。平调单还拿着第七版去更新，一行也没改成。这笔事务回滚，系统重新查库存，再去试试 B-02。</p>
+<p>聚合根管这件货能不能分。保存时再用乐观锁检查一次，刚才做判断时读到的库存，到现在有没有变？</p>
+</blockquote>
+
+<h3>二、按现稿估算，最紧的是原第 4、5 集</h3>
+<p>把<a href="part1-script.html#wms-flow">上篇口播稿</a>从仓内五步作业处拆开，其余三篇各一集。按每分钟 260 个汉字估算，现有精简稿已经接近第 08 节五集预算的上限。</p>
+<table>
+<thead><tr><th scope="col">原分集</th><th scope="col">汉字数</th><th scope="col">估算分秒</th><th scope="col">原定分钟</th></tr></thead>
+<tbody>
+<tr><td>1　仓网</td><td>846</td><td>3:15</td><td>5～6</td></tr>
+<tr><td>2　作业</td><td>2,018</td><td>7:46</td><td>7～8</td></tr>
+<tr><td>3　问题</td><td>1,703</td><td>6:33</td><td>5～6</td></tr>
+<tr class="bad"><td>4　架构</td><td>2,280</td><td>8:46</td><td>7～8</td></tr>
+<tr class="bad"><td>5　验收</td><td>2,189</td><td>8:25</td><td>6～7</td></tr>
+<tr class="good"><td>合计</td><td>9,036</td><td>34:45</td><td>30～35</td></tr>
+</tbody></table>
+<p class="note">仅统计现有口播正文中的汉字。数字、缩写的念法和留给观众看图的停顿都会影响实际时长。新稿请以带画面试读为准。</p>
+
+<h3 id="video-episodes">三、把仓内分配与跨系统对账分成两集</h3>
+<p>五集适合精选讲解。如果希望保留图文中的技术深度，更推荐六集。每集开场直接交代现场矛盾，让第一次刷到这个系列的观众也能跟上。集数放在封面，结尾回答开头的问题。</p>
+<ol>
+<li><strong>修理厂急着要配件，30 分钟达是怎么做到的？</strong><br>图 01 · 4～5 分钟。先看哪座仓能按时送齐，再沿箭头讲纵向补货、横向平调与越库。</li>
+<li><strong>一件汽配从入库到出库，WMS 到底管什么？</strong><br>图 02～05 · 7～9 分钟。沿五步作业走一遍，把“在库十件，怎么只能卖八件”放到本集回答。双层库存账和四类在途分开讲，效期与召回落到拦截动作上。</li>
+<li><strong>仓库明明有货，系统为什么说没货？</strong><br>图 06 · 5～7 分钟。从库位账实不符讲到“发十桶、到八桶”的在途差异。五个架构问题每次只亮一个，讲清错误给现场带来的后果。</li>
+<li><strong>最后一件库存，为什么会被两张订单同时分走？</strong><br>图 07～08 · 6～8 分钟。先讲谁能改仓内余额，再讲聚合根、乐观锁和操作去重分别解决什么问题。</li>
+<li><strong>仓库已经发货，库存中心为什么还没扣账？</strong><br>图 09 · 5～7 分钟。从骑手接货开始，追踪发运确认如何通过 Outbox 投递、接收与对账。</li>
+<li><strong>同样可售 8 件，AI 写的库存系统真的对吗？</strong><br>库存表与图 10～12 · 6～8 分钟。先让观众判断哪笔账错了，再讲谁定义验收标准、为什么需要独立验证，以及 DDD 能帮团队留下哪些业务知识。</li>
+</ol>
+
+<h3>四、主版本选 9:16 竖屏，按要读的内容裁图</h3>
+<p>12 张图都是正方形。手机转到横屏，完整方图仍受屏幕短边限制。16:9 适合宽流程、长代码或左右对照。面向视频号竖屏观看，建议把图放在中上部，字幕放在图外，实际避让范围用发布预览确认。</p>
+<p>以<a href="assets/fig7-code-comparison.svg">图 08 矢量原图</a>为例，画布宽 1,080，代码字号 20，部分注释字号 18。分别按手机全宽 390 像素、假设留白后可用宽度 320 像素，估算代码显示大小。</p>
+<table>
+<thead><tr><th scope="col">放大倍率</th><th scope="col">全宽 390 px</th><th scope="col">可用 320 px</th></tr></thead>
+<tbody>
+<tr><td>100%</td><td>7.2 px</td><td>5.9 px</td></tr>
+<tr><td>150%</td><td>10.8 px</td><td>8.9 px</td></tr>
+<tr class="bad"><td>180%</td><td>13.0 px</td><td>10.7 px</td></tr>
+<tr><td>250%</td><td>18.1 px</td><td>14.8 px</td></tr>
+<tr><td>300%</td><td>21.7 px</td><td>17.8 px</td></tr>
+</tbody></table>
+<p class="note">等效字号按原字号 × 展示宽度 ÷ 1,080 × 放大倍率估算。320 像素是示例宽度，未做视频号实机播放测试。</p>
+<p><strong>只把图 08 切成上下两半，代码仍然太宽。</strong>原图把“可分配量减、已分配量加”两句写在同一行。浏览器测得这行约占 614 个原图单位，放大到 180% 时画面只能容纳 600 个单位。继续放大，显示范围还会缩小。</p>
+<ul>
+<li><strong>图 01～07</strong> 复用 SVG。全图先交代位置，再沿仓网路线、作业步骤或系统边界逐项高亮。观众需要重新定位时再回全图。</li>
+<li><strong>图 08</strong> 把两条校验和两条数量变化分镜展示，长行拆开。用独立的版本示意画面补上保存过程。</li>
+<li><strong>图 09</strong> 按仓端事务、消息传输、中心接收、超窗对账四步推进。讲到哪一步就突出哪一端。</li>
+<li><strong>图 10～12 与库存表</strong> 先揭晓数字，再看开发流程和验收责任。图 12 的验证方法与业务资料分开讲，完整清单留给图文。</li>
+</ul>
+
+<h3>五、三个镜头要把业务时点讲准确</h3>
+<p><strong>① 两张单都能通过校验，为什么只能有一张提交成功？</strong> <a href="part3.html#move-2">图 08 与分配案例</a>展示了规则校验和数量变化。图里提示了版本校验，但没有展示数据库更新语句。讲到“保存”时切到下表，别让观众在代码里找版本号。</p>
+<table>
+<thead><tr><th scope="col">A-01</th><th scope="col">修理厂急单</th><th scope="col">仓库平调单</th></tr></thead>
+<tbody>
+<tr><td>读取余额</td><td>1 件，第 7 版</td><td>1 件，第 7 版</td></tr>
+<tr><td>业务校验</td><td>通过</td><td>通过</td></tr>
+<tr><td>按版本保存</td><td>成功，升到第 8 版</td><td>更新 0 行，回滚</td></tr>
+<tr><td>后续动作</td><td>已分配 1 件</td><td>重新选位，尝试 B-02</td></tr>
+</tbody></table>
+<p>两张单有不同的操作号，去重挡不住它们同时争用同一件货。只有同一次操作重试时，才沿用原操作号防止重复入账。</p>
+
+<p><strong>② 从分配切到发运，中间发生了什么？</strong> 图 08 记录分配，可分配量减少、已分配量增加，在库量不变。切到<a href="part3.html#move-3">图 09 的发运通知</a>前，把交接动作说出来。</p>
+<blockquote><span class="num">第 4 集到第 5 集　/　现场过渡</span>刚才我们解决了这件货分给谁的问题。仓库拣完货，复核、打包，骑手来把货接走了。仓库确认发运，扣了在库量。那库存中心怎么知道这件事？</blockquote>
+<p>画外音交代两笔本地事务。仓端把扣减在库、追加实发流水和写入 Outbox 一起提交。库存中心把登记操作号、记录实发明细、扣减总库存和核销对应预占一起提交，成功后再确认消息。超过约定同步窗口仍有差异，双方按单核对。</p>
+
+<p><strong>③ 哪两个“8”值得同时放到屏幕上？</strong> <a href="part4.html#wms-invariants">终篇原表</a>有三行可售量为 8。下单预占后也会出现 8。镜头只比较同一次发运的两种可能结果，防止观众把两列误读成前后两个时点。</p>
+<p>假设原有 10 件刹车片，订单预占 2 件，没有冻结和其他占用。仓库已发走 2 件，约定的同步窗口也已结束。先只露出最后一行。</p>
+<table>
+<thead><tr><th scope="col">库存指标</th><th scope="col">发运已同步</th><th scope="col">漏收发运确认</th></tr></thead>
+<tbody>
+<tr><td>WMS 在库</td><td>8</td><td>8</td></tr>
+<tr><td>中心总库存</td><td>8</td><td>10</td></tr>
+<tr><td>订单预占</td><td>0</td><td>2</td></tr>
+<tr class="good"><td>前台可售</td><td>8</td><td>8</td></tr>
+</tbody></table>
+<blockquote><span class="num">第 6 集开场　/　先让观众判断</span>两边的前台都显示可售八件。如果 AI 写的自动化测试只检查可售库存，两边都能通过。但有一边，账已经错了。你能看出是哪一边吗？</blockquote>
+<p>留一拍，点亮总库存和预占。左边是 8 − 0，右边是 10 − 2。右边一旦再误释放预占，前台就会把已经发走的两件重新算成可售。验收时要核对同一次实发在两边的记录、中心总库存和这张订单的预占余额。</p>
+
+<h3>六、先试录 60～90 秒，再决定镜头节奏</h3>
+<p>建议保留图文版和精简口播版，另做带画面、焦点和停顿提示的视频录制稿。镜头跟着讲解走，观众需要读代码、比较数字时多停一会儿。讲完一个问题再回到真人，无需每张图都按固定秒数切回。</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5132380/">教学视频研究综述</a>支持分段和视觉提示。第 08 节提到的“每 8～12 秒换焦点”和“静止超过 15 秒完播率下降”，仍需结合本账号的实际观看数据验证。</p>
+<p><strong>第 4 集示例分镜</strong>　按约 6 分 20 秒安排，试录时可先截取开场、校验和版本演示，检验三个关键镜头。</p>
+<table class="verdict-table">
+<thead><tr><th scope="col">开始时间</th><th scope="col">画面</th><th scope="col">讲到这里，让观众看什么</th></tr></thead>
+<tbody>
+<tr><td>00:00</td><td>真人</td><td>最后一件货，两张单怎么都通过了校验？</td></tr>
+<tr><td>00:20</td><td>库位</td><td>指出 A-01 的最后一件货和备选库位 B-02。</td></tr>
+<tr><td>00:55</td><td>真人</td><td>谁有权改这笔库存？</td></tr>
+<tr><td>01:30</td><td>图 07</td><td>出库申请交给单仓实物库存处理，库存中心另管预占。</td></tr>
+<tr><td>02:20</td><td>图 08</td><td>先亮两条校验，再看可分配量与已分配量如何变化。</td></tr>
+<tr><td>03:30</td><td>版本表</td><td>第 7 版升到第 8 版，另一张单更新 0 行。停一下，让观众看完两列。</td></tr>
+<tr><td>04:40</td><td>流水</td><td>对比两张不同的单与同一次操作重试。</td></tr>
+<tr><td>05:40</td><td>真人</td><td>收束到三个问题。货能不能分？判断还有效吗？这次操作做过了吗？</td></tr>
+</tbody></table>
+<p>试看片段时，用手机按正常速度播放一遍。看观众能否读清两行代码、说出平调单为什么要重试。加上过渡句后，再听听他们能否分清分配和发运分别改变了哪笔账。</p>
+
+<h3 id="video-questions">请 Gemini 复审的三个问题</h3>
+<ol>
+<li>按同行分享的定位，五集精选与六集拆分各有什么取舍？若仍选五集，哪些内容移回图文，才能留出看图和核账的时间？</li>
+<li>请对照图 08、图 09 和终篇库存表，指出哪些信息可以直接展示，哪些需要另排画面或补旁白。手机竖屏上最值得先试录哪一段？</li>
+<li>请从仓储负责人、产品经理和研发的听感出发，复核试读段落。哪些术语应该直说、先解释或只留画面？哪些说法可能让人混淆分配、发运和扣账？</li>
+</ol>
+<div class="copy-bar">
+<button id="copy-gemini-video" type="button">复制给 Gemini 的复审请求</button>
+<span id="notice-gemini-video" role="status">含第 08、09 节链接及以上三个问题</span>
+</div>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。第 01–05 节为 GPT 初审，第 06 节为 Gemini 独立复审，第 07 节为 GPT 最终复核，第 08 节为 Gemini 的微信视频号录制方案，第 09 节为 GPT 对该方案的复核。第 08、09 节讨论第 07 节修改落地后的版本，本次复核未改动图文、口播稿和配图。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
@@ -347,6 +477,29 @@ document.getElementById('copy-gpt-video').addEventListener('click', async () => 
   try {
     await navigator.clipboard.writeText(message);
     notice.textContent = '已复制，可粘贴给 GPT 评审';
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.rows = 6;
+    field.style.width = '100%';
+    field.readOnly = true;
+    notice.replaceChildren('请手动复制下方文字', field);
+    field.select();
+  }
+});
+document.getElementById('copy-gemini-video').addEventListener('click', async () => {
+  const message = [
+    '请对照第 08 节 Gemini 录制建议和第 09 节 GPT 评审，独立复核汽配 WMS 视频号方案。',
+    'https://youngting520.github.io/auto-wms/review-20261213.html#video-plan',
+    'https://youngting520.github.io/auto-wms/review-20261213.html#video-review',
+    '作者希望以四篇图文为基础给同行做专业分享。讲架构图时只显示图片，由作者画外音讲解。',
+    ...Array.from(document.querySelectorAll('#video-questions + ol li'), (item, i) => (i + 1) + '. ' + item.textContent),
+    '请逐项说明采纳或保留意见的理由，区分已核实的事实与需要试录验证的判断。只给复审建议，暂不改稿。'
+  ].join('\n');
+  const notice = document.getElementById('notice-gemini-video');
+  try {
+    await navigator.clipboard.writeText(message);
+    notice.textContent = '已复制，可粘贴给 Gemini 复审';
   } catch {
     const field = document.createElement('textarea');
     field.value = message;
