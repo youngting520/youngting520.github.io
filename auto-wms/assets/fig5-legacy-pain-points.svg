@@ -91,10 +91,10 @@
   <!-- Zone 2: Duplicate allocation and transit variance -->
   <rect x="56" y="432" width="470" height="202" rx="18" fill="#271705" stroke="#F59E0B" stroke-width="2.2"/>
   <text x="84" y="472" fill="#FCD34D" font-size="24" font-weight="800" class="sans">③ 仓内 · 同一件货被重复分配</text>
-  <text x="84" y="508" fill="#FEF3C7" font-size="19" font-weight="700" class="sans">前置仓只剩 1 件可分配的刹车片</text>
-  <text x="84" y="542" fill="#E2E8F0" font-size="18" class="sans">急单和平调单都读到 1 件，分别把余额写成 0</text>
+  <text x="84" y="508" fill="#FEF3C7" font-size="19" font-weight="700" class="sans">两个库位各 1 件，急单和平调单各预占 1 件</text>
+  <text x="84" y="542" fill="#E2E8F0" font-size="18" class="sans">两单都读到 A-01 有 1 件，分别把余量写成 0</text>
   <rect x="84" y="562" width="414" height="50" rx="10" fill="#450A0A" stroke="#EF4444" stroke-width="1.4"/>
-  <text x="291" y="593" text-anchor="middle" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">若提交时不校验，两笔分配可能都成功</text>
+  <text x="291" y="593" text-anchor="middle" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">两张拣货单都指向 A-01，B-02 仍有货</text>
 
   <rect x="554" y="432" width="470" height="202" rx="18" fill="#271705" stroke="#F59E0B" stroke-width="2.2"/>
   <text x="582" y="472" fill="#FCD34D" font-size="24" font-weight="800" class="sans">③ 跨仓 · 在途差异未核销</text>
@@ -114,7 +114,7 @@
   <rect x="100" y="752" width="150" height="40" rx="8" fill="#7F1D1D"/>
   <text x="175" y="778" text-anchor="middle" fill="#FEE2E2" font-size="18" font-weight="800" class="sans">发运消息漏发</text>
   <text x="270" y="778" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">发运已过账，库存中心未扣减</text>
-  <text x="684" y="778" fill="#F87171" font-size="20" font-weight="800" class="sans">预占若到期释放，可能超卖</text>
+  <text x="684" y="778" fill="#F87171" font-size="20" font-weight="800" class="sans">未核实发运就释放预占，可能超卖</text>
 
   <!-- Failure Strip B -->
   <rect x="84" y="822" width="912" height="72" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>

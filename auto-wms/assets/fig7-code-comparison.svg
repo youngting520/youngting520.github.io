@@ -104,14 +104,14 @@
 
   <rect x="114" y="672" width="884" height="36" rx="6" fill="#10B981" opacity="0.18"/>
   <text x="86" y="697" fill="#34D399" font-size="19" class="mono">4</text>
-  <text x="176" y="697" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#7EE787" font-weight="700">assertIdempotent</tspan>(bizFlowNo);     <tspan fill="#6EE7B7" class="sans" font-size="18">// 1. 按操作号去重</tspan></text>
+  <text x="176" y="697" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#6EE7B7" class="sans" font-size="18">// 调用方在同一事务中登记操作号，数据库用唯一约束防止重复执行</tspan></text>
 
   <rect x="114" y="712" width="884" height="36" rx="6" fill="#38BDF8" opacity="0.16"/>
   <text x="86" y="737" fill="#38BDF8" font-size="19" class="mono">5</text>
-  <text x="176" y="737" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#79C0FF" font-weight="700">assertHealthyAndNotRecalled</tspan>();  <tspan fill="#7DD3FC" class="sans" font-size="18">// 2. 过期/召回/亏电拒发</tspan></text>
+  <text x="176" y="737" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#79C0FF" font-weight="700">assertHealthyAndNotRecalled</tspan>();  <tspan fill="#7DD3FC" class="sans" font-size="18">// 1. 过期/召回/亏电拒发</tspan></text>
 
   <text x="86" y="777" fill="#8B949E" font-size="19" class="mono">6</text>
-  <text x="176" y="777" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#D2A8FF">assertAvailableEnough</tspan>(qty);       <tspan fill="#8B949E" class="sans" font-size="18">// 3. 分配量须为正且不超可分配量</tspan></text>
+  <text x="176" y="777" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#D2A8FF">assertAvailableEnough</tspan>(qty);       <tspan fill="#8B949E" class="sans" font-size="18">// 2. 分配量须为正且不超可分配量</tspan></text>
 
   <text x="86" y="817" fill="#8B949E" font-size="19" class="mono">7</text>
   <text x="176" y="817" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">this</tspan>.availableQty -= qty; <tspan fill="#FF7B72">this</tspan>.allocatedQty += qty;</text>

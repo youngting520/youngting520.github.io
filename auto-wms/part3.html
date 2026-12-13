@@ -9,6 +9,20 @@
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
+  <style>
+    .heti #post-content .design-check thead th { background:var(--green); color:white; }
+    .heti #post-content .design-check th:first-child { width:18%; }
+    .heti #post-content .design-check th:last-child { width:24%; }
+    .heti #post-content .design-check td { text-align:left; }
+    @media (max-width:640px) {
+      .heti #post-content table.design-check, .heti #post-content .design-check :is(tbody,tr) { display:block; }
+      .heti #post-content .design-check thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+      .heti #post-content .design-check tr { margin-bottom:12px; border:1px solid #d2c7b9; }
+      .heti #post-content .design-check tbody th:first-child { display:block; width:100%; text-align:left; border:0; }
+      .heti #post-content .design-check td { display:grid; grid-template-columns:4.5em 1fr; gap:8px; border:0; border-top:1px solid #d2c7b9; }
+      .heti #post-content .design-check td::before { content:attr(data-label); color:var(--green); font-weight:600; }
+    }
+  </style>
 </head>
 <body>
   <div class="read-progress" id="readProgress"></div>
@@ -44,7 +58,7 @@
         <header>
           <span class="ep-badge">下篇 · 领域驱动设计实践篇（含 3 张核心图 + 代码对比）</span>
           <h1 class="post-title">管理百万种配件，如何用领域驱动设计重构 WMS？</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/4） · 预计阅读 9 分钟</p>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/4） · 预计阅读 10 分钟</p>
         </header>
 
         <details class="compact">
@@ -55,7 +69,7 @@
             <a href="#move-2">二、聚合根、值对象与库存分配（含代码对比）</a>
             <a href="#move-3">三、领域事件、可靠投递与自动对账</a>
             <a href="#move-4">四、领域服务与策略抽象</a>
-            <a href="#summary-table">重构前后的五项设计对比</a>
+            <a href="#summary-table">哪些机制解决了哪些问题？</a>
             <a href="#conclusion">何时值得引入领域驱动设计？</a>
           </nav>
         </details>
@@ -64,7 +78,7 @@
           <div class="lead-box" id="what-is-ddd">
             <p>修理厂刚订下 2 件刹车片，还没发货。仓管在货架上数到 10 件，接单员查到的却只有 8 件可售。为什么同一批货会有两个数？</p>
             <p>仓库按型号、规格等区分商品，每种单独记账的商品就是一个库存单位（SKU）。对这款刹车片，仓库管理系统（WMS）记录的是<strong>在库量</strong>，库存中心计算<strong>可售量</strong>时，还要扣除订单已预占的 2 件。</p>
-            <p><strong>领域驱动设计（DDD）</strong>让业务人员和研发一起明确这些概念的含义，再据此组织代码。本篇先用<strong>战略设计</strong>明确各模块的职责，再用<strong>战术设计</strong>说明库存分配等规则如何落实到代码中。</p>
+            <p><strong>领域驱动设计（DDD）</strong>让业务人员和研发一起明确这些概念的含义，再据此组织代码。本篇先用<strong>战略设计</strong>明确各模块的职责，再用<strong>战术设计</strong>把库存分配规则写进代码。至于两张单同时选中同一件货、发运消息没送到这类问题，还要看数据库如何处理并发，系统之间如何传递消息、核对库存。</p>
           </div>
 
           <hr>
@@ -115,12 +129,12 @@
 
           <div class="callout tip">
             <div class="callout-title">急单和平调单如何共用同一套分配规则？</div>
-            <p>库存单元既记录数量和状态，也负责校验分配条件，这种设计常称为<strong>充血模型</strong>。需要保持一致的相关对象组成一个<strong>聚合（Aggregate）</strong>，由<strong>聚合根（Aggregate Root）</strong>提供统一的修改入口。本例以库存单元为聚合根，急单和平调单都调用它的 <code>allocate()</code> 方法。</p>
+            <p>采用三层架构时，可以把急单、平调、补发共用的校验集中在一个分配服务里。本文把规则放进领域模型。库存单元既记录数量和状态，也负责校验分配条件，这种设计常称为<strong>充血模型</strong>。需要保持一致的相关对象组成一个<strong>聚合（Aggregate）</strong>，由<strong>聚合根（Aggregate Root）</strong>提供统一的修改入口。本例以库存单元为聚合根，急单和平调单都调用它的 <code>allocate()</code> 方法。</p>
           </div>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig7-code-comparison.svg" alt="对比分散在各入口的库存校验和聚合根中的集中校验，包括批次效期、分配数量和操作去重" width="1080" height="1080">
+              <img src="assets/fig7-code-comparison.svg" alt="聚合根集中校验库存状态和分配数量，数据库按操作号去重、按余额版本处理并发" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
               <span class="diagram-caption"><strong>图 08｜库存分配代码对比：分散校验与集中校验</strong></span>
@@ -131,9 +145,11 @@
             </figcaption>
           </figure>
 
-          <p>同一款机油，两个库位各有 5 瓶，分配时得知道锁了哪一处。本例按<strong>仓库、库位、SKU</strong>区分库存余额，按需细分货权、批次、容器号（LPN）和库存状态。余额表对选定的维度组合加唯一约束，防止重复建账。<code>StockUnitId</code> 是库存单元的稳定标识，冻结时可以改变状态，仍能按原编号追溯。</p>
+          <p>回到中篇的两张单。前置仓有 2 件同款刹车片，靠近打包台的 A-01 和稍远的 B-02 各有 1 件，都符合出库条件。<strong>库存中心已为修理厂急单和门店平调单各预占 1 件，WMS 再决定各从哪个库位拣。</strong>如果全仓只有 1 件，已经预占给急单，平调单就不能绕过库存中心来分这件货。</p>
 
-          <p>下面的代码用到了轮胎的生产周和年份。对于带有美国交通部（DOT）标记的轮胎，读取胎侧轮胎识别码的末四位即可。例如，2524 表示 2024 年第 25 周。</p>
+          <p>本例按<strong>仓库、库位、SKU</strong>区分库存余额，按需细分货权、批次、容器号（LPN）和库存状态。余额表对选定的维度组合加唯一约束，防止重复建账。<code>StockUnitId</code> 是库存单元的稳定标识，冻结时可以改变状态，仍能按原编号追溯。</p>
+
+          <p>下面的代码只展示聚合根怎样校验规则、变更数量和记录事件。批次信息中还会用到轮胎的生产周和年份。对于带有美国交通部（DOT）标记的轮胎，读取胎侧轮胎识别码的末四位即可。例如，2524 表示 2024 年第 25 周。</p>
 
           <div class="code-box">
             <div class="code-box-head">
@@ -148,10 +164,9 @@
     <span class="kw">private</span> <span class="ty">StockStatus</span> status; <span class="cm">// HEALTHY / FROZEN_EXPIRED / FROZEN_RECALLED / BATTERY_LOW</span>
 
     <span class="kw">public void</span> <span class="fn">allocate</span>(<span class="kw">int</span> qty, <span class="ty">String</span> bizFlowNo) {
-        <span class="cm">// 调用前按单据版本和状态校验顺序。去重还需同一事务内的唯一约束。</span>
-        <span class="ok">assertIdempotent</span>(bizFlowNo);          <span class="cm">// 1. 按操作流水号防重复分配</span>
-        <span class="ok">assertHealthyAndNotRecalled</span>();        <span class="cm">// 2. 过期/召回/亏电状态在聚合根内拦截</span>
-        <span class="fn">assertAvailableEnough</span>(qty);           <span class="cm">// 3. 分配量须为正且不超过可分配量</span>
+        <span class="cm">// 调用方在同一事务中登记操作号，数据库用唯一约束防止重复执行</span>
+        <span class="ok">assertHealthyAndNotRecalled</span>();        <span class="cm">// 1. 过期/召回/亏电状态在聚合根内拦截</span>
+        <span class="fn">assertAvailableEnough</span>(qty);           <span class="cm">// 2. 分配量须为正且不超过可分配量</span>
 
         <span class="kw">this</span>.availableQty -= qty;
         <span class="kw">this</span>.allocatedQty += qty;
@@ -160,11 +175,17 @@
 }</code></pre>
           </div>
 
-          <p><strong>最后 1 件，急单和平调单都通过了校验，谁能拿到？</strong>本例保存时按库存单元编号和读取时的<strong>余额版本</strong>做条件更新，成功后版本加一，两个请求只有一个能用原版本提交。另一个请求更新不到记录，须回滚事务，重读库存再判断。</p>
+          <p><strong>两张单都通过了校验，为什么还要检查余额版本？</strong>两张单都优先选了 A-01，读到的可分配量都是 1，余额版本都是 7。保存时，数据库只更新库存单元编号匹配、版本仍为 7 的那条余额。假设急单先提交，A-01 的可分配量降到 0，已分配量升到 1，版本升到 8。</p>
 
-          <p><strong>重复和乱序要分开处理。</strong>同一订单明细分两次发货，每次都有独立的 <code>bizFlowNo</code>，重试沿用原号。操作记录和余额变更在同一事务内提交，数据库对操作号加唯一约束，防止一次操作重复生效。若“释放”先于“预占”到达，两个操作号都合法，消费端还要按<strong>单据版本</strong>和状态校验先后，缺失前序时暂缓处理并补查。</p>
+          <p>平调单用第 7 版更新，影响行数为 0。这笔事务回滚后，系统重新读取库存，改选 B-02，校验通过后再提交。这就是<strong>乐观锁</strong>。如果重选后仍找不到合格的货，WMS 要把缺货结果回传给订单管理系统，由它重新选仓或调整交付安排。</p>
 
-          <p><strong>余额回答“还剩多少”，流水回答“怎么变的”。</strong>每次变更都在同一事务内更新余额并追加库存变动流水，记录来源单据、操作号和数量变化。流水只追加，错账用关联原记录的冲正流水更正。需要通知下游时，同一事务还要写入本地消息表（Outbox）。</p>
+          <p><strong>同一笔分配重试，怎么避免多占一件？</strong>同一笔操作重试时沿用原操作流水号（<code>bizFlowNo</code>）。数据库对操作记录表的流水号加唯一约束，聚合根无需加载历史流水。急单和平调单用的是两个不同的操作号，所以仅靠去重，无法防止两张单分到同一件货。</p>
+
+          <p><strong>登记操作号、更新余额、写分配明细、追加库存变动流水</strong>在同一个本地事务中完成，任何一步失败都一起回滚。需要通知下游时，待发送事件也在这笔事务中写入本地消息表（Outbox）。</p>
+
+          <p><strong>余额回答“还剩多少”，流水回答“怎么变的”。</strong>流水记录来源单据、操作号和数量变化，只能追加。发现错账时，另写一笔关联原记录的冲正流水。</p>
+
+          <p><strong>消息顺序还要看单据版本和状态。</strong>例如，“释放”先于“预占”到达，两条消息的操作号都合法，去重无法判断先后。接收方发现缺少前序操作，要暂缓处理并补查。</p>
 
           <h3>仓配协同中的四个核心聚合</h3>
           <ul>
@@ -180,7 +201,7 @@
 
           <div class="callout tip">
             <div class="callout-title">仓库已发运，库存中心没收到消息怎么办？</div>
-            <p>WMS 通过领域事件通知下游哪些业务已经完成。为了及时发现和处理漏发、重复消费等问题，团队还要安排消息补发、监控告警和跨系统对账。</p>
+            <p>领域事件描述仓库里发生了什么。要让库存中心也记上这笔发运，WMS 需要可靠地投递消息，库存中心要防止重复入账，双方还要按单对账。</p>
           </div>
 
           <h3>1. 各系统如何响应领域事件</h3>
@@ -206,7 +227,7 @@
           </figure>
 
           <ol>
-            <li><strong>用本地消息表（Transactional Outbox）记录待发送事件</strong>。发运时，WMS 在<strong>同一个本地事务</strong>内更新库存余额、追加实发流水、写入待发送事件。如果事务提交后发送进程意外中断，重启后仍可将待发事件补发至消息队列（MQ）。接收方按操作流水号幂等处理。</li>
+            <li><strong>用本地消息表（Transactional Outbox）记录待发送事件</strong>。发运时，WMS 在<strong>同一个本地事务</strong>内更新库存余额、追加实发流水、写入待发送事件。如果事务提交后发送进程意外中断，重启后仍可将待发事件补发至消息队列（MQ）。接收方按操作流水号去重，确保同一笔发运只生效一次，这就是幂等处理。同一张单分两次发货，两次发运要用不同的操作号。</li>
             <li><strong>监控消息和库存异常</strong>。跟踪消息消费延迟的第 99 百分位数（P99）。例如，P99 为 2 秒，表示在统计时段内，约 99% 的消息消费延迟不超过 2 秒。多次重试仍失败的消息进入<strong>死信队列</strong>。对队列积压、可分配库存为负或预占超出允许额度等异常分级告警。</li>
             <li><strong>自动对账，按差异原因分别处理</strong>。正常同步窗口结束后，按单据明细和操作流水号核对两端共同记录的<strong>实收、实发与库存调整</strong>，统一仓库、SKU、货权和基本计量单位。纯库内移库不参与跨系统对账。WMS 验算在库余额，库存中心另行验算预占和可售量。漏发的事件可沿用原操作号补发，实物短少或破损则转<strong>差异工单</strong>，复核审批后调账。低峰期再按相同口径核对全量快照。</li>
           </ol>
@@ -238,41 +259,65 @@
 
           <hr>
 
-          <h2 id="summary-table" tabindex="-1">重构前后的五项设计对比</h2>
+          <h2 id="summary-table" tabindex="-1">哪些机制解决了哪些问题？</h2>
 
-          <table>
+          <table class="design-check">
             <thead>
               <tr>
-                <th>核心维度</th>
-                <th>传统三层架构、增删改查（CRUD）与贫血模型</th>
-                <th>引入领域驱动设计之后</th>
+                <th scope="col">具体问题</th>
+                <th scope="col">改造前</th>
+                <th scope="col">改造后</th>
+                <th scope="col">起作用的机制</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>模型与边界</strong></td>
-                <td>原厂零件号、库存单位、单件序列号和在途数量共用一张表，记录粒度不清</td>
-                <td>4 个仓内执行域与 2 个协作域分工，防腐层隔离外部变化</td>
+                <th scope="row">库存口径混淆</th>
+                <td data-label="改造前">客服把在库量当成可售量</td>
+                <td data-label="改造后">仓库记录在库量，库存中心计算渠道可售量</td>
+                <td data-label="关键机制">通用语言与限界上下文</td>
               </tr>
               <tr>
-                <td><strong>业务校验与幂等</strong></td>
-                <td>多个入口各自校验，规则变更时可能漏改</td>
-                <td>聚合根校验业务规则，按操作号去重，按版本和状态处理乱序</td>
+                <th scope="row">召回规则漏改</th>
+                <td data-label="改造前">急单拦住了召回件，平调单却能分到</td>
+                <td data-label="改造后">两个入口都由库存单元校验批次和状态</td>
+                <td data-label="关键机制">聚合根统一校验</td>
               </tr>
               <tr>
-                <td><strong>在途与盘点控制</strong></td>
-                <td>拣货报缺后未复盘，调拨短收长期未核销</td>
-                <td>在途短少挂差异，核查后核销，盘点差异审批后调账</td>
+                <th scope="row">并发重复分配</th>
+                <td data-label="改造前">两张拣货单都指向 A-01 的同一件货</td>
+                <td data-label="改造后">一张单分到 A-01 的货，另一张改选 B-02</td>
+                <td data-label="关键机制">乐观锁校验余额版本</td>
               </tr>
               <tr>
-                <td><strong>双账异步一致性</strong></td>
-                <td>消息漏发或重复消费可能导致漏扣或重复扣减，需人工核查</td>
-                <td>本地消息表可靠投递，按共享事件对账，另行验算预占和可售量</td>
+                <th scope="row">重试多占库存</th>
+                <td data-label="改造前">重试一次，多占一件</td>
+                <td data-label="改造后">重试沿用原操作号，操作记录与库存变更一起提交</td>
+                <td data-label="关键机制">唯一约束与本地事务</td>
               </tr>
               <tr>
-                <td><strong>业务规则扩展</strong></td>
-                <td>多项规则共用一组 <code>if-else</code> 分支，修改时可能影响其他业务</td>
-                <td>寻源、库位推荐和品类效期规则可分别调整</td>
+                <th scope="row">发运消息漏发</th>
+                <td data-label="改造前">仓库已扣账，发送进程中断后通知丢失</td>
+                <td data-label="改造后">发运过账时保存待发事件，恢复后补发</td>
+                <td data-label="关键机制">本地消息表与重试</td>
+              </tr>
+              <tr>
+                <th scope="row">两套账有差异</th>
+                <td data-label="改造前">前台同样显示可售 8 件，漏记实发却没被发现</td>
+                <td data-label="改造后">同步窗口结束后逐笔核对实发，另行验算预占和可售量</td>
+                <td data-label="关键机制">按单对账与差异核查</td>
+              </tr>
+              <tr>
+                <th scope="row">差异未处理</th>
+                <td data-label="改造前">调拨短收长期挂账，盘点报差后无人复核</td>
+                <td data-label="改造后">短收查明原因后核销，盘点差异复核审批后调账</td>
+                <td data-label="关键机制">差异处理与审批流程</td>
+              </tr>
+              <tr>
+                <th scope="row">多处修改规则</th>
+                <td data-label="改造前">快拣位优先的规则要在上架、移库两处修改</td>
+                <td data-label="改造后">上架和移库共用库位推荐服务，只调整排序策略</td>
+                <td data-label="关键机制">领域服务与策略拆分</td>
               </tr>
             </tbody>
           </table>
@@ -283,9 +328,9 @@
 
           <p><strong>一条业务规则变化时，团队需要协调多少人、修改多少处代码？</strong></p>
 
-          <p>如果一家汽配门店只需记录采购、销售和库存，规则也相对稳定，使用现成的进销存软件或开发常规 CRUD 系统，通常成本更低、交付更快。</p>
+          <p>同一套 WMS 可以保留三层架构，在部分模块采用领域驱动设计。仓库地址、库位名称、字典项等资料，如果校验简单，用常规的增删改查（CRUD）就够了。库存分配与冻结、跨仓短收、发运前后撤单，往往牵涉多个岗位和多条相互影响的规则，值得优先做领域建模。</p>
 
-          <p>在本文的百万 SKU 三级仓网里，中心仓、区域仓和前置仓需要协调入库、验货、上架、库内管理和出库，核对两套账的共同记录，跟踪在途数量与各品类的批次效期。对承诺 30 分钟送达的订单，还要考虑调拨、拣货和配送需要的时间。领域驱动设计能帮助仓管、产品经理和研发把这些判断条件写清楚，明确每条规则由哪个模块负责。</p>
+          <p>单看 SKU 数量，无法判断引入 DDD 是否划算。即使管理百万种配件，也要看<strong>哪些规则相互依赖、多久变一次、每次变更要协调多少人</strong>。无论采用哪种设计，都要单独验证并发分配、消息重试和跨系统对账。</p>
 
           <blockquote>
             <p><strong>以批次召回为例，仓管能说明哪些货要冻结，研发能找到统一的分配校验，测试人员能验证急单和平调单都无法分配该批次。团队可以据此验收重构结果。</strong></p>
@@ -311,7 +356,7 @@
         <a href="#move-2">二、聚合根与库存分配</a>
         <a href="#move-3">三、事件投递与库存对账</a>
         <a href="#move-4">四、领域服务与策略抽象</a>
-        <a href="#summary-table">重构前后的五项设计对比</a>
+        <a href="#summary-table">哪些机制解决了哪些问题？</a>
         <a href="#conclusion">何时值得引入领域驱动设计？</a>
       </aside>
     </main>
