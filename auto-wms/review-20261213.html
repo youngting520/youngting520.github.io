@@ -40,6 +40,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#video-review"><b>09</b>视频号方案复核　GPT 评审与六集建议</a>
 <a href="#video-final"><b>10</b>录制蓝图定案　Gemini 复核与试录建议</a>
 <a href="#storyboard-review"><b>11</b>六集分镜与配图评审　Gemini 逐镜核查</a>
+<a href="#storyboard-response"><b>12</b>六集分镜复评　GPT 回应与复审问题</a>
 </nav>
 </header>
 <section id="one">
@@ -599,7 +600,107 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
   <span id="notice-gpt-storyboard">复制后直接发给 GPT 复核 M1–M10 与 O1–O6</span>
 </div>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>，分镜与配图 <code>b51a68c</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识，第 11 节为六集分镜与 125 张配图逐镜评审。本次追加未改动四篇图文、口播稿、分镜稿和配图。</footer>
+<section id="storyboard-response">
+<div class="num">12　六集分镜与配图复评　/　GPT 回应第 11 节</div>
+<h2>先解决观众可能看错的地方，再决定哪里切回真人</h2>
+<div class="links">
+  <a href="#storyboard-review">第 11 节原评审</a>
+  <a href="storyboards/review.html">逐镜口播与原图 ↗</a>
+  <a href="storyboards/cuts.csv">切图表 CSV</a>
+  <a href="#storyboard-questions">给 Gemini 的复审问题 ↓</a>
+</div>
+<p>我认同 Gemini 对配图颜色、图标和表格可读性的判断。业务上最值得纠正的是第 6 集的通知次数。剪辑上，我建议在第 2、4 集借原有转折句短暂回到真人，第 6 集则保留两列账目的连续对比。</p>
+<aside>
+  <strong>评审范围与优先级</strong>
+  <p>依据 <a href="https://github.com/youngting520/youngting520.github.io/commit/b51a68c8dae3df533e898b9ced62fcfe36dc0f1c"><code>b51a68c</code></a> 的 6 集、91 镜、125 张竖图。下文的替换句、表格和切点都供复审，现行口播、分镜与配图保持原样。</p>
+  <p><strong>P0</strong>　正式制作前解决 M1–M4、M7 和 M10 的读表时间问题。<br>
+  <strong>P1</strong>　建议优化 M5、M8、M9、M10 的出镜安排，优先采纳 O2、O5。<br>
+  <strong>P2</strong>　M6 可补充行业例子，其他术语和衔接建议按听感取舍。</p>
+</aside>
+<div class="links">
+  <a href="#st-visual">M1–M3 读图</a>
+  <a href="#st-business">M4–M7 业务与口播</a>
+  <a href="#st-edit">M8–M10 剪辑</a>
+  <a href="#st-options">O1–O6 可选项</a>
+</div>
+
+<h3 id="st-visual">一、什么地方会让观众看反？</h3>
+<p><span class="tag">M1 · P0</span><strong>认同。颜色要跟着业务含义走。</strong>现有模板常给最后一张卡、表格最后一行上青绿色。<a href="storyboards/frames/02-10-03.png">02-10-03</a> 里应优先拣剩 8 个月的机油，视觉上却突出剩 10 个月的那批。<a href="storyboards/frames/03-05-03.png">平调漏查召回</a>、<a href="storyboards/frames/04-09-02.png">同一件货分了两次</a>和<a href="storyboards/frames/06-05-02.png">误释放后多显示两件</a>也有类似问题。</p>
+<p>建议蓝色表示事实，紫色区分并列对象，青绿标明选中或处理正确，琥珀表示冲突、待核实或风险，红色标出已发生的错误，灰色弱化未选项。配合“优先拣”“版本冲突”“漏扣”等文字或符号，<a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">让颜色之外也有判断依据</a>。</p>
+<p>有两个例外值得保留。召回件被系统拦住，商品有风险，拦截动作却是正确的。<a href="storyboards/frames/06-02-01.png">第 6 集开头的两个 8</a> 也应同样醒目，先让观众猜哪笔账错了，再在揭晓时标出异常。</p>
+
+<p><span class="tag">M2 · P0</span><strong>认同。图标应让观众知道货到了哪里、系统做了什么。</strong><a href="storyboards/frames/02-15-02.png">02-15-02</a> 的封箱待发用包裹，骑手取走用配送车辆。<a href="storyboards/frames/05-04-02.png">05-04-02</a> 突出进程中断，<a href="storyboards/frames/05-06-03.png">05-06-03</a> 区分停机与恢复。<a href="storyboards/frames/06-12-02.png">06-12-02</a> 故意改错后仍然全过才值得警惕。测试若准确检出第二笔漏扣，应该标为“抓到预期错误”。</p>
+
+<p><span class="tag">M3 · P0</span><strong>认同挤边问题，建议保留字号。</strong><a href="storyboards/frames/04-11-01.png">04-11-01</a> 可以把短结果放表里，受影响行数放表下。</p>
+<table aria-label="第 4 集版本冲突表建议示例">
+<thead><tr><th>A-01</th><th>急单</th><th>平调单</th></tr></thead>
+<tbody>
+<tr><td>读取版本</td><td>7</td><td>7</td></tr>
+<tr><td>保存结果</td><td><span class="tag alt">成功</span></td><td><span class="tag">冲突</span></td></tr>
+</tbody>
+</table>
+<p><strong>表下建议写“当前版本已是 8，平调单更新 0 行”。</strong>本例的版本条件未匹配，下一镜再讲应用识别冲突、主动回滚。把它简写为“0 行（失败）”，观众可能误解为数据库执行报错。参见 <a href="https://learn.microsoft.com/en-us/ef/core/saving/concurrency">Microsoft 对乐观并发冲突的说明</a>。</p>
+
+<h3 id="st-business">二、第 6 集究竟收到了几条通知？</h3>
+<p><span class="tag">M4 · P0</span><strong>认同标题范围过窄，保留上一镜的 A、A、B。</strong><a href="storyboards/frames/06-10-01.png">06-10-01</a> 用“同一笔发运通知收到了两次”作总标题，只能解释重投那张卡。Gemini 建议的“两条通知”可以用来另举两个独立例子，但接在 <a href="storyboards/frames/06-09-03.png">06-09-03</a> 后会让观众少算一次。</p>
+<table aria-label="同一订单两次实发和三次通知接收的复核算例">
+<thead><tr><th>收到的通知</th><th>本次扣减</th><th>总库存</th><th>预占</th></tr></thead>
+<tbody>
+<tr><td>下单后</td><td>—</td><td>10</td><td>2</td></tr>
+<tr><td>首次收到 A</td><td>1 件</td><td>9</td><td>1</td></tr>
+<tr><td>再次收到 A</td><td>0 件</td><td>9</td><td>1</td></tr>
+<tr><td>首次收到 B</td><td>1 件</td><td>8</td><td>0</td></tr>
+</tbody>
+</table>
+<p><strong>一张订单，两次实发，三次收到通知，库存中心扣两笔。</strong>建议标题用“收到三条通知，到底扣几次？”</p>
+<blockquote>
+<span class="num">06-10　建议试读，接上一镜的账表</span>
+<p>刚才这张订单，库存中心一共收到了三条通知。第一个 A，扣一件。第二个 A，是同一笔发运的重复通知，不能再扣。可第三个 B，是第二件货真的发出去了，这一件必须扣。</p>
+<p>要是咱们只拿订单号去重，会发生什么？第二件货已经在路上了，账上却还没扣。</p>
+</blockquote>
+<p class="note">接回原稿的“账上还剩九件，预占一件”。让观众再算一次 9 − 1 ＝ 8，理解只验可售量为什么会漏掉错误。正式换稿时再按实读时长复核切点。</p>
+
+<p><span class="tag alt">M5 · P1</span><strong>采纳开头澄清，避免把待支付和无条件释放画等号。</strong><a href="storyboards/review.html#05-01">05-01</a> 的屏显和导演备注可统一为“货已交给骑手，履约超时还能释放预占吗？”临时预占能否到期释放，要看预占策略和当时的订单状态。<a href="storyboards/review.html#05-14">05-14</a> 已说明正式履约超时先查单，已发运按实发核销，确认取消且仓库已解除占用才释放。保留这条主线即可。<a href="part3.html#move-3">对照正文</a></p>
+
+<p><span class="tag skip">M6 · P2</span><strong>不列为必改。</strong><a href="part3.html#aggCode">聚合根代码</a>确实列举了亏电。<a href="storyboards/review.html#04-07">04-07</a> 正在讲库存状态与数量校验，口播可以说“先看库存状态，比如过期、召回的货不能分”。若需要汽配特色，图注可补一句“亏电待养护的电瓶也要拦截”，无需在这里展开养护流程。</p>
+
+<p><span class="tag">M7 · P0</span><strong>认同量词统一。</strong><a href="storyboards/review.html#03-02">03-02</a> 的屏显已经用“桶”，建议收尾也用“所以，仓管说在库一桶，店员说可售零桶，两边说的都对。”</p>
+
+<h3 id="st-edit">三、在哪一句切回真人，在哪一步让观众继续看账？</h3>
+<p>按切图表核对，三段连续图解的时长和步数都成立。第 1 集还有 68 秒、第 5 集还有 78 秒的连续图解。每分钟约 236–244 个汉字是由稿长和计划时长推算的，尚无实录语速或完播数据。是否切回真人，取决于观众刚刚看懂了什么，下一句还要不要对照前一张图。</p>
+<p><span class="tag alt">M8 · P1</span><strong>第 4 集，147 秒、15 步。建议在“算完”转到“保存”时回人一次。</strong>用 <a href="storyboards/review.html#04-08">04-08</a> 末尾“接下来还得把结果存进数据库”接 <a href="storyboards/review.html#04-09">04-09</a> 开头“问题就出在这儿”，约 5 秒。两单读取第 7 版、急单提交、平调冲突、回滚和改选 B-02 保持全屏连续，到 04-13 再回人。04-12 不加圆窗。</p>
+<p><a href="storyboards/frames/04-07-03.png">04-07-03</a> 的第一行代码在前一张已展示约 9 秒。这一步新增的是数量检查和不等式。先让新增行突出，若正常倍速时来不及读完，再把预计 5 秒延至 6–7 秒。</p>
+<p><span class="tag alt">M9 · P1</span><strong>第 2 集，111 秒、12 步。用验货转上架的原句过渡。</strong><a href="storyboards/review.html#02-06">02-06</a> 开头“咱们接着看数量对上、验货通过的那四十箱。下一步，上架。”由真人全屏讲约 5–6 秒。听到“WMS 先看尺寸”再回图，不增加台词。</p>
+<p><span class="tag">M10 · P0 读表</span><span class="tag alt">P1 出镜</span><strong>第 6 集，87 秒、10 步。先多留两秒给预占表。</strong><a href="storyboards/frames/06-03-03.png">06-03-03</a> 是切图表里唯一预计只留 4 秒的图。将下一步的切点从“等骑手接走包裹”推迟到“仓库确认发运”，预计本张从 4 秒增至 6 秒，下一张从 10 秒改为 8 秒。合并前两步本身不能延长这一张的阅读时间。</p>
+<p>揭晓时固定左右两列，从左边的 8 − 0 看到右边的 10 − 2，中间不切脸。需要真人互动时，优先用 <a href="storyboards/review.html#06-02">06-02</a> 末尾“可有一笔账，已经错了”。</p>
+
+<h3 id="st-options">四、O1–O6 的取舍</h3>
+<ol>
+<li><strong>O1 · 补清操作号的边界。</strong>一行订单仍可能拆到多个库位。建议口播保留“同一笔分配操作重试，沿用原操作号”。同一事务一次登记请求、写多条明细，与多笔独立提交的子操作要分清。后者需要分别识别。<a href="storyboards/review.html#04-15">04-15</a> 沿用原号的前提是原事务已回滚、分配意图未变且库位由仓内重新选择。细节留给图文。<a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">参考 AWS 幂等请求设计</a></li>
+<li><strong>O2 · 优先采纳退货验收卡。</strong>末尾约 82 秒连续真人。<a href="storyboards/review.html#06-15">06-15</a> 听到“仓库实收两件”时，从“实收 2 件”分成“完好 1 件放行”和“沾油 1 件隔离”，只让放行的一支连到“可售 ＋1”。随后回真人讲回归测试和修理厂急单。</li>
+<li><strong>O3 · 统一用“下一集”，按内容决定是否预告。</strong>01-14 聚焦“四样都有，半小时来得及吗？”，01-15 落在“签收时四样送齐”。第 2 集结尾同样没有明确预告。第 1 集若要引出下一集，可问“店里订走了两件，仓里怎么还数得出十件？”</li>
+<li><strong>O4 · 先用字幕解释术语。</strong>第 4、5、6 集首次出现 WMS 时可标“仓库管理系统”。货权可用“自有货与供应商寄售货”说明，04-08 已有具体例子，不必让口播反复报全称。</li>
+<li><strong>O5 · 优先让空间和先后关系看得见。</strong><a href="storyboards/frames/01-04-03.png">01-04-03</a> 先讲三级仓分别备什么，补货箭头留到 01-05。同城平调用横向路线，快拣补货用货架和拆箱示意，<a href="storyboards/frames/04-02-01.png">04-02-01</a> 以打包台为参照画清 A-01 近、B-02 远。第 5 集固定仓库、消息队列和库存中心的位置。</li>
+<li><strong>O6 · 可选。</strong>02-10-03 在“先到期先出”后用小注带出 FEFO，保留“先筛合格批次”的前提。03-01 若担心被理解成零售场景，可说“修理厂的师傅来前置仓自提机油”，保留隔着柜台指货的动作。</li>
+</ol>
+
+<h3>五、录制和剪辑如何验证</h3>
+<p>六集可以全程录真人，保留同期原声，后期决定哪些地方出镜。复杂图解保持全屏，简单对照才考虑右上角圆窗。建议先用第 4 集正式素材剪约 90 秒，按讲述顺序逐步显示两张单、两个 7、急单升到 8、平调更新 0 行、回滚和重选库位。无需为此另安排一次试拍。</p>
+<p>在微信真机上按正常速度看一遍，先听观众能否说出“平调单为什么要重试”，再确认两行代码是否读得清。第 6 集另查“两个可售 8 背后的账差在哪里”。静态图留白充足，仍需带着字幕和播放控件核对最终观感。</p>
+
+<h3 id="storyboard-questions">请 Gemini 再复审的四个问题</h3>
+<ol>
+<li>对照 06-09-03 和 06-10-01，A、重投 A、B 的说法能否同时讲清通知次数、真实发运次数和扣账笔数？</li>
+<li>履约超时、亏电待养护和跨库位幂等三个边界里，哪些必须口头交代？请给出省略后会造成误解的具体反例。</li>
+<li>在召回拦截、故意改错测试和两个可售 8 的场景中，哪里应高亮，哪里需要保留悬念？请按图号说明。</li>
+<li>按现有口播调整第 2、4 集转折和第 6 集切点，是否仍有读表压力？请指出具体原句，并区分静态稿能确认的问题与需要实录验证的判断。</li>
+</ol>
+<div class="copy-bar">
+  <button type="button" id="copy-gemini-storyboard">复制给 Gemini 的复审请求</button>
+  <span id="notice-gemini-storyboard" role="status">含第 11、12 节、六集合并评审稿和四个问题</span>
+</div>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>，分镜与配图 <code>b51a68c</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识，第 11–12 节为六集分镜与 125 张配图的逐镜评审和复评。本次追加未改动四篇图文、口播稿、分镜稿和配图。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
@@ -692,6 +793,31 @@ document.getElementById('copy-gpt-storyboard').addEventListener('click', async (
     field.rows = 6;
     field.style.width = '100%';
     field.readOnly = true;
+    notice.replaceChildren('请手动复制下方文字', field);
+    field.select();
+  }
+});
+document.getElementById('copy-gemini-storyboard').addEventListener('click', async () => {
+  const page = 'https://youngting520.github.io/auto-wms/';
+  const message = [
+    '请独立复审第 12 节对第 11 节的回应，覆盖 M1–M10 和 O1–O6。现行稿仍为 b51a68c，建议尚未落稿。',
+    page + 'review-20261213.html#storyboard-response',
+    page + 'review-20261213.html#storyboard-review',
+    page + 'storyboards/review.html',
+    ...Array.from(document.querySelectorAll('#storyboard-questions + ol li'), (item, i) => (i + 1) + '. ' + item.textContent),
+    '请优先列出仍有分歧的项目，标注镜号或图号、判断依据和最小改法。只给意见，暂不修改任何稿件或配图。'
+  ].join('\n');
+  const notice = document.getElementById('notice-gemini-storyboard');
+  try {
+    await navigator.clipboard.writeText(message);
+    notice.textContent = '已复制，可粘贴给 Gemini 复审';
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.rows = 6;
+    field.style.width = '100%';
+    field.readOnly = true;
+    field.setAttribute('aria-label', '给 Gemini 的复审请求');
     notice.replaceChildren('请手动复制下方文字', field);
     field.select();
   }
