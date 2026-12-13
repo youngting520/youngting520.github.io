@@ -129,7 +129,7 @@
 
   <!-- Bottom Target: Repair Shop -->
   <rect x="86" y="884" width="760" height="106" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.6"/>
-  <text x="122" y="930" fill="#FFFFFF" font-size="28" font-weight="800" class="sans">终端汽修厂 · 举升机工位</text>
+  <text x="122" y="930" fill="#FFFFFF" font-size="28" font-weight="800" class="sans">终端汽修厂 · 维修工位</text>
   <text x="122" y="966" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">VIN 码精准下单 → 专职骑手/微面极速履约，保工位高周转</text>
   <rect x="650" y="906" width="172" height="58" rx="14" fill="#10B981"/>
   <text x="736" y="943" text-anchor="middle" fill="#022C22" font-size="22" font-weight="900" class="sans">空间换时间</text>
