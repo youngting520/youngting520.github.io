@@ -56,8 +56,8 @@
   <text x="416" y="294" fill="#A5B4FC" font-size="21" font-weight="800" class="sans">② 动静结合多维盘点</text>
   <text x="416" y="324" fill="#C7D2FE" font-size="15" font-weight="700" class="mono">Dynamic &amp; Static Count</text>
   <line x1="416" y1="340" x2="664" y2="340" stroke="#312E81" stroke-width="1.4"/>
-  <text x="416" y="374" fill="#E2E8F0" font-size="17" class="sans">• 平时动盘：动碰 / ABC 循环</text>
-  <text x="416" y="408" fill="#E2E8F0" font-size="17" class="sans">• 盘点范围：库位/SKU/批次</text>
+  <text x="416" y="374" fill="#E2E8F0" font-size="17" class="sans">• 按变动记录或分类循环盘点</text>
+  <text x="416" y="408" fill="#E2E8F0" font-size="17" class="sans">• 按库位、商品或批次盘点</text>
   <text x="416" y="442" fill="#E2E8F0" font-size="17" class="sans">• 关键节点：年终/夜间静盘</text>
   <text x="416" y="472" fill="#94A3B8" font-size="16" class="sans">盲盘后复核差异，审批调账</text>
 
@@ -88,7 +88,7 @@
 
   <rect x="552" y="660" width="444" height="114" rx="14" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
   <text x="576" y="694" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">方式 B · 前置仓按急单逐单拣选</text>
-  <text x="576" y="726" fill="#E2E8F0" font-size="17" class="sans">急单无需等待波次，PDA 提示拣货</text>
+  <text x="576" y="726" fill="#E2E8F0" font-size="17" class="sans">急单无需等波次，手持终端提示拣货</text>
   <text x="576" y="754" fill="#A7F3D0" font-size="16" class="sans">完成拣选与复核后，交给骑手配送</text>
 
   <!-- Both tracks follow the same four inventory stages -->
@@ -105,7 +105,7 @@
 
   <rect x="318" y="816" width="210" height="132" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="1.8"/>
   <text x="334" y="849" fill="#C4B5FD" font-size="20" font-weight="800" class="sans">2. 拣货下架</text>
-  <text x="334" y="881" fill="#E2E8F0" font-size="17" class="sans">按 FEFO 拣选效期件</text>
+  <text x="334" y="881" fill="#E2E8F0" font-size="17" class="sans">效期件先到期先出</text>
   <text x="334" y="907" fill="#E2E8F0" font-size="17" class="sans">拣出 2 件转入暂存区</text>
   <text x="334" y="933" fill="#C4B5FD" font-size="16" class="sans">在库 10 · 可分配 8</text>
 
@@ -114,7 +114,7 @@
   <rect x="552" y="816" width="210" height="132" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
   <text x="568" y="849" fill="#FCD34D" font-size="20" font-weight="800" class="sans">3. 复核打包</text>
   <text x="568" y="881" fill="#E2E8F0" font-size="17" class="sans">核对型号与数量</text>
-  <text x="568" y="907" fill="#E2E8F0" font-size="17" class="sans">按需扫 SN 绑定订单</text>
+  <text x="568" y="907" fill="#E2E8F0" font-size="17" class="sans">按需扫序列号关联订单</text>
   <text x="568" y="933" fill="#FDE68A" font-size="16" class="sans">在库 10 · 可分配 8</text>
 
   <line x1="762" y1="882" x2="781" y2="882" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrGreen)"/>
@@ -129,6 +129,6 @@
 
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配仓库管理系统（WMS） × 领域驱动设计</text>
   <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 03 / 12 · 库内管理与出库发运</text>
 </svg>

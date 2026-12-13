@@ -63,9 +63,9 @@
   <rect x="56" y="176" width="528" height="142" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
   <circle cx="96" cy="216" r="20" fill="#0284C7"/>
   <text x="96" y="223" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">1</text>
-  <text x="130" y="224" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">PDA 扫 ASN 单号 · 核对数量</text>
-  <text x="80" y="264" fill="#BAE6FD" font-size="19" font-weight="600" class="sans">整托扫容器码（LPN），核对实装箱数与批次</text>
-  <text x="80" y="294" fill="#94A3B8" font-size="18" class="sans">按包装单位（UOM）换算，如机油 1 箱装 12 瓶</text>
+  <text x="130" y="224" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">手持终端扫预到货通知单号，核对数量</text>
+  <text x="80" y="264" fill="#BAE6FD" font-size="19" font-weight="600" class="sans">整托收货扫容器号（LPN），核实箱数与批次</text>
+  <text x="80" y="294" fill="#94A3B8" font-size="18" class="sans">按计量单位（UOM）换算，如机油 1 箱装 12 瓶</text>
 
   <!-- Branch Arrows from Step 1 -->
   <line x1="584" y1="215" x2="636" y2="215" stroke="#F59E0B" stroke-width="2.8" marker-end="url(#arrAmber)"/>
@@ -89,9 +89,9 @@
   <circle cx="96" cy="412" r="20" fill="#4F46E5"/>
   <text x="96" y="419" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">2</text>
   <text x="130" y="420" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">收货即验、待检放行或按约定免检</text>
-  <text x="80" y="458" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 核实批次与效期，轮胎记录 DOT 生产周与年份</text>
-  <text x="80" y="488" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 全程追溯件入库扫 SN，部分商品出库时再采集</text>
-  <text x="80" y="514" fill="#94A3B8" font-size="17" class="sans">待检品放行前不可售，退货（RMA）按鉴损结果分流</text>
+  <text x="80" y="458" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 核实批次与效期，轮胎记录生产周和年份</text>
+  <text x="80" y="488" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 按追溯要求，入库或出库时扫描单件序列号</text>
+  <text x="80" y="514" fill="#94A3B8" font-size="17" class="sans">待检品放行前不可售，退货按鉴损结果分流</text>
 
   <!-- Expiry Gate Reject Branch -->
   <line x1="656" y1="450" x2="704" y2="450" stroke="#EF4444" stroke-width="2.8" marker-end="url(#arrRed)"/>
@@ -111,7 +111,7 @@
 
   <!-- 2x2 Rule Cards inside Step 3 -->
   <rect x="82" y="652" width="446" height="72" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
-  <text x="102" y="684" fill="#38BDF8" font-size="19" font-weight="800" class="sans">① 按热销度（ABC 分类）</text>
+  <text x="102" y="684" fill="#38BDF8" font-size="19" font-weight="800" class="sans">① 按出库频率分级</text>
   <text x="102" y="710" fill="#CBD5E1" font-size="16" class="sans">常用机油、机滤进快拣位 · 冷门件放远端</text>
 
   <rect x="552" y="652" width="446" height="72" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
@@ -134,9 +134,9 @@
   <circle cx="100" cy="935" r="22" fill="#10B981"/>
   <text x="100" y="943" text-anchor="middle" fill="#022C22" font-size="22" font-weight="900" class="sans">4</text>
   <text x="140" y="928" fill="#FFFFFF" font-size="26" font-weight="800" class="sans">扫商品码或容器码，再扫库位码确认上架</text>
-  <text x="140" y="964" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">整托上架时，WMS 将托盘 LPN 及其所载商品、批次和实装数量关联到目标库位</text>
+  <text x="140" y="964" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">整托上架时，仓库管理系统把托盘号、商品、批次和实装数量关联到目标库位</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配仓库管理系统（WMS） × 领域驱动设计</text>
   <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 02 / 12 · 入库验货与智能上架</text>
 </svg>

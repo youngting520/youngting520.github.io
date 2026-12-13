@@ -58,8 +58,8 @@
   <rect x="104" y="102" width="474" height="46" rx="23" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
   <text x="341" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度四部曲 · 含 12 张矢量图</text>
 
-  <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">汽配后市场 WMS</text>
-  <text x="104" y="336" fill="#38BDF8" font-size="58" font-weight="900" class="sans" letter-spacing="0.5">仓网调度 · DDD · AI 辅助开发</text>
+  <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">汽配仓库管理系统（WMS）</text>
+  <text x="104" y="336" fill="#38BDF8" font-size="58" font-weight="900" class="sans" letter-spacing="0.5">仓网调度与领域驱动设计</text>
 
   <text x="104" y="424" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">从三级仓网的补货和调拨，到仓内收发与库存对账，</text>
   <text x="104" y="472" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">看团队如何定义业务规则、设计模型并验证代码。</text>
@@ -81,13 +81,13 @@
   <text x="576" y="662" fill="#94A3B8" font-size="15" class="sans">聚合根 · 投递与对账</text>
 
   <rect x="782" y="556" width="212" height="128" rx="16" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
-  <text x="802" y="596" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">终篇 · AI 辅助开发</text>
+  <text x="802" y="596" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">终篇 · 人工智能</text>
   <text x="802" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">如何验证业务规则</text>
   <text x="802" y="662" fill="#94A3B8" font-size="15" class="sans">验收用例 · 七类资产</text>
 
   <!-- Right Mini Visual Blueprint Card -->
   <rect x="1064" y="96" width="756" height="626" rx="24" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-  <text x="1104" y="150" fill="#94A3B8" font-size="20" font-weight="700" class="mono">ARCHITECTURE BLUEPRINT // 30-MIN FULFILLMENT</text>
+  <text x="1104" y="150" fill="#94A3B8" font-size="20" font-weight="700" class="sans">从修理厂下单到收到配件　/　30 分钟配送案例</text>
   <line x1="1104" y1="170" x2="1780" y2="170" stroke="#1E293B" stroke-width="2"/>
 
   <!-- Mini Network Flow -->
@@ -118,8 +118,8 @@
 
   <!-- Bottom Metrics Strip -->
   <rect x="1114" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="1217" y="628" text-anchor="middle" fill="#38BDF8" font-size="30" font-weight="900" class="sans">百万级</text>
-  <text x="1217" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">汽配多车型 SKU</text>
+  <text x="1217" y="628" text-anchor="middle" fill="#38BDF8" font-size="30" font-weight="900" class="sans">百万种</text>
+  <text x="1217" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">配件按规格记账</text>
 
   <rect x="1344" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
   <text x="1447" y="628" text-anchor="middle" fill="#FBBF24" font-size="30" font-weight="900" class="sans">双账对账</text>

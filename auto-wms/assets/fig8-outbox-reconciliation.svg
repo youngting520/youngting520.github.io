@@ -80,11 +80,11 @@
 
   <!-- Step 2: MQ + Real-time Monitoring -->
   <rect x="440" y="206" width="210" height="236" rx="18" fill="#132A43" stroke="#6366F1" stroke-width="2.2"/>
-  <text x="545" y="254" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">MQ 消息队列</text>
+  <text x="545" y="254" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">消息队列（MQ）</text>
   <text x="545" y="286" text-anchor="middle" fill="#C7D2FE" font-size="17" class="sans">领域事件异步分发</text>
   <rect x="462" y="314" width="166" height="104" rx="12" fill="#451A03" stroke="#F59E0B" stroke-width="1.6"/>
   <text x="545" y="344" text-anchor="middle" fill="#FCD34D" font-size="16" font-weight="800" class="sans">② 监控与告警</text>
-  <text x="545" y="370" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 消费延迟 P99</text>
+  <text x="545" y="370" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 消息消费延迟</text>
   <text x="545" y="394" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 死信队列 &amp; 负库存</text>
 
   <!-- Arrow MQ -> Business Inventory -->
@@ -138,6 +138,6 @@
   <text x="588" y="954" fill="#FBBF24" font-size="18" font-weight="700" class="sans">审批后按单处理并保留记录</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配仓库管理系统（WMS） × 领域驱动设计</text>
   <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 09 / 12 · 实物账与业务账核对</text>
 </svg>

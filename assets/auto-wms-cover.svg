@@ -38,7 +38,7 @@
       <text x="94" y="450" fill="#38BDF8">架构四部曲</text>
     </g>
     <text x="96" y="556" fill="#E2E8F0" font-size="32">三级仓网、双层库存与在途管理</text>
-    <text x="96" y="610" fill="#ACBED4" font-size="29">领域驱动设计实践与 AI 辅助开发</text>
+    <text x="96" y="610" fill="#ACBED4" font-size="29">领域驱动设计与人工智能（AI）辅助开发</text>
     <g font-size="22" text-anchor="middle">
       <rect x="96" y="678" width="172" height="54" rx="10" fill="#0C2942" stroke="#38BDF8" stroke-width="2"/>
       <text x="182" y="713" fill="#BAE6FD">30 分钟达</text>
@@ -48,7 +48,7 @@
       <text x="577" y="713" fill="#C7D2FE">业务规则验证</text>
     </g>
     <rect x="820" y="106" width="684" height="688" rx="28" fill="#111B2D" stroke="#334155" stroke-width="2"/>
-    <text x="862" y="162" fill="#94A3B8" font-size="21" class="mono">AUTO AFTERMARKET WMS // ARCHITECTURE</text>
+    <text x="862" y="162" fill="#94A3B8" font-size="21" class="sans">汽配仓库管理系统（WMS）　/　三级仓网</text>
     <path d="M862 184 H1462" stroke="#334155" stroke-width="2"/>
     <path d="M1162 316 V349" stroke="#38BDF8" stroke-width="4" marker-end="url(#arrBlue)"/>
     <path d="M1162 460 V493" stroke="#34D399" stroke-width="4" marker-end="url(#arrGreen)"/>
@@ -69,9 +69,9 @@
       <text x="1418" y="552" fill="#A7F3D0">就近拣货 · 及时配送</text>
     </g>
     <g font-size="20" fill="#CBD5E1" font-weight="500">
-      <text x="908" y="299">百万级 SKU · 按计划向区域仓补货</text>
+      <text x="908" y="299">储备上百万种配件 · 按计划向区域仓补货</text>
       <text x="908" y="443">干线调拨 · 跟踪到货 · 核对收发差异</text>
-      <text x="908" y="587">PDA 拣货 · 复核打包 · 确认发运</text>
+      <text x="908" y="587">手持终端拣货 · 复核打包 · 确认发运</text>
       <text x="908" y="731">业务规则 · 发运记录 · 库存流水 · 验收用例</text>
     </g>
   </g>

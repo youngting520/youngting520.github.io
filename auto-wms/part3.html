@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>下篇｜引入领域驱动设计，如何重构百万 SKU 汽配 WMS？ · youngting520</title>
-  <meta name="description" content="结合汽配 WMS 的补货、分配与发运场景，介绍如何划分业务边界、集中校验库存分配规则、可靠投递消息和核对库存，以及如何调整库位推荐策略。">
+  <title>下篇｜管理百万种配件，如何用领域驱动设计重构 WMS？ · youngting520</title>
+  <meta name="description" content="结合汽配仓库管理系统的补货、分配与发运场景，介绍如何划分业务边界、集中校验库存分配规则、可靠投递消息和核对库存，以及如何调整库位推荐策略。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -23,12 +23,12 @@
     </header>
 
     <nav class="series-bar" aria-label="系列导航">
-      <span class="series-bar-label">汽配 WMS 四部曲：</span>
+      <span class="series-bar-label">汽配仓库管理系统（WMS）四部曲</span>
       <a class="series-pill" href="index.html">总览与 12 张配图</a>
       <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
       <a class="series-pill" href="part2.html">中篇 · 五个常见架构问题</a>
       <a class="series-pill active" href="part3.html" aria-current="page">下篇 · 领域驱动设计实践</a>
-      <a class="series-pill" href="part4.html">终篇 · AI 与业务规则验证</a>
+      <a class="series-pill" href="part4.html">终篇 · 人工智能与业务验证</a>
     </nav>
 
     <main class="content-grid">
@@ -43,7 +43,7 @@
 
         <header>
           <span class="ep-badge">下篇 · 领域驱动设计实践篇（含 3 张核心图 + 代码对比）</span>
-          <h1 class="post-title">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</h1>
+          <h1 class="post-title">管理百万种配件，如何用领域驱动设计重构 WMS？</h1>
           <p class="meta">汽配后市场 WMS × 领域驱动设计系列（3/4） · 预计阅读 9 分钟</p>
         </header>
 
@@ -63,8 +63,8 @@
         <div id="post-content">
           <div class="lead-box" id="what-is-ddd">
             <p>修理厂刚订下 2 件刹车片，还没发货。仓管在货架上数到 10 件，接单员查到的却只有 8 件可售。为什么同一批货会有两个数？</p>
-            <p><strong>领域驱动设计（DDD）</strong>让业务人员和研发一起明确这些概念的含义，再据此组织代码。在这个例子里，WMS 记录仓内的<strong>在库量</strong>，库存中心计算<strong>可售量</strong>时，还要扣除订单已预占的 2 件。</p>
-            <p>本篇先用<strong>战略设计</strong>明确各模块的职责，再用<strong>战术设计</strong>说明库存分配等规则如何落实到代码中。</p>
+            <p>仓库按型号、规格等区分商品，每种单独记账的商品就是一个库存单位（SKU）。对这款刹车片，仓库管理系统（WMS）记录的是<strong>在库量</strong>，库存中心计算<strong>可售量</strong>时，还要扣除订单已预占的 2 件。</p>
+            <p><strong>领域驱动设计（DDD）</strong>让业务人员和研发一起明确这些概念的含义，再据此组织代码。本篇先用<strong>战略设计</strong>明确各模块的职责，再用<strong>战术设计</strong>说明库存分配等规则如何落实到代码中。</p>
           </div>
 
           <hr>
@@ -84,7 +84,7 @@
               <span class="diagram-caption"><strong>图 07｜汽配仓配协同体系的限界上下文地图</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig6-bounded-contexts.png" download="图7_汽配仓配协同体系的限界上下文地图_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig6-bounded-contexts.png" download="图7_汽配仓配协同体系的限界上下文地图_1080x1080.png">下载 1080×1080 图片（PNG）</a>
               </span>
             </figcaption>
           </figure>
@@ -92,22 +92,22 @@
           <p><strong>四个仓内执行域</strong>由 WMS 负责，围绕上篇的五步主线组织作业。</p>
           <ul>
             <li><strong>单仓实物库存上下文（Physical Inventory）</strong>记录各库位、容器内的实物数量和批次效期，按需跟踪单件序列号（SN）。自有货和供应商寄售货按货权分账，不能混扣。</li>
-            <li><strong>入库与质检上架上下文（Inbound, QC &amp; Putaway）</strong>对应主线 ①~③，承接扫码核数、按策略验货放行、贴标建档、库位推荐上架和退货鉴损分流。</li>
-            <li><strong>库内作业与效期上下文（Internal Ops &amp; Expiry Control）</strong>对应主线 ④，负责移库、从存储位向快拣位补货、盘点、临期冻结、电瓶补电，以及执行本仓的批次召回任务。</li>
-            <li><strong>出库履约上下文（Outbound Fulfillment）</strong>对应主线 ⑤，承接中心仓波次分拣、前置仓急单直通，负责分配锁库、FEFO 拣货、扫码复核打包和交接发运。</li>
+            <li><strong>入库与质检上架上下文（Inbound, Quality Control &amp; Putaway）</strong>对应主线 ①~③，承接扫码核数、按策略验货放行、贴标建档、库位推荐上架和退货鉴损分流。</li>
+            <li><strong>库内作业与效期上下文（Internal Operations &amp; Expiry Control）</strong>对应主线 ④，负责移库、从存储位向快拣位补货、盘点、临期冻结、电瓶补电，以及执行本仓的批次召回任务。</li>
+            <li><strong>出库履约上下文（Outbound Fulfillment）</strong>对应主线 ⑤，承接中心仓波次分拣、前置仓急单直通，负责分配锁库、拣货、扫码复核打包和交接发运。有保质期的商品通过效期校验后，按先到期先出（FEFO）的原则拣选。</li>
           </ul>
 
           <p><strong>两个协作域</strong>连接仓内执行与全网履约。</p>
           <ul>
-            <li><strong>业务库存上下文（Inventory Center）</strong>对应库存中心的全网业务账。库存中心计算各时点的可承诺量（ATP），处理订单预占和释放。OMS 结合可承诺量、时效与成本选仓。</li>
-            <li><strong>仓网调度与在途上下文（Network Transfer &amp; In-Transit）</strong>承接计划补货中心下达的跨仓补货计划，协调调拨、跟踪在途。WMS 回传各仓实发和实收，TMS 反馈运输进度与签收结果。</li>
+            <li><strong>业务库存上下文（Inventory Center）</strong>对应库存中心的全网业务账。库存中心计算各时点的可承诺量（ATP），处理订单预占和释放。订单管理系统（OMS）结合可承诺量、时效与成本选仓。</li>
+            <li><strong>仓网调度与在途上下文（Network Transfer &amp; In-Transit）</strong>承接计划补货中心下达的跨仓补货计划，协调调拨、跟踪在途。WMS 回传各仓实发和实收，运输管理系统（TMS）反馈运输进度与签收结果。</li>
           </ul>
 
           <p><strong>这 6 个限界上下文可以在同一个应用中实现。</strong>中小团队可以先采用<strong>模块化单体（Modular Monolith）</strong>，明确各模块的职责和数据表归属，再根据团队分工与访问量决定是否拆分服务。</p>
 
           <p>在各自的业务范围内，仓库主管、产品经理和研发使用同一套<strong>通用语言（Ubiquitous Language）</strong>。比如，“盲盘复核”对应 <code>BlindCountTask.verify()</code>，“退货鉴损”对应 <code>ReturnInspection.grade()</code>。讨论规则变更时，团队能据此找到对应的代码。</p>
 
-          <p>WMS 通过<strong>防腐层（Anti-Corruption Layer，ACL）</strong>把外部系统的数据转换成仓内作业需要的格式。上游<strong>电子配件目录（EPC）</strong>提供 VIN 解析和 OE 互换信息，下游 <strong>TMS</strong> 提供配送线路。外部接口的编码或字段发生变化时，优先在防腐层调整映射，减少对拣货、发运等逻辑的影响。</p>
+          <p>WMS 通过<strong>防腐层（ACL）</strong>把外部系统的数据转换成仓内作业需要的格式。上游<strong>电子配件目录（EPC）</strong>可根据车辆识别代号查车型，再按原厂零件号（OE 码）查询可替换的配件。下游运输管理系统提供配送线路。外部接口的编码或字段发生变化时，优先在防腐层调整映射，减少对拣货、发运等逻辑的影响。</p>
 
           <hr>
 
@@ -126,12 +126,14 @@
               <span class="diagram-caption"><strong>图 08｜库存分配代码对比：分散校验与集中校验</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_库存分配代码对比_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_库存分配代码对比_1080x1080.png">下载 1080×1080 图片（PNG）</a>
               </span>
             </figcaption>
           </figure>
 
-          <p>同一款机油，两个库位各有 5 瓶，分配时得知道锁了哪一处。本例按<strong>仓库、库位、SKU</strong>区分库存余额，按需细分货权、批次、容器（LPN）和库存状态。余额表对选定的维度组合加唯一约束，防止重复建账。<code>StockUnitId</code> 是库存单元的稳定标识，冻结时可以改变状态，仍能按原 ID 追溯。</p>
+          <p>同一款机油，两个库位各有 5 瓶，分配时得知道锁了哪一处。本例按<strong>仓库、库位、SKU</strong>区分库存余额，按需细分货权、批次、容器号（LPN）和库存状态。余额表对选定的维度组合加唯一约束，防止重复建账。<code>StockUnitId</code> 是库存单元的稳定标识，冻结时可以改变状态，仍能按原编号追溯。</p>
+
+          <p>下面的代码用到了轮胎的生产周和年份。对于带有美国交通部（DOT）标记的轮胎，读取胎侧轮胎识别码的末四位即可。例如，2524 表示 2024 年第 25 周。</p>
 
           <div class="code-box">
             <div class="code-box-head">
@@ -158,7 +160,7 @@
 }</code></pre>
           </div>
 
-          <p><strong>最后 1 件，急单和平调单都通过了校验，谁能拿到？</strong>本例保存时按库存单元 ID 和读取时的<strong>余额版本</strong>做条件更新，成功后版本加一，两个请求只有一个能用原版本提交。另一个请求更新不到记录，须回滚事务，重读库存再判断。</p>
+          <p><strong>最后 1 件，急单和平调单都通过了校验，谁能拿到？</strong>本例保存时按库存单元编号和读取时的<strong>余额版本</strong>做条件更新，成功后版本加一，两个请求只有一个能用原版本提交。另一个请求更新不到记录，须回滚事务，重读库存再判断。</p>
 
           <p><strong>重复和乱序要分开处理。</strong>同一订单明细分两次发货，每次都有独立的 <code>bizFlowNo</code>，重试沿用原号。操作记录和余额变更在同一事务内提交，数据库对操作号加唯一约束，防止一次操作重复生效。若“释放”先于“预占”到达，两个操作号都合法，消费端还要按<strong>单据版本</strong>和状态校验先后，缺失前序时暂缓处理并补查。</p>
 
@@ -166,7 +168,7 @@
 
           <h3>仓配协同中的四个核心聚合</h3>
           <ul>
-            <li><strong><code>StockUnitAggregate</code>（库存单元聚合）</strong>把批次号、生产和失效日期、轮胎 DOT 生产周与年份封装成不可变的<strong>值对象（Value Object）</strong>，通过 <code>allocate()</code>、<code>deduct()</code>、<code>freezeByRecall()</code>、<code>adjustByCount()</code> 等业务动作修改库存。分配时只把数量从可分配转为已分配，全仓在库量不变。示例简化了库存状态，实际业务中，同一件货可能同时因多个原因被冻结。电瓶补电合格后，若仍在召回范围内，就不能恢复分配。</li>
+            <li><strong><code>StockUnitAggregate</code>（库存单元聚合）</strong>把批次号、生产和失效日期等信息封装成不可变的<strong>值对象（Value Object）</strong>，通过 <code>allocate()</code>、<code>deduct()</code>、<code>freezeByRecall()</code>、<code>adjustByCount()</code> 等业务动作修改库存。分配时只把数量从可分配转为已分配，全仓在库量不变。示例简化了库存状态，实际业务中，同一件货可能同时因多个原因被冻结。电瓶补电合格后，若仍在召回范围内，就不能恢复分配。</li>
             <li><strong><code>InTransitLedgerAggregate</code>（在途账本聚合）</strong>属于仓网调度与在途上下文。<code>dispatch()</code> 按实发挂账，按需关联箱号和 SN。<code>receive()</code> 按实收核销。短收先挂差异，核查分批到货、漏扫或途损，再按结果补收、更正或理赔，跟踪至差异核销。</li>
             <li><strong><code>LocationAggregate</code>（库位聚合）</strong>负责校验承重、容积、批次隔离、防混放要求和盘点锁定状态。上架推荐和仓内移库补货都调用 <code>location.canAccommodate(sku, batch, qty)</code>，判断库位能否接收这批货。</li>
             <li><strong><code>CountTaskAggregate</code>（盘点任务聚合）</strong>管理盲盘初点、复盘、差异审批和调账流程。盘点差异通过审批后才能据此调整库存。</li>
@@ -185,27 +187,27 @@
           <ul>
             <li><strong>跨仓在途联动</strong>从区域仓发车开始。WMS 发布 <code>TransferDispatchedEvent</code>，仓网调度登记在途，前置仓更新预期收货单，计划补货中心把有效在途纳入计算。若到站、卸车核验、分拣和配送都能赶上承诺时效，库存中心可按策略预占，前置仓按越库任务优先分拣。</li>
             <li><strong>前置仓急单履约</strong>要分清打包和发运。前置仓打包后发布 <code>OutboundPackedEvent</code>，可预派骑手。此时撤单要先确认拦截，验货返架后再恢复可分配量。交接发运后，WMS 扣减在库量并发布 <code>OutboundShippedEvent</code>，此后撤单须走运输拦截或逆向退货流程。结算与质保按合同触发，例如修理厂签收后结算、安装登记后激活电子质保。</li>
-            <li><strong>拣货报缺和批次召回</strong>也会触发后续作业。拣货员在 PDA 上提交“拣货报缺”后，WMS 发布 <code>ShortPickReportedEvent</code>，触发异常货位锁定和动碰盘点。收到上游的 <code>BatchRecallTriggeredEvent</code> 后，各仓冻结涉事批次，履约系统按发货记录汇总涉及的修理厂清单。</li>
+            <li><strong>拣货报缺和批次召回</strong>也会触发后续作业。拣货员在手持终端上提交“拣货报缺”后，WMS 发布 <code>ShortPickReportedEvent</code>，触发异常货位锁定和动碰盘点。收到上游的 <code>BatchRecallTriggeredEvent</code> 后，各仓冻结涉事批次，履约系统按发货记录汇总涉及的修理厂清单。</li>
           </ul>
 
           <h3>2. 如何发现和处理两套账的差异</h3>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig8-outbox-reconciliation.svg" alt="库存余额、变动流水与 Outbox 同事务写入，配合 MQ 监控、幂等消费和跨系统同口径对账" width="1080" height="1080">
+              <img src="assets/fig8-outbox-reconciliation.svg" alt="库存余额、变动流水与本地消息表在同一事务内写入，配合消息队列监控、幂等消费和跨系统同口径对账" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
               <span class="diagram-caption"><strong>图 09｜可靠投递、监控告警与库存对账</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠投递与库存对账_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠投递与库存对账_1080x1080.png">下载 1080×1080 图片（PNG）</a>
               </span>
             </figcaption>
           </figure>
 
           <ol>
-            <li><strong>用本地消息表（Transactional Outbox）记录待发送事件</strong>。发运时，WMS 在<strong>同一个本地事务</strong>内更新库存余额、追加实发流水、写入待发送事件。如果事务提交后发送进程意外中断，重启后仍可将待发事件补发至 MQ。接收方按操作流水号幂等处理。</li>
-            <li><strong>监控消息和库存异常</strong>。重点监控 MQ 消费延迟（P99）、<strong>死信队列（DLQ）积压</strong>、可分配库存为负以及预占超出允许额度等异常，分级告警。</li>
+            <li><strong>用本地消息表（Transactional Outbox）记录待发送事件</strong>。发运时，WMS 在<strong>同一个本地事务</strong>内更新库存余额、追加实发流水、写入待发送事件。如果事务提交后发送进程意外中断，重启后仍可将待发事件补发至消息队列（MQ）。接收方按操作流水号幂等处理。</li>
+            <li><strong>监控消息和库存异常</strong>。跟踪消息消费延迟的第 99 百分位数（P99）。例如，P99 为 2 秒，表示在统计时段内，约 99% 的消息消费延迟不超过 2 秒。多次重试仍失败的消息进入<strong>死信队列</strong>。对队列积压、可分配库存为负或预占超出允许额度等异常分级告警。</li>
             <li><strong>自动对账，按差异原因分别处理</strong>。正常同步窗口结束后，按单据明细和操作流水号核对两端共同记录的<strong>实收、实发与库存调整</strong>，统一仓库、SKU、货权和基本计量单位。纯库内移库不参与跨系统对账。WMS 验算在库余额，库存中心另行验算预占和可售量。漏发的事件可沿用原操作号补发，实物短少或破损则转<strong>差异工单</strong>，复核审批后调账。低峰期再按相同口径核对全量快照。</li>
           </ol>
 
@@ -229,8 +231,8 @@
           <p>一条业务规则如果涉及多个领域对象，可以由<strong>领域服务（Domain Service）</strong>协调。对经常调整的部分，团队可以单独定义策略，方便按场景选用。</p>
           <ul>
             <li><strong>多级仓网寻源策略</strong>由 OMS 在履约选仓时调用。前置仓缺货时，先看在途越库、同城平调、区域仓补发或中心仓直发能否满足承诺时效，再比较履约成本。跨仓补货量由计划补货中心计算。</li>
-            <li><strong>智能库位推荐与仓内移库策略</strong>由 WMS 执行。先按消防隔离、承重、尺寸、防混放与盘点锁定等硬约束排除不合规库位，再按同品同批次合并、ABC 快拣优先、关联件就近等偏好排序。</li>
-            <li><strong>品类效期与允收/允出策略</strong>分别处理机油保质期、轮胎 DOT 生产周与年份、电瓶静置补电周期及大客户定制允出要求，减少主流程中按品类判断的 <code>if-else</code> 分支。</li>
+            <li><strong>智能库位推荐与仓内移库策略</strong>由 WMS 执行。先按消防隔离、承重、尺寸、防混放与盘点锁定等硬约束排除不合规库位，再按同品同批次合并、高频商品优先进快拣位、关联件就近等偏好排序。</li>
+            <li><strong>品类效期与允收/允出策略</strong>分别处理机油保质期、轮胎生产周与年份、电瓶静置补电周期及大客户定制允出要求，减少主流程中按品类判断的 <code>if-else</code> 分支。</li>
             <li><strong>盘点抽选与出库策略</strong>按仓型配置。以出库为例，中心仓按波次组织拣货，前置仓优先处理急单。</li>
           </ul>
 
@@ -242,14 +244,14 @@
             <thead>
               <tr>
                 <th>核心维度</th>
-                <th>传统三层 CRUD + 贫血模型</th>
+                <th>传统三层架构、增删改查（CRUD）与贫血模型</th>
                 <th>引入领域驱动设计之后</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>模型与边界</strong></td>
-                <td>OE、SKU、SN 和在途数量共用一张表，记录粒度不清</td>
+                <td>原厂零件号、库存单位、单件序列号和在途数量共用一张表，记录粒度不清</td>
                 <td>4 个仓内执行域与 2 个协作域分工，防腐层隔离外部变化</td>
               </tr>
               <tr>
@@ -297,7 +299,7 @@
           </a>
           <a class="next" href="part4.html">
             <span class="dir">继续阅读终篇 →</span>
-            <span class="ep-t">AI 参与开发后，领域驱动设计还有哪些价值？</span>
+            <span class="ep-t">人工智能参与开发后，领域驱动设计还有哪些价值？</span>
           </a>
         </nav>
       </article>

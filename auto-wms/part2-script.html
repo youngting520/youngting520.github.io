@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
   <title>中篇（精简口播版）｜汽配 WMS 为什么越来越难改？五个常见的架构问题 · youngting520</title>
-  <meta name="description" content="从少收的 2 桶机油和最后 1 件刹车片讲起，拆解汽配 WMS 的五个常见架构问题。">
+  <meta name="description" content="从少收的 2 桶机油和最后 1 件刹车片讲起，拆解汽配仓库管理系统的五个常见架构问题。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -23,12 +23,12 @@
     </header>
 
     <nav class="series-bar" aria-label="系列导航">
-      <span class="series-bar-label">汽配 WMS 四部曲（口播版）：</span>
+      <span class="series-bar-label">汽配仓库管理系统（WMS）口播版</span>
       <a class="series-pill" href="index.html">总览与 12 张配图</a>
       <a class="series-pill" href="part1-script.html">上篇 · 仓网与五步主线</a>
       <a class="series-pill active" href="part2-script.html" aria-current="page">中篇 · 五个常见架构问题</a>
       <a class="series-pill" href="part3-script.html">下篇 · 领域驱动设计实践</a>
-      <a class="series-pill" href="part4-script.html">终篇 · AI 与业务规则验证</a>
+      <a class="series-pill" href="part4-script.html">终篇 · 人工智能与业务验证</a>
     </nav>
 
     <main class="content-grid">
@@ -71,7 +71,7 @@
 
           <p>接着，仓库又报来一条消息。最后 1 件刹车片，修理厂下了急单，隔壁门店也要调过去。两边的单子上都写着“分配成功”。现在拣货员该把这件货给谁？</p>
 
-          <p>咱们上篇讲的是，修理厂下单，配件怎么在 30 分钟内送到。今天换个角度，假设你是这套 WMS 的研发负责人，这两件事都报到你这儿了，你打算从哪儿查起？</p>
+          <p>咱们上篇讲的是，修理厂下单，配件怎么在 30 分钟内送到。今天换个角度，假设你负责开发这套仓库管理系统，这两件事都报到你这儿了，你打算从哪儿查起？</p>
 
           <p id="pit-1" class="beat-start">你打开代码，发现光是管库存的那个服务类，就写了 8000 行。你找到急单分配的代码，再跟门店调拨的代码一对，连判断一件货能不能发，两边的写法都不一样。</p>
 
@@ -117,7 +117,7 @@
 
           <p>假设接单、分配、换货位、出库复核各写了一遍这条规则。下次又来一家客户，要求保质期还剩 6 个月就行。你得把这几个环节都改一遍，还要检查原来的客户能不能正常下单、发货。</p>
 
-          <p>你看，业务刚起步的时候，仓库少、规则简单，用三层架构做增删改查，交付快，也完全可以跑得很稳。业务复杂以后，领域驱动设计，也就是 DDD，能帮咱们把概念和责任分清楚。至于两张单同时申请最后一件货、发运消息漏发，还得靠并发控制、可靠投递和对账来解决。</p>
+          <p>你看，业务刚起步的时候，仓库少、规则简单，用三层架构做增删改查，交付快，也完全可以跑得很稳。业务复杂以后，领域驱动设计能帮咱们把概念和责任分清楚。至于两张单同时申请最后一件货、发运消息漏发，还得靠并发控制、可靠投递和对账来解决。</p>
 
           <p class="beat-start">下篇咱们就接着看 4 个问题。都叫补货，究竟谁做决定？最后 1 件库存，谁能分走？仓库发了货，库存中心没收到消息，怎么办？等客户又改了要求，咱们能不能只改一处规则？</p>
         </div>
@@ -129,7 +129,7 @@
           </a>
           <a class="next" href="part3-script.html">
             <span class="dir">继续看下篇口播版 →</span>
-            <span class="ep-t">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</span>
+            <span class="ep-t">管理百万种配件，如何用领域驱动设计重构 WMS？</span>
           </a>
         </nav>
       </article>

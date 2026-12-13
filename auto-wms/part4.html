@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>终篇｜AI 参与开发后，领域驱动设计还有哪些价值？ · youngting520</title>
-  <meta name="description" content="10 件刹车片卖出 2 件，正常发运和漏掉发运消息，前台怎么都显示可售 8 件？用库存对账案例看懂领域驱动设计、AI 编程与自动化验证。">
+  <title>终篇｜人工智能参与开发后，领域驱动设计还有哪些价值？ · youngting520</title>
+  <meta name="description" content="10 件刹车片卖出 2 件，正常发运和漏掉发运消息，前台怎么都显示可售 8 件？用库存对账案例看懂领域驱动设计、人工智能辅助编程与自动化验证。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -36,12 +36,12 @@
     </header>
 
     <nav class="series-bar" aria-label="系列导航">
-      <span class="series-bar-label">汽配 WMS 四部曲：</span>
+      <span class="series-bar-label">汽配仓库管理系统（WMS）四部曲</span>
       <a class="series-pill" href="index.html">总览与 12 张配图</a>
       <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
       <a class="series-pill" href="part2.html">中篇 · 五个常见架构问题</a>
       <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
-      <a class="series-pill active" href="part4.html" aria-current="page">终篇 · AI 与业务规则验证</a>
+      <a class="series-pill active" href="part4.html" aria-current="page">终篇 · 人工智能与业务验证</a>
     </nav>
 
     <main class="content-grid">
@@ -55,8 +55,8 @@
         </div>
 
         <header>
-          <span class="ep-badge blue">终篇 · AI 辅助编程与业务验证（含 3 张配图）</span>
-          <h1 class="post-title">AI 参与开发后，领域驱动设计还有哪些价值？</h1>
+          <span class="ep-badge blue">终篇 · 人工智能辅助编程与业务验证（含 3 张配图）</span>
+          <h1 class="post-title">人工智能参与开发后，领域驱动设计还有哪些价值？</h1>
           <p class="meta">汽配后市场 WMS × 领域驱动设计系列（4/4） · 预计阅读 8 分钟</p>
         </header>
 
@@ -74,11 +74,11 @@
 
         <div id="post-content">
           <div class="lead-box" id="ai-question">
-            <p>前三篇里，修理厂的急单从下单到签收，经历了库存预占、仓内分配、发运确认等环节。如今 AI 可以帮忙实现这些功能，<strong>哪些业务判断仍然需要团队先说清楚？</strong></p>
-            <p>以库存扣减为例。打包完成、交给骑手、修理厂签收是三个不同的时间点。团队要先约定在哪一步扣减在库量，再讨论代码怎么写、结果怎么验。</p>
+            <p>前三篇里，修理厂的急单从下单到签收，经历了库存预占、仓内分配、发运确认等环节。如今人工智能（AI）可以帮忙实现这些功能，<strong>哪些业务判断仍然需要团队先说清楚？</strong></p>
+            <p>以库存扣减为例。打包完成、交给骑手、修理厂签收是三个不同的时间点。团队要先约定仓库管理系统（WMS）在哪一步扣减在库量，再讨论代码怎么写、结果怎么验。</p>
           </div>
 
-          <p>即使界面提示“确认出库成功”，仍有一些情况需要单独验证。两张订单同时申请最后 1 件库存，会不会重复分配？MQ 重复投递时，库存中心会不会重复扣账？亏电电瓶、沾油污退件或召回批次能否被准确拦截？</p>
+          <p>即使界面提示“确认出库成功”，仍有一些情况需要单独验证。两张订单同时申请最后 1 件库存，会不会重复分配？如果同一条发运确认消息送达两次，库存中心会不会重复扣账？亏电电瓶、沾油污退件或召回批次能否被准确拦截？</p>
 
           <p>动手写代码之前，团队先要回答四个问题。</p>
           <ol>
@@ -102,7 +102,7 @@
               <span class="diagram-caption"><strong>图 10｜AI 辅助编程中的规则定义、代码评审与验证</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig9-ai-workflow-shift.png" download="图10_AI辅助编程中的规则定义代码评审与验证_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig9-ai-workflow-shift.png" download="图10_AI辅助编程中的规则定义代码评审与验证_1080x1080.png">下载 1080×1080 图片（PNG）</a>
               </span>
             </figcaption>
           </figure>
@@ -144,7 +144,7 @@
             <ul>
               <li><strong>可分配量</strong>不能为负。过期件、亏电电瓶和已召回批次不得参与出库分配。</li>
               <li><strong>出库扣减</strong>按实际发运操作去重。同一次发运确认重复到达，只能扣一次。</li>
-              <li><strong>移库和仓内补货</strong>按同一 SKU 的基本计量单位核算。整箱拆零后，算上搬运途中的货，全仓实物总量仍然守恒。</li>
+              <li><strong>移库和仓内补货</strong>要按商品规格分别核算。比如，同款同规格的瓶装机油算一个库存单位（SKU）。整箱拆零后统一按瓶计数，算上搬运途中的货，全仓总瓶数应保持不变。</li>
               <li><strong>撤单</strong>时，已打包未发运的货须先确认拦截、复核返架，才能恢复可分配。已发运的货须经退回、收货和鉴损，不能凭取消指令直接加回可售。</li>
               <li><strong>库存追溯</strong>要求每次余额变化都有对应的库存流水，能查到原始单据和具体操作。</li>
             </ul>
@@ -189,7 +189,7 @@
               <span class="diagram-caption"><strong>图 11｜AI 辅助编程中的领域建模与代码实现</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI辅助编程中的领域建模与代码实现_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI辅助编程中的领域建模与代码实现_1080x1080.png">下载 1080×1080 图片（PNG）</a>
               </span>
             </figcaption>
           </figure>
@@ -269,7 +269,7 @@
               <span class="diagram-caption"><strong>图 12｜十万次操作验证示例与七类软件资产</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证示例与七类软件资产_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证示例与七类软件资产_1080x1080.png">下载 1080×1080 图片（PNG）</a>
               </span>
             </figcaption>
           </figure>
@@ -303,7 +303,7 @@
                 <td>回放脱敏后的订单和仓内作业记录，检查分批发货、部分退回等情况</td>
               </tr>
               <tr>
-                <td><strong>⑥ 技术决策记录（ADR）</strong></td>
+                <td><strong>⑥ 架构决策记录（ADR）</strong></td>
                 <td>记录拆分实物账与业务账等设计决定的原因，供团队评估后续修改的影响</td>
               </tr>
               <tr>
@@ -333,7 +333,7 @@
         <nav class="ep-pager" aria-label="上下篇切换">
           <a class="prev" href="part3.html">
             <span class="dir">← 回到下篇</span>
-            <span class="ep-t">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</span>
+            <span class="ep-t">管理百万种配件，如何用领域驱动设计重构 WMS？</span>
           </a>
           <a class="next" href="index.html">
             <span class="dir">返回系列总览 →</span>

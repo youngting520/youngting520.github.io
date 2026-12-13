@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>汽配后市场 WMS × 领域驱动设计｜深度图文四部曲 · youngting520</title>
-  <meta name="description" content="百万 SKU 汽配后市场 WMS 实战四部曲：三级仓网调度、WMS 五步核心主线与三大汽配难点、五个常见架构问题、领域驱动设计实践与 AI 辅助开发中的业务验证，内置 12 张 1080×1080 高清矢量架构图与代码对比卡。">
+  <title>汽配仓库管理系统（WMS）与领域驱动设计｜深度图文四部曲 · youngting520</title>
+  <meta name="description" content="汽配仓库管理系统（WMS）实战四部曲：三级仓网调度、WMS 五步核心主线与三大汽配难点、五个常见架构问题、领域驱动设计实践与人工智能辅助开发中的业务验证，内置 12 张 1080×1080 高清矢量架构图与代码对比卡。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -17,7 +17,7 @@
       <a href="../index.html" class="brand">youngting520</a>
       <nav aria-label="网站导航">
         <a href="../index.html">文章首页</a>
-        <a href="index.html" aria-current="page">汽配 WMS 系列</a>
+        <a href="index.html" aria-current="page">汽配仓储系列</a>
         <a href="https://github.com/youngting520">GitHub</a>
       </nav>
     </header>
@@ -25,8 +25,8 @@
     <main>
       <section class="series-hero">
         <span class="ep-badge">深度架构四部曲 · 图文版 + 精简口播版 + 12 张 1:1 高清配图</span>
-        <h1>汽配后市场 WMS 架构实战：三级仓网、领域驱动设计与 AI 时代</h1>
-        <p class="subtitle">修理厂下单后，哪座仓发货？配件已经打包，车主临时取消维修怎么办？从一笔“30 分钟达”的急单出发，走进管理百万 SKU 的三级仓网，看库存中心、WMS 和运输系统怎样协作。再从重复分配和调拨短收两个案例，看团队如何用<strong>领域驱动设计</strong>梳理业务规则，如何处理并发和消息故障，以及<strong>如何验证 AI 生成的代码</strong>。</p>
+        <h1>汽配仓库管理系统（WMS）实战：三级仓网、领域驱动设计与人工智能</h1>
+        <p class="subtitle">修理厂下单后，哪座仓发货？配件已经打包，车主临时取消维修怎么办？从一笔“30 分钟达”的急单出发，看库存中心、仓库管理系统和运输管理系统怎样协作。再从重复分配和调拨短收两个案例，看团队如何用<strong>领域驱动设计</strong>梳理业务规则，如何处理并发和消息故障，以及<strong>如何验证人工智能（AI）生成的代码</strong>。</p>
         <div class="series-cover-wrap">
           <img src="assets/series-cover.svg" alt="汽配后市场 WMS 与领域驱动设计深度四部曲封面" width="1921" height="819">
         </div>
@@ -76,10 +76,10 @@
           </a>
           <div class="ep-card-body">
             <span class="ep-badge" style="margin-bottom:4px; align-self:flex-start;">下篇 · 阅读约 9 分钟 · 口播约 8～9 分钟</span>
-            <h3><a href="part3.html">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</a></h3>
+            <h3><a href="part3.html">管理百万种配件，如何用领域驱动设计重构 WMS？</a></h3>
             <p>谁决定补货量？客户改了效期要求，要改几处代码？结合库存分配和发运确认，看领域建模、并发控制和消息投递分别解决哪些问题。</p>
             <div class="ep-tags">
-              <span>限界上下文</span><span>代码对比</span><span>幂等处理</span><span>Outbox</span><span>自动对账</span>
+              <span>限界上下文</span><span>代码对比</span><span>幂等处理</span><span>本地消息表</span><span>自动对账</span>
             </div>
             <div class="ep-card-actions">
               <a class="ep-read-btn" href="part3.html">阅读图文版（含 3 图 + 代码）→</a>
@@ -94,7 +94,7 @@
           </a>
           <div class="ep-card-body">
             <span class="ep-badge blue" style="margin-bottom:4px; align-self:flex-start;">终篇 · 阅读约 8 分钟 · 口播约 8～9 分钟</span>
-            <h3><a href="part4.html">AI 参与开发后，领域驱动设计还有哪些价值？</a></h3>
+            <h3><a href="part4.html">人工智能参与开发后，领域驱动设计还有哪些价值？</a></h3>
             <p>正常发货和漏收发运确认，前台都显示可售 8 件。怎样让 AI 写的测试分清对错？从这笔订单看如何设计验收用例，哪些业务资料和测试工具值得长期维护。</p>
             <div class="ep-tags">
               <span>AI 编程</span><span>验收用例</span><span>自动化测试</span><span>业务规则</span><span>七类软件资产</span>
@@ -115,7 +115,7 @@
             <span class="diagram-caption"><strong>图 01｜汽配三级仓网与三种调度方式</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig1-warehouse-network.png" download="图1_汽配三级仓网与三种调度方式_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig1-warehouse-network.png" download="图1_汽配三级仓网与三种调度方式_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -126,7 +126,7 @@
             <span class="diagram-caption"><strong>图 02｜入库收货、验货质检与智能上架</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig2-pda-inbound.png" download="图2_入库收货验货质检与智能上架_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig2-pda-inbound.png" download="图2_入库收货验货质检与智能上架_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -137,7 +137,7 @@
             <span class="diagram-caption"><strong>图 03｜库内管理与两种出库方式</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig2b-internal-outbound.png" download="图3_库内管理与两种出库方式_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig2b-internal-outbound.png" download="图3_库内管理与两种出库方式_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -148,7 +148,7 @@
             <span class="diagram-caption"><strong>图 04｜双层库存体系与全链路在途库存</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig3-dual-intransit.png" download="图4_双层库存体系与全链路在途库存_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig3-dual-intransit.png" download="图4_双层库存体系与全链路在途库存_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -159,7 +159,7 @@
             <span class="diagram-caption"><strong>图 05｜效期阶梯预警与全链路批次召回</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig4-expiry-recall.png" download="图5_效期阶梯预警与全链路批次召回_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig4-expiry-recall.png" download="图5_效期阶梯预警与全链路批次召回_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -170,7 +170,7 @@
             <span class="diagram-caption"><strong>图 06｜汽配 WMS 的五个常见架构问题</strong>（中篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_汽配WMS的五个常见架构问题_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_汽配WMS的五个常见架构问题_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -181,7 +181,7 @@
             <span class="diagram-caption"><strong>图 07｜汽配仓配协同体系的限界上下文地图</strong>（下篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig6-bounded-contexts.png" download="图7_汽配仓配协同体系的限界上下文地图_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig6-bounded-contexts.png" download="图7_汽配仓配协同体系的限界上下文地图_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -192,7 +192,7 @@
             <span class="diagram-caption"><strong>图 08｜库存分配代码对比：分散校验与集中校验</strong>（下篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_库存分配代码对比_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_库存分配代码对比_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -203,7 +203,7 @@
             <span class="diagram-caption"><strong>图 09｜可靠投递、监控告警与库存对账</strong>（下篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠投递与库存对账_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠投递与库存对账_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -214,7 +214,7 @@
             <span class="diagram-caption"><strong>图 10｜AI 辅助编程中的规则定义、代码评审与验证</strong>（终篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig9-ai-workflow-shift.png" download="图10_AI辅助编程中的规则定义代码评审与验证_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig9-ai-workflow-shift.png" download="图10_AI辅助编程中的规则定义代码评审与验证_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -225,7 +225,7 @@
             <span class="diagram-caption"><strong>图 11｜AI 辅助编程中的领域建模与代码实现</strong>（终篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI辅助编程中的领域建模与代码实现_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI辅助编程中的领域建模与代码实现_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>
@@ -236,7 +236,7 @@
             <span class="diagram-caption"><strong>图 12｜十万次操作验证示例与七类软件资产</strong>（终篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证示例与七类软件资产_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证示例与七类软件资产_1080x1080.png">下载图片（PNG）</a>
             </span>
           </figcaption>
         </figure>

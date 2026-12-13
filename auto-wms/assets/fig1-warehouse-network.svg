@@ -72,7 +72,7 @@
   <text x="172" y="322" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">一级 · 集中备货</text>
   <text x="254" y="324" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">全国 / 大区中心仓（CDC）</text>
   <text x="108" y="362" fill="#BAE6FD" font-size="20" font-weight="600" class="sans">集中采购与备货 · 覆盖多种车型和品类</text>
-  <text x="108" y="390" fill="#94A3B8" font-size="18" class="sans">承接冷门长尾 SKU、全车件（碰撞/底盘件）与整箱大宗备货</text>
+  <text x="108" y="390" fill="#94A3B8" font-size="18" class="sans">储备低频配件、碰撞件和底盘件，也负责整箱备货</text>
 
   <!-- Arrow CDC -> RDC -->
   <line x1="466" y1="402" x2="466" y2="454" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
@@ -122,7 +122,7 @@
   <!-- Arrow ③ Cross-docking / Direct Dispatch on Right Lane -->
   <path d="M 846 520 L 946 520 L 946 936 L 856 936" fill="none" stroke="#10B981" stroke-width="3.4" stroke-dasharray="9 6" marker-end="url(#arrGreen)"/>
   <rect x="866" y="636" width="160" height="122" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1.6"/>
-  <text x="946" y="670" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">③ OMS 寻源</text>
+  <text x="946" y="670" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">③ 系统选仓</text>
   <text x="946" y="700" text-anchor="middle" fill="#ECFDF5" font-size="17" font-weight="700" class="sans">冷门件跨级直发</text>
   <text x="946" y="726" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">或到货直接越库</text>
   <text x="946" y="748" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">按路线重算时效</text>
@@ -130,11 +130,11 @@
   <!-- Bottom Target: Repair Shop -->
   <rect x="86" y="884" width="760" height="106" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.6"/>
   <text x="122" y="930" fill="#FFFFFF" font-size="28" font-weight="800" class="sans">终端汽修厂 · 维修工位</text>
-  <text x="122" y="966" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">按 VIN 核对适配件，由骑手或配送车辆送到修理厂</text>
+  <text x="122" y="966" fill="#A7F3D0" font-size="19" font-weight="600" class="sans">按车架号核对适配件，由骑手或配送车辆送到修理厂</text>
   <rect x="650" y="906" width="172" height="58" rx="14" fill="#10B981"/>
   <text x="736" y="943" text-anchor="middle" fill="#022C22" font-size="22" font-weight="900" class="sans">就近履约</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配仓库管理系统（WMS） × 领域驱动设计</text>
   <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 01 / 12 · 多级仓网调度</text>
 </svg>

@@ -45,10 +45,10 @@
   <!-- Left: 5 WMS Invariants -->
   <rect x="84" y="240" width="440" height="300" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
   <rect x="104" y="258" width="218" height="30" rx="8" fill="#059669"/>
-  <text x="213" y="279" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">每步检查 WMS 库存规则</text>
+  <text x="213" y="279" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">每步检查仓内库存规则</text>
   <text x="104" y="320" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 可分配库存不得为负</text>
   <text x="104" y="360" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 同一笔出库只能扣减一次</text>
-  <text x="104" y="400" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 移库拆零后，同一 SKU 按基本单位守恒</text>
+  <text x="104" y="400" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 移库拆零后，同款商品按基本单位守恒</text>
   <text x="104" y="440" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 已发运的货，撤单不能直接加回库存</text>
   <text x="104" y="480" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 任何库存变动必须可追溯业务操作</text>
   <text x="104" y="518" fill="#6EE7B7" font-size="16" font-weight="700" class="sans">• 过期件、亏电电瓶和召回批次不得分配</text>
@@ -107,7 +107,7 @@
   <text x="229" y="854" text-anchor="middle" fill="#CBD5E1" font-size="15" class="sans">用真实场景验证系统适配度</text>
 
   <rect x="394" y="784" width="290" height="96" rx="12" fill="#0F172A" stroke="#818CF8" stroke-width="1.6"/>
-  <text x="539" y="820" text-anchor="middle" fill="#C7D2FE" font-size="20" font-weight="800" class="sans">⑥ 技术决策记录</text>
+  <text x="539" y="820" text-anchor="middle" fill="#C7D2FE" font-size="20" font-weight="800" class="sans">⑥ 架构决策记录</text>
   <text x="539" y="854" text-anchor="middle" fill="#CBD5E1" font-size="15" class="sans">解释当年为什么做某种取舍</text>
 
   <rect x="704" y="784" width="292" height="96" rx="12" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
@@ -120,6 +120,6 @@
   <text x="540" y="955" text-anchor="middle" fill="#FCA5A5" font-size="17" font-weight="700" class="sans">✕ 只看历史代码，难以区分哪些行为是业务要求，哪些是遗留缺陷</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × AI 时代的领域驱动设计</text>
+  <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配仓库管理系统（WMS） × 人工智能（AI）与领域驱动设计</text>
   <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 12 / 12 · 可验证规则与软件资产</text>
 </svg>
