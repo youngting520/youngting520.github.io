@@ -13,31 +13,57 @@
   }
 
   // 2. Lightbox modal for 1:1 diagrams
-  const lb = document.createElement("div");
+  const lb = document.createElement("dialog");
   lb.className = "lightbox";
-  lb.setAttribute("role", "dialog");
-  lb.setAttribute("aria-modal", "true");
+  lb.setAttribute("aria-labelledby", "lbTitle");
   lb.innerHTML =
-    '<div class="lightbox-inner">' +
-    '<img id="lbImg" alt="架构图高清预览">' +
     '<div class="lightbox-bar">' +
     '<span id="lbTitle"></span>' +
-    '<a id="lbDl" class="btn-tool primary" download>⬇ 下载 1080×1080 PNG</a>' +
-    '<button type="button" id="lbClose" class="btn-tool">关闭 (ESC)</button>' +
-    "</div></div>";
+    '<button type="button" class="btn-tool primary" id="lbZoom" autofocus>原尺寸 100%</button>' +
+    '<a id="lbDl" class="btn-tool" download>下载 PNG</a>' +
+    '<button type="button" id="lbClose" class="btn-tool">关闭</button>' +
+    '</div>' +
+    '<div class="lightbox-view" tabindex="0" aria-label="配图预览，原尺寸下可拖动查看">' +
+    '<img id="lbImg" draggable="false" alt="架构图高清预览" width="1080" height="1080">' +
+    '</div>' +
+    '<span id="lbHint"></span>';
   document.body.appendChild(lb);
 
   const lbImg = document.getElementById("lbImg");
   const lbTitle = document.getElementById("lbTitle");
   const lbDl = document.getElementById("lbDl");
-  const closeLb = () => lb.classList.remove("open");
+  const zoom = document.getElementById("lbZoom");
+  const view = lb.querySelector(".lightbox-view");
+  const setOriginal = (original) => {
+    view.classList.toggle("original", original);
+    zoom.textContent = original ? "适应屏幕" : "原尺寸 100%";
+    document.getElementById("lbHint").textContent = original ? "拖动图片查看细节" : "点按图片可放大局部";
+    view.scrollTo(0, 0);
+  };
 
-  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbClose").addEventListener("click", () => lb.close());
   lb.addEventListener("click", (e) => {
-    if (e.target === lb) closeLb();
+    if (e.target === lb || e.target === view) lb.close();
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLb();
+  zoom.addEventListener("click", () => setOriginal(!view.classList.contains("original")));
+  lbImg.addEventListener("click", (e) => {
+    if (view.classList.contains("original")) return;
+    const x = e.offsetX / lbImg.clientWidth;
+    const y = e.offsetY / lbImg.clientHeight;
+    setOriginal(true);
+    view.scrollTo(x * lbImg.clientWidth - view.clientWidth / 2,
+                  y * lbImg.clientHeight - view.clientHeight / 2);
+  });
+
+  // Touchscreens use native scrolling. Mouse users can grab the full-size image.
+  lbImg.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !view.classList.contains("original")) return;
+    const left = view.scrollLeft + e.clientX;
+    const top = view.scrollTop + e.clientY;
+    const drag = (event) => view.scrollTo(left - event.clientX, top - event.clientY);
+    lbImg.setPointerCapture(e.pointerId);
+    lbImg.addEventListener("pointermove", drag);
+    lbImg.addEventListener("lostpointercapture", () => lbImg.removeEventListener("pointermove", drag), { once: true });
   });
 
   const openFromCard = (card) => {
@@ -55,7 +81,8 @@
     } else {
       lbDl.style.display = "none";
     }
-    lb.classList.add("open");
+    setOriginal(false);
+    lb.showModal();
   };
 
   document.querySelectorAll(".diagram-card").forEach((card) => {

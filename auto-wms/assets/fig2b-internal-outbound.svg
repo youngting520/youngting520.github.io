@@ -67,8 +67,8 @@
   <line x1="726" y1="340" x2="974" y2="340" stroke="#78350F" stroke-width="1.4"/>
   <text x="726" y="374" fill="#E2E8F0" font-size="17" class="sans">• 质检异常/破损即时锁库</text>
   <text x="726" y="408" fill="#E2E8F0" font-size="17" class="sans">• 过期/亏电/召回自动禁售</text>
-  <text x="726" y="442" fill="#E2E8F0" font-size="17" class="sans">• 补电或复检达标后解冻</text>
-  <text x="726" y="472" fill="#94A3B8" font-size="16" class="sans">冻结期间禁止分配</text>
+  <text x="726" y="442" fill="#E2E8F0" font-size="17" class="sans">• 复检合格后只解除对应限制</text>
+  <text x="726" y="472" fill="#94A3B8" font-size="16" class="sans">仍有其他冻结原因，继续拦截</text>
 
   <!-- Connector Arrow -->
   <line x1="540" y1="532" x2="540" y2="578" stroke="#10B981" stroke-width="3.4" marker-end="url(#arrGreen)"/>

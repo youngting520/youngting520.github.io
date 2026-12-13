@@ -439,39 +439,68 @@
 .gallery-grid .diagram-card { margin: 0; }
 
 /* Lightbox Modal */
+html:has(.lightbox[open]) { overflow: hidden; }
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(6, 10, 19, 0.9);
-  backdrop-filter: blur(8px);
-  z-index: 2000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 10px;
+  margin: 0;
+  border: 0;
+  background: #080f1c;
+  color: #e2e8f0;
 }
-.lightbox.open { display: flex; }
-.lightbox-inner {
-  max-width: min(92vw, 860px);
-  max-height: 92vh;
+.lightbox[open] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-}
-.lightbox-inner img {
-  max-width: 100%;
-  max-height: calc(92vh - 64px);
-  border-radius: 14px;
-  border: 1px solid #334155;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  gap: 10px;
 }
 .lightbox-bar {
+  width: min(100%, 1080px);
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #e2e8f0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 14px;
+  line-height: 1.4;
+}
+#lbTitle { flex: 1; font-weight: 600; }
+#lbHint { font-size: 13px; color: #bacbdd; }
+.lightbox-bar .btn-tool { min-height: 42px; font-size: 14px; }
+.lightbox :focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.lightbox-view {
+  display: flex;
+  width: min(100%, 1080px);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.lightbox-view img {
+  flex: none;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  cursor: zoom-in;
+  user-select: none;
+}
+.lightbox-view.original img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lightbox-view.original img:active { cursor: grabbing; }
+@media (max-width: 680px) {
+  #lbTitle { flex-basis: 100%; text-align: center; text-wrap: balance; }
+  .lightbox-bar .btn-tool { padding-inline: 10px; }
 }
 
 /* Better Mobile Polish */
