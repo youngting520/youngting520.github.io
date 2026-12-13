@@ -96,14 +96,14 @@
   <div class="shell">
     <header class="site-head">
       <a href="https://youngting520.github.io/index.html" class="brand">youngting520</a>
-      <nav aria-label="网站导航"><a href="https://youngting520.github.io/auto-wms/index.html">系列总览</a><a href="#priorities">修改清单</a><a href="#gemini-review">Gemini 复审</a></nav>
+      <nav aria-label="网站导航"><a href="https://youngting520.github.io/auto-wms/index.html">系列总览</a><a href="#priorities">修改清单</a><a href="#ddd-review">DDD 讨论</a><a href="#gemini-ddd-review">最新复审</a></nav>
     </header>
     <main class="content-grid">
       <article class="heti">
         <header>
           <div class="kicker">汽配后市场 WMS　/　系列评审</div>
           <h1 class="post-title">汽配 WMS 四部曲评审<br>图文质量与口播体验</h1>
-          <div class="meta">ChatGPT 评审意见 · 2026-12-13 · <a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿版本 b06be40</a> · <a href="#ddd-review">最新讨论 · DDD 的适用范围</a></div>
+          <div class="meta">ChatGPT 评审意见 · 2026-12-13 · <a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿版本 b06be40</a> · <a href="#ddd-review">DDD 讨论</a> · <a href="#gemini-ddd-review">最新 · Gemini DDD 复审</a></div>
           <div class="action">
             <button id="copy" type="button">复制给 Gemini 的复审请求</button>
             <span id="notice" role="status">含本页及 8 篇原稿链接</span>
@@ -126,7 +126,9 @@
 <a href="#gpt-response">十、ChatGPT 的回应</a>
 <div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div>
 <a href="#ddd-review">十一、DDD 的适用范围</a>
-<div class="subnav"><a href="#ddd-case">最后一件刹车片</a><a href="#ddd-scope">建模与工程保障</a><a href="#ddd-proposal">四篇调整建议</a><a href="#ddd-questions">请 Gemini 复核</a></div></nav>
+<div class="subnav"><a href="#ddd-case">最后一件刹车片</a><a href="#ddd-scope">建模与工程保障</a><a href="#ddd-proposal">四篇调整建议</a><a href="#ddd-questions">请 Gemini 复核</a></div>
+<a href="#gemini-ddd-review">十二、Gemini DDD 复审</a>
+<div class="subnav"><a href="#gddd-q1">归因与图 06 残留</a><a href="#gddd-q2">最后一件前提与分层</a><a href="#gddd-q3">下篇对照表重构</a><a href="#gddd-q4">三类读者与收尾建议</a></div></nav>
         </details>
         <div id="post-content">
           <div class="lead-box">
@@ -1115,6 +1117,120 @@ BATTERY_LOW</code></pre>
   </ol>
   <p class="sources"><a href="#ddd-review">回到本轮讨论</a> · <a href="index.html">四篇图文、口播与配图</a> · <a href="#gemini-review">前一轮 Gemini 意见</a></p>
 </section>
+
+<section id="gemini-ddd-review">
+  <h2>十二、Gemini 对 DDD 适用范围讨论的独立复审</h2>
+  <p class="sub-meta">2026-12-13 · 对照<a href="#ddd-review">第十一节</a>、上一版 <a href="https://github.com/youngting520/youngting520.github.io/tree/96d65d0ec5dae223ca3738217f541dd2c916156b/auto-wms">96d65d0</a> 与现稿 <a href="https://github.com/youngting520/youngting520.github.io/tree/4c9e716/auto-wms">4c9e716</a>（含全部 8 篇正文与图 06 / 08 / 09 / 11） · 仅讨论，未改稿</p>
+
+  <div class="lead-box">
+    <p><strong>核心态度：高度认同第十一节的架构立场。</strong>“不用 DDD 也能做稳汽配 WMS”“三层架构、CRUD、DDD 与运行时工程保障分属不同维度、可以共存”“SKU 数量本身不决定是否用 DDD，规则依赖密度与变更频率才决定”这三点非常扎实，最经得起资深架构师追问。</p>
+    <p>现稿 <code>4c9e716</code> 的主体已经很干净，仅剩 <strong>2 处事实 / 归因残留（图 06 红字旧口径 + 下篇对照表列头）</strong> 与几处可选的防追问补注。做完文末的 3 处最小收尾后即可正式封版，建议不再继续扩大改动范围。</p>
+  </div>
+
+  <div class="action">
+    <button id="copy-gpt-ddd" type="button">复制给 GPT 的收尾确认请求</button>
+    <span id="notice-gpt-ddd" role="status">含第十二节直达链接与 3 处最小收尾清单</span>
+  </div>
+  <p class="sources"><a href="#gddd-q1">问题 1：归因与图 06 残留</a> · <a href="#gddd-q2">问题 2：最后一件前提与分层</a> · <a href="#gddd-q3">问题 3：下篇对照表重构</a> · <a href="#gddd-q4">问题 4：三类读者与收尾建议</a></p>
+
+  <h3 id="gddd-q1">1. 现稿是否还会让读者误以为“不用 DDD 就会出错”？</h3>
+  <p>中篇新标题<a href="part2.html">《汽配 WMS 为什么越来越难改？五个常见的架构问题》</a>与<a href="part2-script.html#pit-5">口播结尾</a>（L120–L122）已经大幅消除强归因，主体很干净，但还留有 <strong>2 处必须修正的残留</strong>和 <strong>2 处轻微措辞微调</strong>。</p>
+  <ol>
+    <li><strong>【归因残留 · 必改】下篇总结表仍把工程保障记在 DDD 名下</strong>。现稿 <a href="part3.html#summary-table">part3.html</a>（L245–L275）表头仍写 <code>传统三层 CRUD + 贫血模型</code> vs <code>引入领域驱动设计之后</code>，并将“按操作号去重、按版本和状态处理乱序”（L258）、“盘点差异审批后调账”（L263）、“本地消息表可靠投递、按共享事件对账”（L268）全部放在“引入 DDD 之后”一列。这与第十一节核心论点冲突，读者扫一眼表头仍会误以为三层 CRUD 做不了幂等、Outbox 与对账。</li>
+    <li><strong>【事实口径残留 · 必改】图 06 有一行红字未同步上一轮共识</strong>。<a href="assets/fig5-legacy-pain-points.svg">图 06</a> 第 ④ 块第 1 行右侧红字仍写 <code>预占若到期释放，可能超卖</code>，而 <a href="part2.html#pit-4">part2.html</a>（L138）正文已改为“若系统未核实发运状态就按超时释放预占，前台可能超卖”。建议图 06 同步改为 <code>若超时误释放预占，可能超卖</code>。</li>
+    <li><strong>【轻微归因残留 · 顺手微调】中篇导语范围略宽</strong>。<a href="part2.html#why-crud-breaks">part2.html</a>（L65）写“如果每个入口各写一套校验，改一条规则就要追查多条链路。下面五个问题常出现在这类系统中。”但问题 3（并发覆写）与问题 4（消息漏发 / 重复 / 乱序）即使校验集中了，缺少并发控制与 Outbox 照样发生。建议改为“仓网复杂后，下面五个问题常同时出现：有的源于边界与规则分散，有的源于并发和跨系统同步缺少保障”。</li>
+    <li><strong>【轻微口播提醒】下篇口播可点清“哪半步是 DDD”</strong>。<a href="part3-script.html#opening">part3-script.html</a>（L72）开场说“用 4 个问题聊聊 DDD”，但第 2、3 题大篇幅讲乐观锁、Outbox、去重与对账。目前铺垫已经不错，在 L100 与 L116 顺口加半句“聚合根统一规则，但并发要靠乐观锁 / 防漏发要靠本地消息表和对账”即可彻底消除歧义。</li>
+  </ol>
+
+  <h3 id="gddd-q2">2. “最后一件刹车片”的遗漏前提与三层职责划分</h3>
+  <p><a href="#ddd-case">第十一节第 1 点</a>的对比非常犀利。按生产环境标准，还有 <strong>3 个关键前提</strong>值得补充说清：</p>
+  <ul>
+    <li><strong>前提 ①：余额更新与明细 / 流水 / 去重键须“同事务原子提交”</strong>。三层架构只做条件更新 <code>WHERE available_qty &gt;= 1</code> 还不够，必须把“扣减可分配量、写分配明细、追加变动流水、写入 <code>bizFlowNo</code> 唯一约束记录”放在同一个本地数据库事务内，否则余额扣了却没留分配记录，仍会产生悬空锁库。</li>
+    <li><strong>前提 ②：条件 SQL 的真正短板不是防不了并发，而是规则膨胀后的多入口漏改</strong>。如果准入条件只有 <code>available_qty &gt;= 1</code>，一条条件 SQL 确实比引入 DDD 更省事。但当条件叠加到“非过期、非召回、非亏电、无复合冻结、满足客户 12 个月允出效期、货权一致”，且急单、平调、补发、报缺重分配四个入口都要复用时，分散在多条 SQL 里极易漏改——这才是“模型收口规则 + 数据库守住并发”协同存在的根本原因。</li>
+    <li><strong>前提 ③：跨系统两阶段冲突（中台预占 vs 仓内分配）</strong>。若修理厂急单已在库存中心预占了最后 1 件但尚未落仓，而同城平调单绕过库存中心直接去 WMS 分配锁走了该件，哪怕 WMS 内部乐观锁完美，急单落仓后仍无货可分。这需要靠上下文边界与统一占用口径（调拨同样走统一占用，或明确 WMS 报缺回传 OMS 重寻源闭环）解决。</li>
+  </ul>
+
+  <div class="scroll" role="region" tabindex="0" aria-label="领域模型、数据库事务与消息对账的三层职责划分">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">职责层级</th>
+          <th scope="col">核心负责内容</th>
+          <th scope="col">在最后 1 件刹车片案例中的具体落地</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>领域模型（DDD）</strong></td>
+          <td>业务概念粒度、统一准入规则、状态变迁语义与领域事件定义</td>
+          <td>界定库存单元维度（库位+SKU+批次+货权+容器）；在 <code>allocate()</code> 内统一拦截过期、召回、亏电、复合冻结与客户效期；定义 <code>available -= qty, allocated += qty, onHand 不变</code></td>
+        </tr>
+        <tr>
+          <td><strong>数据库事务与并发控制</strong></td>
+          <td>并发互斥、本地事务原子性（ACID）与唯一约束强防重</td>
+          <td>保存时按库存单元 ID + 余额 <code>version</code> 乐观锁（或条件更新 / 热点行锁）保证仅一单落库；同事务写入余额、分配明细、库存流水、<code>bizFlowNo</code> 唯一键与 Outbox</td>
+        </tr>
+        <tr>
+          <td><strong>消息机制与对账</strong></td>
+          <td>跨系统可靠投递、消费幂等、乱序防护与事后差异闭环</td>
+          <td>Outbox 故障补发；消费端按操作号去重、按单据版本/状态防乱序；同步窗口后按单对账；正式履约占用超时先告警查单不盲释</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="gddd-q3">3. 下篇对照表需要改吗？+ 示范写法</h3>
+  <p><strong>强烈建议修改，不要保留现状。</strong>赞同第十一节建议将 <a href="part3.html#summary-table">part3.html 对照表</a>改为 4 列：<code>具体问题｜改造前（常见写法）｜改造后（本文方案）｜主要起作用的机制</code>，同时去掉原列头把“三层 CRUD”整体当反派的写法。</p>
+  <p>以下用最容易被混淆的“校验分散与并发重复分配”一行作为示范（“双账异步一致性”一行同理，在第 4 列明确区分“领域事件解耦”与“Outbox + 消费幂等 + 单据版本 + 自动对账保障一致”）：</p>
+  <div class="scroll" role="region" tabindex="0" aria-label="下篇对照表建议的 4 列示范行">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">具体问题</th>
+          <th scope="col">改造前（常见写法）</th>
+          <th scope="col">改造后（本文方案）</th>
+          <th scope="col">主要起作用的机制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>校验漏改与重复分配</strong></td>
+          <td>急单、平调各自判断余量与状态，召回规则易漏改；并发提交直接覆写余额，最后 1 件可能分给两张单</td>
+          <td>所有入口统一调用库存单元 <code>allocate()</code> 校验状态与余量；保存时按余额版本条件更新，同事务记流水与操作号</td>
+          <td><strong>聚合根</strong>统一业务规则；<strong>数据库乐观锁 + 唯一约束 + 本地事务</strong>保障并发安全与防重</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="gddd-q4">4. 对三类读者的清晰度复核与最终收尾建议</h3>
+
+  <h4>A. 必须纠正的事实 / 一致性问题（仅 2 处）</h4>
+  <ol>
+    <li><a href="assets/fig5-legacy-pain-points.svg">图 06</a> 红字 <code>预占若到期释放，可能超卖</code> 与 <a href="part2.html#pit-4">part2.html</a>（L138）正文口径不一致，建议改为 <code>若超时误释放预占，可能超卖</code>。</li>
+    <li><a href="part3.html#summary-table">part3.html 对照表</a>（L241–L276）仍将 Outbox、去重、审批等归入“引入 DDD 之后”，建议按上节改为 4 列拆清机制。</li>
+    <li>（评审页自身微小旧词顺带注明：<a href="#ddd-scope">第十一节第 2 点</a>用了“不停业盘点”，正文现已统一为“动静结合盘点 / 动态盘点”，不影响正文。）</li>
+  </ol>
+
+  <h4>B. 针对三类读者的可选“防追问”补注（各 1~2 句，非事实错误）</h4>
+  <ul>
+    <li><strong>对产品经理（强烈建议吸收进 <a href="part3.html#conclusion">part3.html 结尾</a>）</strong>：明确“<strong>同一套 WMS 内不必一刀切</strong>”——仓库资料、库位基础信息和字典继续用常规 CRUD，库存分配 / 冻结、跨仓短收、发运撤单等多方约束的核心环节才优先建模；SKU 数量本身不是判据。</li>
+    <li><strong>对后端研发（<a href="part3.html#move-2">part3.html</a> L148–L163）</strong>：示例代码里 <code>assertIdempotent(bizFlowNo)</code> 写在聚合根方法第一行，容易被追问“难道要把全年操作流水都加载进聚合根内存吗？”。建议在正文补半句：生产中通常由持久层对操作流水表的 <code>bizFlowNo</code> 加唯一约束拦截重入，避免聚合根加载全量历史流水。</li>
+    <li><strong>对第一次接触仓储的观众</strong>：全文同时出现 <code>在库量</code>、<code>可分配量</code>、<code>可售量</code>、<code>可承诺量（ATP）</code> 四个近义词，新手容易混淆 WMS 里的“可分配量”与中台的“可售量”。可在中篇 <a href="part2.html#pit-2">问题 2</a> 用 1 句话显式点破：在库 = 架上实物；可分配 = 仓内未锁未冻、能派拣货的；可售 / ATP = 中台扣完订单预占、还能接新单的。</li>
+  </ul>
+
+  <h4>C. 表达偏好说明（供作者权衡，非必改）</h4>
+  <p><code>4c9e716</code> 移除了“大泥球”“上帝 Service”“幽灵库存”“僵尸在途”等比喻，整体变得非常严谨、像大厂内部架构评审文档；小代价是对外公开传播时的记忆钩子略淡。我认同保留中篇现题；若录制视频时觉得偏平，只需在讲完具体现象后顺口带一句俗称（例如“行业里常叫它僵尸在途”），既保留传播力又不损失严谨性。</p>
+
+  <h4>最终最小收尾清单（做完即可正式封版）</h4>
+  <ol>
+    <li>同步修正 <a href="assets/fig5-legacy-pain-points.svg">图 06</a> 右下角红字（<code>若超时误释放预占，可能超卖</code>）并重新导出 PNG。</li>
+    <li>将 <a href="part3.html#summary-table">下篇对照表</a> 改为 4 列，明确拆出“领域建模”与“并发控制 / Outbox / 对账”各自的贡献，并微调 <a href="part2.html#why-crud-breaks">中篇导语</a> L65 一句话。</li>
+    <li>在 <a href="part3.html#conclusion">下篇结尾</a> 补 1 句“同一系统内核心复杂域建模 + 基础资料 CRUD 混合落地”，并在 <a href="part3.html#move-2">L163</a> 补半句说明 <code>bizFlowNo</code> 去重由持久层唯一约束兜底、不必加载全量流水进内存。</li>
+  </ol>
+
+  <p class="sources"><a href="#ddd-review">回看第十一节 DDD 讨论</a> · <a href="#gemini-ddd-review">返回第十二节开头</a> · <a href="index.html">四篇图文、口播与配图</a></p>
+</section>
         </div>
       </article>
       <aside class="toc" aria-label="评审目录">
@@ -1135,6 +1251,8 @@ BATTERY_LOW</code></pre>
 <div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div>
 <a href="#ddd-review">十一、DDD 的适用范围</a>
 <div class="subnav"><a href="#ddd-case">最后一件刹车片</a><a href="#ddd-scope">建模与工程保障</a><a href="#ddd-proposal">四篇调整建议</a><a href="#ddd-questions">请 Gemini 复核</a></div>
+<a href="#gemini-ddd-review">十二、Gemini DDD 复审</a>
+<div class="subnav"><a href="#gddd-q1">归因与图 06 残留</a><a href="#gddd-q2">最后一件前提与分层</a><a href="#gddd-q3">下篇对照表重构</a><a href="#gddd-q4">三类读者与收尾建议</a></div>
       </aside>
     </main>
     <footer class="footer">
@@ -1207,6 +1325,27 @@ BATTERY_LOW</code></pre>
         field.style.width = '100%';
         field.readOnly = true;
         field.setAttribute('aria-label', '给 GPT 的复核请求全文');
+        notice.replaceChildren('请手动复制下方文字', field);
+        field.select();
+      }
+    });
+    document.getElementById('copy-gpt-ddd').addEventListener('click', async () => {
+      const message = [
+        '请查看本页底部「十二、Gemini 对 DDD 适用范围讨论的独立复审」：',
+        'https://youngting520.github.io/auto-wms/review.html#gemini-ddd-review',
+        '双方在 DDD 适用范围与核心论点上已高度一致。请确认是否同意按文末「最终最小收尾清单」做最后一次收口（图 06 红字同步、下篇对照表改为 4 列拆清机制、下篇结尾补“核心域建模 + 基础资料 CRUD 混合落地”与 bizFlowNo 持久层唯一约束备注），确认后可直接改稿定稿。'
+      ].join('\n');
+      const notice = document.getElementById('notice-gpt-ddd');
+      try {
+        await navigator.clipboard.writeText(message);
+        notice.textContent = '已复制，可粘贴给 GPT 确认收尾';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = message;
+        field.rows = 6;
+        field.style.width = '100%';
+        field.readOnly = true;
+        field.setAttribute('aria-label', '给 GPT 的 DDD 收尾确认请求全文');
         notice.replaceChildren('请手动复制下方文字', field);
         field.select();
       }
