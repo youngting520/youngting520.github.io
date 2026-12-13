@@ -53,13 +53,13 @@
   <text x="106" y="472" fill="#94A3B8" font-size="16" class="sans">PDA 扫轨迹 · 严防有账无货</text>
 
   <rect x="394" y="256" width="292" height="248" rx="16" fill="#172554" stroke="#818CF8" stroke-width="1.8"/>
-  <text x="416" y="294" fill="#A5B4FC" font-size="21" font-weight="800" class="sans">② 不停业精细盘点</text>
-  <text x="416" y="324" fill="#C7D2FE" font-size="15" font-weight="700" class="mono">Cycle &amp; Blind Count</text>
+  <text x="416" y="294" fill="#A5B4FC" font-size="21" font-weight="800" class="sans">② 动静结合多维盘点</text>
+  <text x="416" y="324" fill="#C7D2FE" font-size="15" font-weight="700" class="mono">Dynamic &amp; Static Count</text>
   <line x1="416" y1="340" x2="664" y2="340" stroke="#312E81" stroke-width="1.4"/>
-  <text x="416" y="374" fill="#E2E8F0" font-size="17" class="sans">• 动碰盘点：动货即轻盘</text>
-  <text x="416" y="408" fill="#E2E8F0" font-size="17" class="sans">• ABC 循环：爆款日/周抽</text>
-  <text x="416" y="442" fill="#E2E8F0" font-size="17" class="sans">• 盲盘防照抄 · 差异复盘</text>
-  <text x="416" y="472" fill="#94A3B8" font-size="16" class="sans">审批后自动走财务调账</text>
+  <text x="416" y="374" fill="#E2E8F0" font-size="17" class="sans">• 平时动盘：动碰 / ABC 循环</text>
+  <text x="416" y="408" fill="#E2E8F0" font-size="17" class="sans">• 多维拉单：库位/SKU/批次</text>
+  <text x="416" y="442" fill="#E2E8F0" font-size="17" class="sans">• 关键节点：年终/夜间静盘</text>
+  <text x="416" y="472" fill="#94A3B8" font-size="16" class="sans">盲盘防照抄 · 差异复盘调账</text>
 
   <rect x="704" y="256" width="292" height="248" rx="16" fill="#271705" stroke="#F59E0B" stroke-width="1.8"/>
   <text x="726" y="294" fill="#FCD34D" font-size="21" font-weight="800" class="sans">③ 库存状态与冻结</text>

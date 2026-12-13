@@ -168,8 +168,8 @@
               </tr>
               <tr>
                 <td><strong>④ 库内管理（Internal Ops）</strong></td>
-                <td>移库与仓内补货、不停业盘点、状态冻结</td>
-                <td>PDA 全程记移库轨迹、盲盘复盘防照抄</td>
+                <td>移库与仓内补货、动/静多维盘点、状态冻结</td>
+                <td>PDA 全程记移库轨迹、盲盘复盘与锁库控账</td>
                 <td>边履约边维持库位账精准与健康</td>
               </tr>
               <tr>
@@ -219,11 +219,11 @@
             </figcaption>
           </figure>
 
-          <h3>4. 库内管理（Internal Ops）：移库补货、不停业盘点与状态管控</h3>
+          <h3>4. 库内管理（Internal Ops）：移库补货、多维盘点与状态管控</h3>
           <p>货上架之后，库内高频日常作业围绕三件事展开，目标只有一个：<strong>边履约、边维持库位账精准健康</strong>。</p>
           <ul>
             <li><strong>移库与仓内补货（Move &amp; Replenishment）</strong>：大仓零货拣货位空间有限，爆款水位告急时，WMS 自动触发<strong>仓内补货任务</strong>，指派员工把整箱大货从高位存储区移至快拣位；换季调位或整理库容时，也必须通过 PDA 扫“源库位 → 商品 → 目标库位”记录轨迹，杜绝私自挪货变成“有账无货”。</li>
-            <li><strong>不停业精细盘点（Cycle Count）</strong>：城市前置仓每天连续营业十余小时，很难关门停单做全仓大盘点，WMS 通常组合三种机制——<strong>动碰盘点</strong>（当天发生过拣货、退货、移库或报缺的库位自动生成轻量盘点，趁记忆清晰消灭误差）；<strong>ABC 循环盘点</strong>（高价值、高周转 A 类爆款按日/周抽盘，冷门件按月轮盘）；<strong>盲盘（Blind Count）与复盘</strong>（PDA 隐藏系统账面数，杜绝照数回填，盘盈盘亏自动走复盘、审批与财务调账闭环）。</li>
+            <li><strong>动静结合的多维盘点（Dynamic &amp; Static Count）</strong>：真实汽配仓网并非永远不停业，而是“平时动态不停业 + 关键节点静态全盘”两手配合。<strong>平时以动态盘点（Cycle Count）为主</strong>，在不耽误白天 30 分钟急单的前提下边履约边控账——通过<strong>动碰盘点</strong>（当天动货或拣货报缺库位即时轻盘）与 <strong>ABC 循环盘点</strong>（爆款按日/周抽盘、冷门按月轮盘），支持<strong>按库位、按库区、按商品（SKU）、按批次效期、按货权（自营/VMI）</strong>灵活拉单；执行上采用<strong>盲盘（Blind Count）</strong>隐藏账面数防照抄，差异超容差自动触发复盘、审批与财务调账。<strong>到了年终财务结账、外部审计监盘或搬仓切系统时，依然存在静态全盘（Wall-to-Wall）兜底</strong>——中心仓/区域仓提前发通知截单锁库全盘 1~3 天，城市前置仓则多利用<strong>夜间闭店窗口停单静盘</strong>或分区轮冻全盘（仅当全年 100% 轮盘覆盖且账实准确率达标时，审计才可能豁免全仓停业大盘）。</li>
             <li><strong>库存状态管控（Hold &amp; Release）</strong>：遇到质检异常、临期过期、电瓶亏电或品牌召回时，库内可随时对指定批次或货位执行状态冻结禁售，待补电或复检达标后再解冻放行。</li>
           </ul>
 
@@ -237,7 +237,7 @@
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig2b-internal-outbound.svg" alt="五步主线 ④~⑤：库内管理与双轨出库发运闭环图：移库与仓内补货、不停业精细盘点、状态冻结释放、大仓大波次与前置仓单单极速直通、FEFO 拣货、扫码复核打包与交接发运" width="1080" height="1080">
+              <img src="assets/fig2b-internal-outbound.svg" alt="五步主线 ④~⑤：库内管理与双轨出库发运闭环图：移库与仓内补货、动静结合的多维盘点、状态冻结释放、大仓大波次与前置仓单单极速直通、FEFO 拣货、扫码复核打包与交接发运" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
               <span class="diagram-caption"><strong>图 03｜五步主线 ④~⑤：库内管理与双轨出库发运闭环</strong></span>
