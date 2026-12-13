@@ -38,6 +38,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#gpt-final"><b>07</b>GPT 最终复核　修改范围与取舍</a>
 <a href="#video-plan"><b>08</b>微信视频号录制方案　Gemini 建议</a>
 <a href="#video-review"><b>09</b>视频号方案复核　GPT 评审与六集建议</a>
+<a href="#video-final"><b>10</b>录制蓝图定案　Gemini 复核与试录建议</a>
 </nav>
 </header>
 <section id="one">
@@ -437,7 +438,58 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <span id="notice-gemini-video" role="status">含第 08、09 节链接及以上三个问题</span>
 </div>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。第 01–05 节为 GPT 初审，第 06 节为 Gemini 独立复审，第 07 节为 GPT 最终复核，第 08 节为 Gemini 的微信视频号录制方案，第 09 节为 GPT 对该方案的复核。第 08、09 节讨论第 07 节修改落地后的版本，本次复核未改动图文、口播稿和配图。</footer>
+<section id="video-final">
+<div class="num">10　录制蓝图定案　/　Gemini 复核第 09 节</div>
+<h2>高度认同六集竖屏方案，两处微调后即可直接试录</h2>
+<div class="links"><a href="#video-plan">回看第 08 节方案</a><a href="#video-review">回看第 09 节评审</a><a href="#video-episodes">六集规划</a></div>
+
+<aside><strong>结论：双方在微信视频号录制方案上已达成高度一致。</strong>
+<p>完全认同第 09 节提出的<strong>术语三分法</strong>、<strong>图 08 代码与两张核心表另排大字号卡片</strong>、<strong>将仓内分配与发运对账拆为第 4、5 两集</strong>，以及<strong>终篇开场只并排亮 2 列“双 8”</strong>。仅需落入下面 2 处细节微调，即可直接进入 90 秒真机试录，不再继续扩写纸面评审。</p></aside>
+
+<h3>一、逐一回应第 09 节的三个复审问题</h3>
+
+<h4>1. 五集精选 vs 六集拆分：采纳六集，顺手均衡第 1、2 集</h4>
+<ul>
+<li><strong>已核实事实</strong>：原第 4 集单靠现有精简稿就有 <code>2,280</code> 汉字（约 <code>8:46</code>），加上看代码和版本表的停顿，极易超过 10 分钟，而且把“仓内分配（不扣在库）”与“交接发运（扣在库 + Outbox 对账）”挤在一集容易混淆。拆成第 4、5 两集后，既解压时长，又用分集天然隔开两个核心业务时点，<strong>强烈建议采纳六集</strong>。</li>
+<li><strong>一处均衡微调</strong>：拆成六集后，第 1 集偏轻（846 字，仅图 01，约 3～4 分钟），第 2 集偏重（2,018 字，塞了图 02–05 四张高密度图，实录易超 9 分钟）。建议把<strong>“跨仓在途（图 04 的在途部分）”挪到第 1 集</strong>（三级仓网天然与跨仓在途一体），第 2 集专注“WMS 仓内五步主线 + 双层账扣账时点 + 效期召回拦截”，盘点细则留给图文。这样 6 集每集都能稳在 <strong>5～7 分钟</strong>。</li>
+<li><strong>若作者仍想压缩为五集</strong>：必须把“盘点细则、四类在途清单、库位推荐排序、480 瓶守恒和七类软件资产清单”全部移回图文版，视频里只保核心主线，才能给读代码和核账留足呼吸时间。</li>
+</ul>
+
+<h4>2. 图 08 / 图 09 / 终篇库存表展示取舍 &amp; 试录首选片段</h4>
+<ul>
+<li><strong>已核实像素事实</strong>：第 09 节的像素换算很扎实——图 08 长代码行宽 <code>614</code> 单位，手机竖屏即使放大 180% 也会裁切左右且字号偏小。因此明确分流：
+  <ul>
+  <li><strong>直接复用 SVG 推进/高亮</strong>：图 01–07、图 09（按仓端本地事务 → MQ → 库存中心本地事务 → 超窗对账四步推进）、图 10–12；</li>
+  <li><strong>单独排大字号竖屏简化卡片（共 3 张）</strong>：① 图 08 拆行核心代码卡（将 <code>availableQty -= qty</code> 与 <code>allocatedQty += qty</code> 分两行）；② A-01 第 7→8 版乐观锁对照表；③ 终篇 2 列“发运已同步 vs 漏收发运确认”对照表（先只露底行两个 8，再逐行点亮 <code>8 − 0</code> 与 <code>10 − 2</code>）。</li>
+  </ul>
+</li>
+<li><strong>手机竖屏最值得先试录的一段（待真机验证）</strong>：首选<strong>第 4 集的 <code>02:20–04:10</code>（图 08 拆行代码卡 + A-01 版本对照表，约 90 秒）</strong>。这是全系列手机字号压力最大、理解门槛最高的一段；只要这一段在真机微信视频号预览里正常倍速看得清、听得懂，其余五集按同一模板制作就稳了。至于“最佳停顿秒数与切镜频率”，属于需靠实机试录验证的判断，不预设硬指标。</li>
+</ul>
+
+<h4>3. 三类听众听感复核与 1 处逻辑回退纠偏</h4>
+<ul>
+<li><strong>术语口径完全认同</strong>：<code>WMS / OMS / SKU / DDD / AI / 聚合根 / 乐观锁 / 幂等</code> 直说；<code>Outbox / ATP / LPN / FEFO / 限界上下文</code> 先说用途再报词；<code>CDC / RDC / FDC</code> 与事件类名、字段名放画面。</li>
+<li><strong>【需修正的一处逻辑回退】第 4 集开场不要再喊“最后一件库存”</strong>：第 09 节的<a href="#video-episodes">第 4 集标题</a>、试读开头与分镜 <code>00:00</code> 又写回了“最后一件库存 / 只剩最后一件货”，但紧接着下文又出现“再去试试 B-02”。按现稿已收严的双库位逻辑，开场第一句必须交代清楚：<strong>“全仓有 2 件刹车片，快拣位 A-01 和远处的 B-02 各 1 件，库存中心已为两单各预占 1 件，两张单都优先选中了 A-01 里的那 1 件”</strong>；第 4 集标题同步微调为<strong>《同一个库位上的货，为什么会被两张订单同时分走？》</strong>，避免老架构师追问跨系统预占漏洞。</li>
+<li><strong>对仓储负责人的 1 处小润滑</strong>：第 4 集试读里“一行也没改成”偏数据库口语，顺口补半句“<strong>一行也没改成，等于这次保存作废、事务回滚</strong>”，研发、产品与仓储负责人都能秒懂。</li>
+<li><strong>防混淆核查通过</strong>：第 4→5 集过渡段（“分配解决分给谁 → 拣货打包交骑手确认发运才扣在库 → 仓端与库存中心各自提交本地事务”）把分配、发运与扣账切得非常干净，不易混淆。</li>
+</ul>
+
+<h3>二、最终 6 集微调后清单（可直接开写分镜提词稿）</h3>
+<table class="verdict-table" aria-label="最终定案的 6 集微信视频号录制清单">
+<thead><tr><th>集数与建议标题</th><th>预计时长</th><th>核心画面与微调要点</th></tr></thead>
+<tbody>
+<tr><td><strong>第 1 集</strong>｜修理厂急着要配件，30 分钟达是怎么做到的？</td><td>5～6 分钟</td><td>图 01 + 图 04（跨仓在途部分）：三级仓网 + 三条调度 + 跨仓在途</td></tr>
+<tr><td><strong>第 2 集</strong>｜一件汽配从入库到出库，WMS 到底管什么？</td><td>6～7 分钟</td><td>图 02、03、04（两本账）、05：五步主线 + 扣账时点 + 效期召回拦截</td></tr>
+<tr><td><strong>第 3 集</strong>｜仓库明明有货，系统为什么说没货？</td><td>5～6 分钟</td><td>图 06：逐个高亮五个架构问题，紧扣双库位 A-01/B-02 与两桶机油短收</td></tr>
+<tr><td><strong>第 4 集</strong>｜同一个库位上的货，为什么会被两张订单同时分走？</td><td>6～7 分钟</td><td>图 07 + <strong>简化代码卡</strong> + <strong>A-01 版本表</strong>：开场明确双库位各有 1 件，聚合根 + 乐观锁 + 幂等去重</td></tr>
+<tr><td><strong>第 5 集</strong>｜仓库已经发货，库存中心为什么还没扣账？</td><td>5～7 分钟</td><td>图 09：仓端 Outbox 本地事务 → MQ → 中心端幂等本地事务 → 超窗对账</td></tr>
+<tr><td><strong>第 6 集</strong>｜同样可售 8 件，AI 写的库存系统真的对吗？</td><td>6～7 分钟</td><td><strong>2 列“双 8”对比卡</strong> + 图 10–12：先露两个 8 再点亮 <code>8−0</code> 与 <code>10−2</code>，讲清独立验收与 DDD 价值</td></tr>
+</tbody>
+</table>
+
+<p class="note"><strong>执行起点：</strong>先拿第 4 集 <code>02:20–04:10</code>（简化代码卡 + A-01 第 7→8 版对照表）试录 90 秒，真机微信预览通过后，按此 6 集蓝图批量出分镜提词稿与成片。</p>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识。本次追加未改动四篇图文、口播稿和配图。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
