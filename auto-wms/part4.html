@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>终篇｜当代码被 AI 接管，领域驱动设计还有多少价值？ · youngting520</title>
+  <title>终篇｜AI 参与开发后，领域驱动设计还有哪些价值？ · youngting520</title>
   <meta name="description" content="10 件刹车片卖出 2 件，正常发运和漏掉发运消息，前台怎么都显示可售 8 件？用库存对账案例看懂领域驱动设计、AI 编程与自动化验证。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
@@ -39,9 +39,9 @@
       <span class="series-bar-label">汽配 WMS 四部曲：</span>
       <a class="series-pill" href="index.html">总览与 12 张配图</a>
       <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
-      <a class="series-pill" href="part2.html">中篇 · 传统架构五个问题</a>
+      <a class="series-pill" href="part2.html">中篇 · 五个常见架构问题</a>
       <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
-      <a class="series-pill active" href="part4.html" aria-current="page">终篇 · AI 时代的价值重构</a>
+      <a class="series-pill active" href="part4.html" aria-current="page">终篇 · AI 与业务规则验证</a>
     </nav>
 
     <main class="content-grid">
@@ -55,37 +55,37 @@
         </div>
 
         <header>
-          <span class="ep-badge blue">终篇 · AI 编程时代的架构再思考（含 3 张深度配图）</span>
-          <h1 class="post-title">当代码被 AI 接管，领域驱动设计还有多少价值？</h1>
+          <span class="ep-badge blue">终篇 · AI 辅助编程与业务验证（含 3 张配图）</span>
+          <h1 class="post-title">AI 参与开发后，领域驱动设计还有哪些价值？</h1>
           <p class="meta">汽配后市场 WMS × 领域驱动设计系列（4/4） · 预计阅读 8 分钟</p>
         </header>
 
         <details class="compact">
           <summary>本篇目录</summary>
           <nav aria-label="文章目录">
-            <a href="#ai-question">开场：AI 时代还需要领域驱动设计吗？</a>
+            <a href="#ai-question">开场｜哪些判断要由团队先说清楚？</a>
             <a href="#workflow-shift">一、AI 写代码，团队如何验证业务规则？</a>
             <a href="#wms-invariants">二、同样可售 8 件，哪笔账错了？</a>
-            <a href="#value-split">三、AI 时代，领域驱动设计的价值究竟还剩多少？</a>
-            <a href="#asset-shift">四、未来最值得维护的软件资产正在发生转移</a>
-            <a href="#final-thought">结语：重建软件信任的新方式</a>
+            <a href="#value-split">三、领域建模如何指导代码实现？</a>
+            <a href="#asset-shift">四、七类值得持续维护的软件资产</a>
+            <a href="#final-thought">结语｜回到修理厂的那张急单</a>
           </nav>
         </details>
 
         <div id="post-content">
           <div class="lead-box" id="ai-question">
-            <p>前三篇聊完汽配 WMS 的三级仓网、五步核心主线与领域驱动设计后，一个现实问题随之而来：<strong>当 AI 已经能够高效生成代码，我们还有必要像过去那样，投入大量精力学习和执行一整套领域驱动设计的编码规范吗？</strong></p>
-            <p>如果指的是机械遵循固定分层和样板代码规范，确实没有必要。但若由此认为“AI 写完代码、人点几个按钮验收即可，不再需要关心业务模型、系统设计与可靠性”，则远远不够。</p>
+            <p>前三篇里，修理厂的急单从下单到签收，经历了库存预占、仓内分配、发运确认等环节。如今 AI 可以帮忙实现这些功能，<strong>哪些业务判断仍然需要团队先说清楚？</strong></p>
+            <p>以库存扣减为例。打包完成、交给骑手、修理厂签收是三个不同的时间点。团队要先约定在哪一步扣减在库量，再讨论代码怎么写、结果怎么验。</p>
           </div>
 
-          <p>以百万 SKU 汽配 WMS 为例：在界面上点击“确认出库”看到操作成功，并不能证明底层系统可靠。高并发抢占最后 1 件库存时是否会超卖？MQ 重复投递时业务总库存会不会被重复扣减？亏电电瓶、沾油污退件或召回批次能否被准确拦截？这些深层风险，仅靠界面功能点检很难暴露。</p>
+          <p>即使界面提示“确认出库成功”，仍有一些情况需要单独验证。两张订单同时申请最后 1 件库存，会不会重复分配？MQ 重复投递时，库存中心会不会重复扣账？亏电电瓶、沾油污退件或召回批次能否被准确拦截？</p>
 
           <p>动手写代码之前，团队先要回答四个问题。</p>
           <ol>
             <li><strong>系统应该做什么？</strong>（清晰的业务边界与核心目标）</li>
-            <li><strong>什么情况下绝对不能出错？</strong>（不可触碰的业务红线与不变量）</li>
-            <li><strong>如何证明 AI 生成的系统满足这些要求？</strong>（可执行的验证与自动化评测）</li>
-            <li><strong>如果系统出了问题，如何及时发现、定位和恢复？</strong>（监控告警、对账与应急闭环）</li>
+            <li><strong>每次操作后，哪些规则都必须成立？</strong>（业务约束与不变量）</li>
+            <li><strong>如何验证 AI 生成的代码满足这些要求？</strong>（验收用例与自动化评测）</li>
+            <li><strong>系统出错后，如何发现问题、定位原因并恢复？</strong>（告警、对账与差异处理）</li>
           </ol>
 
           <hr>
@@ -136,7 +136,7 @@
             </tbody>
           </table>
 
-          <p>正常同步后，总库存减 2，预占也核销 2 件，算下来是 <strong>8 − 0 = 8</strong>。漏收消息时，两项都没变，算出来是 <strong>10 − 2 = 8</strong>。只检查“可售为 8”会让两种结果都通过。若此时再按超时错误释放预占，就会把骑手已经带走的 2 件重新挂出来卖。</p>
+          <p>正常同步后，总库存减 2，预占也核销 2 件，算下来是 <strong>8 − 0 = 8</strong>。漏收消息时，两项都没变，算出来是 <strong>10 − 2 = 8</strong>。只检查“可售为 8”会让两种结果都通过。若此时再按超时错误释放预占，前台可售量就会多出已发走的 2 件。</p>
           <p>验收这笔订单，要查<strong>两边是否都记录了同一次实发 2 件、库存中心总库存是否为 8、该单预占是否已清零</strong>。在故意漏掉发运确认的测试里，超出同步窗口后应当报出差异。</p>
 
           <div class="callout tip">
@@ -154,7 +154,7 @@
 
           <p>可以结合<strong>基于属性的测试（Property-Based Testing）</strong>和状态机，按以下六类场景设计自动化验证。十万次是随机操作的示例规模，实际覆盖了哪些风险，要看具体用例和运行结果。</p>
           <ul>
-            <li><strong>高并发抢单</strong>。让急单和平调单同时读到最后 1 件，再分别尝试提交。两单均符合条件、没有其他故障时，应恰好一单成功，只有一条成功分配流水。此时可分配量为 0，已分配 1 件，发运前在库仍为 1 件。</li>
+            <li><strong>并发分配库存</strong>。让急单和平调单同时读到最后 1 件，再分别尝试提交。两单均符合条件、没有其他故障时，应恰好一单成功，只有一条成功分配流水。此时可分配量为 0，已分配 1 件，发运前在库仍为 1 件。</li>
             <li><strong>随机操作序列</strong>。组合生成<strong>十万次量级的入库、验货、移库、出库、取消和盘点操作</strong>，每一步检查仓内规则。</li>
             <li><strong>重复与乱序</strong>。把同一次发运确认投递两遍，再让释放消息先于预占到达，分别检查有无重复扣减或错误占用。</li>
             <li><strong>网络与宕机故障</strong>。在实物扣账事务提交后、消息发出前中断进程，验证重启后能否补发且只生效一次。</li>
@@ -165,31 +165,31 @@
           <p><strong>操作次数不能代替并发覆盖。</strong>即使按顺序运行十万次，也可能一次都没出现两个请求同时读到最后 1 件的情况。并发测试要专门安排这个时序。要评估吞吐和延迟，还要另做性能压测。</p>
 
           <div class="callout warn">
-            <div class="callout-title">边界与盲区：自动化验证不能替代的三道防线</div>
+            <div class="callout-title">自动化验证还需要哪些配合？</div>
             <ul>
-              <li><strong>盲区 1：规则遗漏（Specification Gap）</strong>。如果人一开始就漏写了某条隐性约束（例如“自有库存和供应商寄售库存不可混扣”或“沾油污退件禁止自动回可售”），即便十万次操作都通过了检查，上线后仍可能出事故。</li>
-              <li><strong>盲区 2：测试与实现同源假设</strong>。如果由同一个 AI 上下文既写业务代码又写测试用例，它容易沿用相同的错误理解，产生“自己出题、自己满分”的假象。实践中需要让测试生成独立于实现代码（只看规则契约），并叠加<strong>历史异常案例回归</strong>与<strong>生产脱敏流量回放 / 影子比对（Shadow Traffic）</strong>。</li>
-              <li><strong>高风险区域保留人工审查</strong>：对于涉及<strong>资金结算、系统安全、数据权限、不可逆的数据删除或冲正操作</strong>等核心代码，依然必须保留针对性的人工审查。</li>
+              <li><strong>检查规则遗漏（Specification Gap）</strong>。如果需求里漏写了“自有库存和供应商寄售库存不能混扣”，测试也可能遗漏这个场景。即使十万次操作都通过检查，团队仍无法判断系统是否会扣错货主的库存。</li>
+              <li><strong>独立确认预期结果</strong>。AI 用同一份需求生成代码和测试时，两者可能沿用同一个错误假设。可以由业务人员根据规则确认预期结果，再用<strong>历史异常案例做回归测试</strong>，结合<strong>脱敏流量回放或影子流量比对（Shadow Traffic）</strong>核实差异。</li>
+              <li><strong>人工审查高风险操作</strong>。涉及资金结算、系统安全、数据权限、不可逆的数据删除或账务冲正时，应由相关负责人核验权限、操作条件与处理结果。</li>
             </ul>
           </div>
 
           <hr>
 
-          <h2 id="value-split" tabindex="-1">三、AI 时代，领域驱动设计的价值究竟还剩多少？</h2>
+          <h2 id="value-split" tabindex="-1">三、领域建模如何指导代码实现？</h2>
 
-          <p>由此回到核心问题：<strong>当代码主要由 AI 编写时，领域驱动设计是否已经过时？</strong></p>
+          <p>回看这笔订单，<strong>“出库”究竟指打包完成，还是已交给骑手并确认发运？</strong>如果业务人员说的是发运，开发人员理解成打包，系统就可能在包裹还留在仓里时提前扣账。</p>
 
-          <p>恰恰相反，它正在经历一次“去壳留魂”的价值分化：外层的编码套路优先级下降，内核的业务建模价值进一步上升。将其拆为两部分来看，边界非常清晰：</p>
+          <p>在这个例子里，领域驱动设计能帮助团队统一术语、明确各系统的职责，并约定哪些事件会触发库存变化。至于代码分几层、采用哪些设计模式，团队可以结合现有工程和业务复杂度来定。</p>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig10-ddd-value-rethink.svg" alt="AI 写代码时代领域驱动设计的升维与降维：左侧 5 项灵魂资产价值飙升成为人与 AI 的业务契约，右侧 4 项编码套路优先级下降交给 AI 自主实现" width="1080" height="1080">
+              <img src="assets/fig10-ddd-value-rethink.svg" alt="左侧列出团队应明确的业务术语、领域模型、约束、边界和事件，右侧说明聚合根实现、分层、设计模式和目录规范如何按项目需要选择" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 11｜AI 接管代码后：领域驱动设计的“灵魂升维”与“外壳降维”</strong></span>
+              <span class="diagram-caption"><strong>图 11｜AI 辅助编程中的领域建模与代码实现</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI时代领域驱动设计价值升维与降维_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI辅助编程中的领域建模与代码实现_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -197,79 +197,79 @@
           <table>
             <thead>
               <tr>
-                <th>领域驱动设计的核心组成</th>
-                <th>AI 时代的必要性</th>
-                <th>原因与定位变化</th>
+                <th>设计事项</th>
+                <th>团队如何处理</th>
+                <th>在汽配 WMS 中的应用</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>统一业务语言</strong></td>
-                <td><strong>很高（升维）</strong></td>
-                <td>不仅是人与人对齐，更是人与 AI 对齐概念的基础，避免 AI 理解跑偏</td>
+                <td>统一定义</td>
+                <td>明确打包完成、发运确认和签收的含义，让业务人员、研发和 AI 使用同一套术语</td>
               </tr>
               <tr>
                 <td><strong>领域知识建模</strong></td>
-                <td><strong>很高（升维）</strong></td>
-                <td>把三级仓网、五步主线、批次效期、双层库存、在途账本抽象成清晰精准的业务模型</td>
+                <td>共同建模</td>
+                <td>明确库位、批次、调拨单和在途数量之间的关系</td>
               </tr>
               <tr>
                 <td><strong>业务规则和约束</strong></td>
-                <td><strong>很高（升维）</strong></td>
-                <td>直接转化为不可打破的系统红线和 自动化验证的验收标准</td>
+                <td>写出验收条件</td>
+                <td>同一次发运确认被重复投递时，总库存只能扣减一次</td>
               </tr>
               <tr>
                 <td><strong>业务边界划分</strong></td>
-                <td><strong>高（升维）</strong></td>
-                <td>划清限界上下文与事实源，防止 AI 在大工程里“改东墙拆西墙”</td>
+                <td>划清职责</td>
+                <td>约定 WMS 记录实发数量，库存中心核销预占，各自维护对应的账目</td>
               </tr>
               <tr>
                 <td><strong>领域事件梳理</strong></td>
-                <td><strong>高（升维）</strong></td>
-                <td>厘清跨仓、跨系统的核心因果触发链和异步对账闭环</td>
+                <td>约定处理顺序</td>
+                <td>明确发运确认后由谁通知库存中心、何时对账以及差异如何处理</td>
               </tr>
               <tr>
                 <td><strong>聚合根的具体代码实现</strong></td>
-                <td>交给 AI 判断和实现</td>
-                <td>规则写死后，具体的类结构与样板代码无需人逐行手敲</td>
+                <td>AI 辅助实现，团队核验</td>
+                <td>由 AI 起草库存分配代码，团队检查冻结规则、数量限制与并发控制</td>
               </tr>
               <tr>
                 <td><strong>固定的四层架构</strong></td>
                 <td>未必需要</td>
-                <td>不再为教条而强行套壳，按业务真实复杂度灵活演进</td>
+                <td>按库存业务的复杂度和现有项目结构决定如何分层</td>
               </tr>
               <tr>
                 <td><strong>Repository / Factory 等模式</strong></td>
                 <td>按需使用</td>
-                <td>避免为了“形式完整”而制造多余抽象层</td>
+                <td>根据库存对象的创建、读取和保存方式，决定是否引入工厂或仓储模式</td>
               </tr>
               <tr>
-                <td><strong>严格的工程目录规范</strong></td>
-                <td>优先级降低</td>
-                <td>减少人为繁文缛节，聚焦业务正确性与可验证性</td>
+                <td><strong>工程目录规范</strong></td>
+                <td>沿用团队约定</td>
+                <td>让维护人员和 AI 都能找到库存规则及对应的测试</td>
               </tr>
             </tbody>
           </table>
 
           <blockquote>
-            <p><strong>领域模型正在从“给人看的代码模板”，演变为“人与 AI 之间的业务契约”。</strong>人负责把概念、边界、规则与约束定义清楚；至于 AI 最终采用面向对象、函数式编程、状态机还是其他技术手段实现，可以赋予它更大的自主空间。</p>
+            <p><strong>领域模型可以作为团队和 AI 共同使用的业务说明。</strong>例如，发运确认后要核销对应的预占。无论采用面向对象设计还是状态机来实现，团队都能用同一张订单核对结果。</p>
           </blockquote>
 
           <hr>
 
-          <h2 id="asset-shift" tabindex="-1">四、未来最值得维护的软件资产，正在发生转移</h2>
+          <h2 id="asset-shift" tabindex="-1">四、七类值得持续维护的软件资产</h2>
 
-          <p>顺着这一趋势往下看：<strong>过去我们通常认为源代码是软件项目最重要的资产；但如果未来 AI 能够以极低成本重写整个系统，那么真正具备长期价值、最值得企业持续沉淀和维护的，将转向下面这 7 项资产。</strong></p>
+          <p>假如团队要更换仓储系统，除了源代码，还可以把<strong>业务规则、异常单据和验收用例</strong>等资料带到新项目里。下面这七类软件资产能帮助团队核对新旧系统处理同一笔订单的结果，判断差异是否符合预期。</p>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig11-rules-verification-assets.svg" alt="十万次量级的自动化验证方案与未来最具价值的 7 大软件资产：领域知识库、业务规则、验收用例、历史异常案例、真实业务数据、技术决策记录与自动化评测体系" width="1080" height="1080">
+              <img src="assets/fig11-rules-verification-assets.svg" alt="十万次操作的验证示例，以及七类可复用的软件资产，包括领域知识库、业务规则、验收用例、历史异常案例、真实业务数据、技术决策记录与自动化评测体系" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 12｜十万次操作验证方案 × 未来 7 大软件资产</strong></span>
+              <span class="diagram-caption"><strong>图 12｜十万次操作验证示例与七类软件资产</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证方案与未来7大软件资产_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证示例与七类软件资产_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -277,51 +277,51 @@
           <table>
             <thead>
               <tr>
-                <th>未来核心软件资产</th>
-                <th>为什么越来越重要？</th>
+                <th>软件资产</th>
+                <th>怎样用于开发和验证</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>① 领域知识库</strong></td>
-                <td>结构化记录这个行业和企业到底如何运作（例如汽配三级仓网与修配履约全貌）</td>
+                <td>记录三级仓网的分工，以及一笔修理厂订单从下单到签收的流程</td>
               </tr>
               <tr>
                 <td><strong>② 业务规则库</strong></td>
-                <td>显性化写清系统必须满足的所有约束、红线和状态流转铁律</td>
+                <td>写明各类库存状态怎样变化，哪些操作需要满足前置条件</td>
               </tr>
               <tr>
                 <td><strong>③ 验收用例集</strong></td>
-                <td>衡量 AI 每次生成或改造的结果是否真正达标的客观尺子</td>
+                <td>列出每一步的输入和预期结果，供新旧版本核对</td>
               </tr>
               <tr>
                 <td><strong>④ 历史异常案例库</strong></td>
-                <td>把过去交过的学费沉淀成回归测试（宕机断链、MQ 重复消费、僵尸在途、油污件误发），防止踩过的坑重演</td>
+                <td>把宕机后消息漏发、重复扣账、调拨短收未核销、沾油退件误发等历史问题写成回归用例</td>
               </tr>
               <tr>
                 <td><strong>⑤ 真实业务数据</strong></td>
-                <td>用高保真、脱敏的真实订单与库内作业数据，验证系统能否扛住现实世界的混乱</td>
+                <td>回放脱敏后的订单和仓内作业记录，检查分批发货、部分退回等情况</td>
               </tr>
               <tr>
                 <td><strong>⑥ 技术决策记录（ADR）</strong></td>
-                <td>记录当年为什么做某种架构取舍（如为什么拆成实物账与业务账），避免 AI 在缺乏背景信息时误改关键设计</td>
+                <td>记录拆分实物账与业务账等设计决定的原因，供团队评估后续修改的影响</td>
               </tr>
               <tr>
                 <td><strong>⑦ 自动化评测体系</strong></td>
-                <td>持续、低成本地守住每一次 AI 修改的质量底线</td>
+                <td>每次修改后运行验收用例，报告哪些订单的结果与预期不符</td>
               </tr>
             </tbody>
           </table>
 
-          <p>对比两种截然不同的工程状态：</p>
+          <p>回到那张刹车片订单。假设骑手接货后车主撤单，仓库收到退回的 2 件货，其中 1 件沾了油。换了系统，团队怎么判断库存处理是否正确？</p>
           <ul>
-            <li>设想一家大型汽配供应链企业，已经沉淀出完善的业务规格、历史异常案例、真实脱敏数据和自动化评测体系。<strong>将来即使需要重写整套 WMS，也能借助 AI 快速生成并用评测体系兜底，大幅降低迁移风险。</strong></li>
-            <li>反过来，如果只剩下几百万行缺乏规则说明的历史代码，无人能说清其中隐含的业务约束与历史妥协，<strong>即便 AI 能力再强，重写系统依然伴随极高风险。</strong></li>
+            <li>有规则和异常单可查时，团队能还原当时的操作。<strong>撤单时可售量不变，验收后只有完好的 1 件放行，可售量增加 1 件。</strong>这就能写成一条回归用例。</li>
+            <li>如果只看到旧代码在退货后加回了 1 件，<strong>还要查清另一件为什么没有恢复可售</strong>。是质检未通过，还是当时漏记了一件？两种原因对应的处理完全不同。</li>
           </ul>
 
           <hr>
 
-          <h2 id="final-thought" tabindex="-1">结语：重建软件信任的新方式</h2>
+          <h2 id="final-thought" tabindex="-1">结语｜回到修理厂的那张急单</h2>
 
           <p>回到那家等着修车的修理厂。师傅关心的是配件能不能在半小时内送齐。团队要回答的是，哪座仓有货、谁占了这 2 件、货交给了谁、两边的账能不能对上。</p>
 
@@ -344,12 +344,12 @@
 
       <aside class="toc" aria-label="文章目录">
         <div class="toc-title">本篇目录</div>
-        <a href="#ai-question">AI 时代还要学吗？</a>
+        <a href="#ai-question">哪些判断要先说清楚？</a>
         <a href="#workflow-shift">一、AI 写代码，如何验证？</a>
         <a href="#wms-invariants">二、两笔“可售 8 件”</a>
-        <a href="#value-split">三、价值的升维与降维</a>
-        <a href="#asset-shift">四、7 大核心软件资产</a>
-        <a href="#final-thought">结语：重建软件信任</a>
+        <a href="#value-split">三、领域建模与代码实现</a>
+        <a href="#asset-shift">四、七类软件资产</a>
+        <a href="#final-thought">结语｜回到修理厂的急单</a>
       </aside>
     </main>
 

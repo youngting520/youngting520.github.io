@@ -96,7 +96,7 @@
   <!-- Bottom Block: 4 Ultimate Questions -->
   <rect x="56" y="676" width="968" height="316" rx="20" fill="#171E35" stroke="#818CF8" stroke-width="2.4"/>
   <rect x="84" y="700" width="246" height="32" rx="8" fill="#4F46E5"/>
-  <text x="207" y="722" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">点几个按钮验收远远不够</text>
+  <text x="207" y="722" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">如何验收 AI 生成的代码</text>
   <text x="348" y="724" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">团队要答清的 4 个核心问题</text>
 
   <rect x="84" y="752" width="444" height="98" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
@@ -104,18 +104,18 @@
   <text x="108" y="826" fill="#CBD5E1" font-size="17" class="sans">清晰界定业务边界、核心流转与成功标准</text>
 
   <rect x="552" y="752" width="444" height="98" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
-  <text x="576" y="790" fill="#F87171" font-size="21" font-weight="800" class="sans">② 什么情况下绝对不能出错？</text>
-  <text x="576" y="826" fill="#CBD5E1" font-size="17" class="sans">明确库存、资金、效期、召回等核心红线</text>
+  <text x="576" y="790" fill="#F87171" font-size="21" font-weight="800" class="sans">② 哪些约束必须始终满足？</text>
+  <text x="576" y="826" fill="#CBD5E1" font-size="17" class="sans">列明库存、资金、效期、召回等业务约束</text>
 
   <rect x="84" y="868" width="444" height="98" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
-  <text x="108" y="906" fill="#34D399" font-size="21" font-weight="800" class="sans">③ 如何证明 AI 生成的系统达标？</text>
+  <text x="108" y="906" fill="#34D399" font-size="21" font-weight="800" class="sans">③ 如何检验生成的代码符合要求？</text>
   <text x="108" y="942" fill="#CBD5E1" font-size="17" class="sans">用独立用例、故障演练和真实记录交叉验证</text>
 
   <rect x="552" y="868" width="444" height="98" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.6"/>
   <text x="576" y="906" fill="#FBBF24" font-size="21" font-weight="800" class="sans">④ 出问题如何发现、定位和恢复？</text>
-  <text x="576" y="942" fill="#CBD5E1" font-size="17" class="sans">建好可观测监控、准实时对账与应急冲正</text>
+  <text x="576" y="942" fill="#CBD5E1" font-size="17" class="sans">监控关键指标，按单对账并记录修正结果</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × AI 时代的领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 10 / 12 · AI 研发流程变革</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 10 / 12 · AI 辅助开发与验证</text>
 </svg>

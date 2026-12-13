@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
   <title>汽配后市场 WMS × 领域驱动设计｜深度图文四部曲 · youngting520</title>
-  <meta name="description" content="百万 SKU 汽配后市场 WMS 实战四部曲：三级仓网调度、WMS 五步核心主线与三大汽配难点、传统架构五个典型问题、领域驱动设计实践与 AI 编程时代的价值重构，内置 12 张 1080×1080 高清矢量架构图与代码对比卡。">
+  <meta name="description" content="百万 SKU 汽配后市场 WMS 实战四部曲：三级仓网调度、WMS 五步核心主线与三大汽配难点、五个常见架构问题、领域驱动设计实践与 AI 辅助开发中的业务验证，内置 12 张 1080×1080 高清矢量架构图与代码对比卡。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -26,7 +26,7 @@
       <section class="series-hero">
         <span class="ep-badge">深度架构四部曲 · 图文版 + 精简口播版 + 12 张 1:1 高清配图</span>
         <h1>汽配后市场 WMS 架构实战：三级仓网、领域驱动设计与 AI 时代</h1>
-        <p class="subtitle">修理厂下单后，哪座仓发货？配件已经打包，车主临时取消维修怎么办？从一笔“30 分钟达”的急单出发，走进管理百万 SKU 的三级仓网，看库存中心、WMS 和运输系统怎样协作。再用<strong>领域驱动设计</strong>拆解重复扣减、在途短少和双账偏差，讨论<strong>当 AI 开始写代码，哪些业务规则仍然需要人来定义和验证</strong>，以及团队值得长期维护的 7 大软件资产。</p>
+        <p class="subtitle">修理厂下单后，哪座仓发货？配件已经打包，车主临时取消维修怎么办？从一笔“30 分钟达”的急单出发，走进管理百万 SKU 的三级仓网，看库存中心、WMS 和运输系统怎样协作。再从重复分配和调拨短收两个案例，看团队如何用<strong>领域驱动设计</strong>梳理业务规则，如何处理并发和消息故障，以及<strong>如何验证 AI 生成的代码</strong>。</p>
         <div class="series-cover-wrap">
           <img src="assets/series-cover.svg" alt="汽配后市场 WMS 与领域驱动设计深度四部曲封面" width="1921" height="819">
         </div>
@@ -36,7 +36,7 @@
       <div class="ep-grid">
         <article class="ep-card">
           <a class="ep-card-thumb" href="part1.html">
-            <img src="assets/fig1-warehouse-network.svg" alt="上篇配图：汽配三级仓网与三条调度动脉" width="1080" height="1080">
+            <img src="assets/fig1-warehouse-network.svg" alt="上篇配图：汽配三级仓网与三种调度方式" width="1080" height="1080">
           </a>
           <div class="ep-card-body">
             <span class="ep-badge blue" style="margin-bottom:4px; align-self:flex-start;">上篇 · 阅读约 11 分钟 · 口播约 10～12 分钟</span>
@@ -54,14 +54,14 @@
 
         <article class="ep-card">
           <a class="ep-card-thumb" href="part2.html">
-            <img src="assets/fig5-legacy-pain-points.svg" alt="中篇配图：传统架构的五个典型问题" width="1080" height="1080">
+            <img src="assets/fig5-legacy-pain-points.svg" alt="中篇配图：汽配 WMS 的五个常见架构问题" width="1080" height="1080">
           </a>
           <div class="ep-card-body">
             <span class="ep-badge warn" style="margin-bottom:4px; align-self:flex-start;">中篇 · 阅读约 5 分钟 · 口播约 6～7 分钟</span>
-            <h3><a href="part2.html">不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？</a></h3>
-            <p>发了 10 桶机油，只收到 8 桶，为什么系统迟迟不给补货？最后 1 件刹车片又怎么会分给两张单？从两起异常看业务规则分散、库存失真和消息故障。</p>
+            <h3><a href="part2.html">汽配 WMS 为什么越来越难改？五个常见的架构问题</a></h3>
+            <p>发了 10 桶机油，只收到 8 桶，为什么系统迟迟不给补货？最后 1 件刹车片又怎么会分给两张单？从这两笔单据查起，看看库存校验、在途核销和发运通知分别可能出什么问题。</p>
             <div class="ep-tags">
-              <span>8000 行上帝类</span><span>幽灵库存</span><span>僵尸在途</span><span>双账偏差</span><span>大泥球</span>
+              <span>规则分散</span><span>重复分配</span><span>在途差异</span><span>双账偏差</span><span>流程耦合</span>
             </div>
             <div class="ep-card-actions">
               <a class="ep-read-btn" href="part2.html">阅读图文版（含全景图）→</a>
@@ -72,14 +72,14 @@
 
         <article class="ep-card">
           <a class="ep-card-thumb" href="part3.html">
-            <img src="assets/fig7-code-comparison.svg" alt="下篇配图：贫血写法 vs 充血聚合根代码对比" width="1080" height="1080">
+            <img src="assets/fig7-code-comparison.svg" alt="下篇配图：库存分配中的分散校验与集中校验" width="1080" height="1080">
           </a>
           <div class="ep-card-body">
             <span class="ep-badge" style="margin-bottom:4px; align-self:flex-start;">下篇 · 阅读约 9 分钟 · 口播约 8～9 分钟</span>
             <h3><a href="part3.html">引入领域驱动设计，如何重构百万 SKU 汽配 WMS？</a></h3>
-            <p>同叫补货，谁做决定？两张单抢最后 1 件，谁能锁住？发运通知漏了怎么办？客户改规则，要改几处代码？用四个问题讲清领域驱动设计。</p>
+            <p>谁决定补货量？客户改了效期要求，要改几处代码？结合库存分配和发运确认，看领域建模、并发控制和消息投递分别解决哪些问题。</p>
             <div class="ep-tags">
-              <span>限界上下文</span><span>代码对比</span><span>强幂等</span><span>Outbox</span><span>自动对账</span>
+              <span>限界上下文</span><span>代码对比</span><span>幂等处理</span><span>Outbox</span><span>自动对账</span>
             </div>
             <div class="ep-card-actions">
               <a class="ep-read-btn" href="part3.html">阅读图文版（含 3 图 + 代码）→</a>
@@ -90,14 +90,14 @@
 
         <article class="ep-card">
           <a class="ep-card-thumb" href="part4.html">
-            <img src="assets/fig10-ddd-value-rethink.svg" alt="终篇配图：AI 写代码时代领域驱动设计的升维与降维" width="1080" height="1080">
+            <img src="assets/fig10-ddd-value-rethink.svg" alt="终篇配图：AI 辅助编程中的领域建模与代码实现" width="1080" height="1080">
           </a>
           <div class="ep-card-body">
             <span class="ep-badge blue" style="margin-bottom:4px; align-self:flex-start;">终篇 · 阅读约 8 分钟 · 口播约 8～9 分钟</span>
-            <h3><a href="part4.html">当代码被 AI 接管，领域驱动设计还有多少价值？</a></h3>
-            <p>正常发货和漏收发运确认，前台都显示可售 8 件。怎样让 AI 写的测试分清对错？用同一笔订单讲透规则、验收用例和长期值得保留的 7 类软件资产。</p>
+            <h3><a href="part4.html">AI 参与开发后，领域驱动设计还有哪些价值？</a></h3>
+            <p>正常发货和漏收发运确认，前台都显示可售 8 件。怎样让 AI 写的测试分清对错？从这笔订单看如何设计验收用例，哪些业务资料和测试工具值得长期维护。</p>
             <div class="ep-tags">
-              <span>AI 编程</span><span>规则验证</span><span>自动化验证</span><span>业务契约</span><span>7 大资产</span>
+              <span>AI 编程</span><span>验收用例</span><span>自动化测试</span><span>业务规则</span><span>七类软件资产</span>
             </div>
             <div class="ep-card-actions">
               <a class="ep-read-btn" href="part4.html">阅读图文版（含 3 张配图）→</a>
@@ -110,12 +110,12 @@
       <h2 class="section-heading" id="gallery">全套 12 张高清配图与代码对比卡 <span class="sub">专为 9:16 竖屏适配（1080×1080 无损 PNG 一键下载）</span></h2>
       <div class="gallery-grid">
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig1-warehouse-network.svg" alt="图 01 汽配三级仓网与三条调度动脉" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig1-warehouse-network.svg" alt="图 01 汽配三级仓网与三种调度方式" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 01｜汽配三级仓网与三条调度动脉</strong>（上篇）</span>
+            <span class="diagram-caption"><strong>图 01｜汽配三级仓网与三种调度方式</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig1-warehouse-network.png" download="图1_汽配三级仓网与三条调度动脉_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig1-warehouse-network.png" download="图1_汽配三级仓网与三种调度方式_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>
@@ -132,12 +132,12 @@
         </figure>
 
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig2b-internal-outbound.svg" alt="图 03 库内管理与双轨出库发运闭环" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig2b-internal-outbound.svg" alt="图 03 库内管理与两种出库方式" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 03｜库内管理与双轨出库发运闭环</strong>（上篇）</span>
+            <span class="diagram-caption"><strong>图 03｜库内管理与两种出库方式</strong>（上篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig2b-internal-outbound.png" download="图3_库内管理与双轨出库发运闭环_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig2b-internal-outbound.png" download="图3_库内管理与两种出库方式_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>
@@ -165,12 +165,12 @@
         </figure>
 
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig5-legacy-pain-points.svg" alt="图 06 传统架构的五个典型问题" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig5-legacy-pain-points.svg" alt="图 06 汽配 WMS 的五个常见架构问题" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 06｜传统架构的 5 个典型问题全景</strong>（中篇）</span>
+            <span class="diagram-caption"><strong>图 06｜汽配 WMS 的五个常见架构问题</strong>（中篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_传统架构的五个典型问题_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_汽配WMS的五个常见架构问题_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>
@@ -187,23 +187,23 @@
         </figure>
 
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig7-code-comparison.svg" alt="图 08 贫血写法 vs 充血聚合根代码对比" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig7-code-comparison.svg" alt="图 08 库存分配中的分散校验与集中校验" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 08｜代码对比：贫血写法 vs 充血聚合根</strong>（下篇）</span>
+            <span class="diagram-caption"><strong>图 08｜库存分配代码对比：分散校验与集中校验</strong>（下篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_代码对比_贫血写法vs充血聚合根_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_库存分配代码对比_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>
 
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig8-outbox-reconciliation.svg" alt="图 09 可靠领域事件与自动对账自愈架构" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig8-outbox-reconciliation.svg" alt="图 09 可靠投递、监控告警与库存对账" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 09｜可靠领域事件与自动对账自愈闭环</strong>（下篇）</span>
+            <span class="diagram-caption"><strong>图 09｜可靠投递、监控告警与库存对账</strong>（下篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠领域事件与自动对账自愈_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠投递与库存对账_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>
@@ -220,23 +220,23 @@
         </figure>
 
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig10-ddd-value-rethink.svg" alt="图 11 AI 写代码时代领域驱动设计的升维与降维" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig10-ddd-value-rethink.svg" alt="图 11 AI 辅助编程中的领域建模与代码实现" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 11｜AI 时代领域驱动设计的升维与降维</strong>（终篇）</span>
+            <span class="diagram-caption"><strong>图 11｜AI 辅助编程中的领域建模与代码实现</strong>（终篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI时代领域驱动设计价值升维与降维_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI辅助编程中的领域建模与代码实现_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>
 
         <figure class="diagram-card">
-          <div class="diagram-stage"><img src="assets/fig11-rules-verification-assets.svg" alt="图 12 十万次操作验证方案与未来最具价值的 7 大软件资产" width="1080" height="1080" loading="lazy"></div>
+          <div class="diagram-stage"><img src="assets/fig11-rules-verification-assets.svg" alt="图 12 十万次操作验证示例与七类软件资产" width="1080" height="1080" loading="lazy"></div>
           <figcaption class="diagram-bar">
-            <span class="diagram-caption"><strong>图 12｜十万次操作验证方案 × 未来 7 大软件资产</strong>（终篇）</span>
+            <span class="diagram-caption"><strong>图 12｜十万次操作验证示例与七类软件资产</strong>（终篇）</span>
             <span class="diagram-actions">
               <button type="button" class="btn-tool js-zoom">放大</button>
-              <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证方案与未来7大软件资产_1080x1080.png">下载 PNG</a>
+              <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次操作验证示例与七类软件资产_1080x1080.png">下载 PNG</a>
             </span>
           </figcaption>
         </figure>

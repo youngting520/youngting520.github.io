@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <pattern id="bgGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glowBlue" cx="18%" cy="12%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="82%" cy="83%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <style>
+      .sans { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#0B1220"/>
+  <rect width="1600" height="900" fill="url(#bgGrid)"/>
+  <rect width="1600" height="900" fill="url(#glowBlue)"/>
+  <rect width="1600" height="900" fill="url(#glowGreen)"/>
+
+  <g class="sans" font-weight="700">
+    <rect x="96" y="136" width="320" height="48" rx="24" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+    <text x="256" y="168" text-anchor="middle" fill="#A7F3D0" font-size="23">四篇图文 · 12 张架构图</text>
+    <g font-family="Songti SC, STSong, Noto Serif CJK SC, serif" font-weight="900" font-size="94">
+      <text x="94" y="315" fill="#F8FAFC">汽配 WMS</text>
+      <text x="94" y="450" fill="#38BDF8">架构四部曲</text>
+    </g>
+    <text x="96" y="556" fill="#E2E8F0" font-size="32">三级仓网、双层库存与在途管理</text>
+    <text x="96" y="610" fill="#ACBED4" font-size="29">领域驱动设计实践与 AI 辅助开发</text>
+    <g font-size="22" text-anchor="middle">
+      <rect x="96" y="678" width="172" height="54" rx="10" fill="#0C2942" stroke="#38BDF8" stroke-width="2"/>
+      <text x="182" y="713" fill="#BAE6FD">30 分钟达</text>
+      <rect x="284" y="678" width="184" height="54" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+      <text x="376" y="713" fill="#A7F3D0">领域驱动设计</text>
+      <rect x="484" y="678" width="186" height="54" rx="10" fill="#1E1B4B" stroke="#A5B4FC" stroke-width="2"/>
+      <text x="577" y="713" fill="#C7D2FE">业务规则验证</text>
+    </g>
+    <rect x="820" y="106" width="684" height="688" rx="28" fill="#111B2D" stroke="#334155" stroke-width="2"/>
+    <text x="862" y="162" fill="#94A3B8" font-size="21" class="mono">AUTO AFTERMARKET WMS // ARCHITECTURE</text>
+    <path d="M862 184 H1462" stroke="#334155" stroke-width="2"/>
+    <path d="M1162 316 V349" stroke="#38BDF8" stroke-width="4" marker-end="url(#arrBlue)"/>
+    <path d="M1162 460 V493" stroke="#34D399" stroke-width="4" marker-end="url(#arrGreen)"/>
+    <path d="M1162 604 V637" stroke="#818CF8" stroke-width="4" marker-end="url(#arrIndigo)"/>
+    <rect x="876" y="218" width="572" height="96" rx="14" fill="#0C2942" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="876" y="362" width="572" height="96" rx="14" fill="#19223E" stroke="#818CF8" stroke-width="2"/>
+    <rect x="876" y="506" width="572" height="96" rx="14" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+    <rect x="876" y="650" width="572" height="100" rx="14" fill="#1A2137" stroke="#A5B4FC" stroke-width="2"/>
+    <g fill="#F8FAFC" font-size="27">
+      <text x="908" y="264">全国中心仓 CDC</text>
+      <text x="908" y="408">区域仓 / 省仓 RDC</text>
+      <text x="908" y="552">城市前置仓 FDC</text>
+      <text x="908" y="695" font-size="25">AI 辅助开发时，如何核对库存？</text>
+    </g>
+    <g text-anchor="end" font-size="21">
+      <text x="1418" y="264" fill="#7DD3FC">集中备货 · 全车件</text>
+      <text x="1418" y="408" fill="#C7D2FE">区域中转 · 季节备货</text>
+      <text x="1418" y="552" fill="#A7F3D0">就近拣货 · 及时配送</text>
+    </g>
+    <g font-size="20" fill="#CBD5E1" font-weight="500">
+      <text x="908" y="299">百万级 SKU · 按计划向区域仓补货</text>
+      <text x="908" y="443">干线调拨 · 跟踪到货 · 核对收发差异</text>
+      <text x="908" y="587">PDA 拣货 · 复核打包 · 确认发运</text>
+      <text x="908" y="731">业务规则 · 发运记录 · 库存流水 · 验收用例</text>
+    </g>
+  </g>
+</svg>

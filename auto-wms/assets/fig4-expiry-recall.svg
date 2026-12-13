@@ -61,7 +61,7 @@
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Top Panel: Multi-Category Expiry Monitoring -->
   <rect x="56" y="176" width="968" height="414" rx="18" fill="#111C33" stroke="#38BDF8" stroke-width="2"/>
-  <text x="86" y="218" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">多品类效期阶梯自动监控（防过期件流出危及行车安全）</text>
+  <text x="86" y="218" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">按品类设置预警、允收和出库条件</text>
 
   <!-- Row 1: Oil & Fluids -->
   <rect x="86" y="242" width="908" height="100" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
@@ -92,23 +92,23 @@
   <rect x="110" y="526" width="858" height="24" rx="12" fill="url(#progExpiry)"/>
   <circle cx="395" cy="538" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
   <circle cx="725" cy="538" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
-  <text x="220" y="544" text-anchor="middle" fill="#022C22" font-size="15" font-weight="800" class="sans">满电健康态</text>
+  <text x="220" y="544" text-anchor="middle" fill="#022C22" font-size="15" font-weight="800" class="sans">检测合格</text>
   <text x="560" y="544" text-anchor="middle" fill="#451A03" font-size="15" font-weight="800" class="sans">到期触发库内补电任务</text>
   <text x="848" y="544" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">亏电锁定不可售</text>
 
   <!-- Bottom Panel: Quality Recall -->
   <rect x="56" y="616" width="968" height="376" rx="18" fill="#2A0B10" stroke="#EF4444" stroke-width="2.4"/>
   <rect x="86" y="644" width="176" height="34" rx="8" fill="#DC2626"/>
-  <text x="174" y="667" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">品牌质量缺陷应急</text>
-  <text x="282" y="670" fill="#FEE2E2" font-size="26" font-weight="800" class="sans">全链路批次追溯与一键精准召回</text>
+  <text x="174" y="667" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">质量异常处理</text>
+  <text x="282" y="670" fill="#FEE2E2" font-size="26" font-weight="800" class="sans">批次追溯、在库冻结与出库召回</text>
 
   <!-- Trigger Pill on Left -->
   <rect x="86" y="726" width="290" height="196" rx="16" fill="#450A0A" stroke="#F87171" stroke-width="2.2"/>
-  <text x="231" y="772" text-anchor="middle" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">输入缺陷批次号</text>
+  <text x="231" y="772" text-anchor="middle" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">核对商品与批次</text>
   <rect x="116" y="794" width="230" height="46" rx="10" fill="#1F2937" stroke="#EF4444" stroke-width="1.5"/>
   <text x="231" y="824" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="700" class="mono">LOT-2026-BP08</text>
-  <text x="231" y="874" text-anchor="middle" fill="#FECACA" font-size="17" class="sans">例：某批次刹车片/机滤</text>
-  <text x="231" y="900" text-anchor="middle" fill="#FECACA" font-size="17" class="sans">爆出材料隐患需紧急召回</text>
+  <text x="231" y="874" text-anchor="middle" fill="#FECACA" font-size="17" class="sans">某品牌刹车片</text>
+  <text x="231" y="900" text-anchor="middle" fill="#FECACA" font-size="17" class="sans">厂家通知召回该批次</text>
 
   <!-- Two Branch Arrows -->
   <path d="M 376 792 L 424 792 L 424 756 L 468 756" fill="none" stroke="#EF4444" stroke-width="3.5" marker-end="url(#arrRed)"/>
@@ -116,15 +116,15 @@
 
   <!-- Right Top Action: Freeze Across Network -->
   <rect x="476" y="698" width="518" height="118" rx="16" fill="#0F172A" stroke="#EF4444" stroke-width="2"/>
-  <text x="502" y="738" fill="#F87171" font-size="23" font-weight="800" class="sans">① 全网在库件 · 秒级一键整批冻结</text>
-  <text x="502" y="772" fill="#E2E8F0" font-size="18" class="sans">瞬时定位中心仓、区域仓、前置仓具体剩余货位</text>
-  <text x="502" y="798" fill="#94A3B8" font-size="17" class="sans">立刻拦截出库分配与上架，阻断二次扩散</text>
+  <text x="502" y="738" fill="#F87171" font-size="23" font-weight="800" class="sans">① 在库件 · 按批次冻结</text>
+  <text x="502" y="772" fill="#E2E8F0" font-size="18" class="sans">按商品、厂家和批次核对各仓库位与数量</text>
+  <text x="502" y="798" fill="#94A3B8" font-size="17" class="sans">暂停分配和发运，隔离并复核涉事库存</text>
 
   <!-- Right Bottom Action: Trace Repair Shops -->
   <rect x="476" y="834" width="518" height="118" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
-  <text x="502" y="874" fill="#FBBF24" font-size="23" font-weight="800" class="sans">② 已发出库件 · 顺藤摸瓜精准追回</text>
+  <text x="502" y="874" fill="#FBBF24" font-size="23" font-weight="800" class="sans">② 已发运件 · 追溯订单并通知收货方</text>
   <text x="502" y="908" fill="#E2E8F0" font-size="18" class="sans">按出库批次追溯订单，有 SN 记录时可定位到单件</text>
-  <text x="502" y="934" fill="#94A3B8" font-size="17" class="sans">精确到已发往哪几十家修理厂，通知换新召回</text>
+  <text x="502" y="934" fill="#94A3B8" font-size="17" class="sans">核对收货门店，通知召回并跟踪处理结果</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>

@@ -57,12 +57,12 @@
   <!-- Header -->
   <rect x="56" y="46" width="290" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
   <text x="201" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 三：可靠事件与对账</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">可靠领域事件与自动对账自愈架构</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">可靠投递、监控告警与库存对账</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Step 1: Local DB Transaction (Outbox) -->
   <rect x="56" y="184" width="300" height="278" rx="18" fill="#062E2B" stroke="#10B981" stroke-width="2.4" stroke-dasharray="8 5"/>
   <rect x="68" y="168" width="276" height="32" rx="16" fill="#059669"/>
-  <text x="206" y="190" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线①：同一本地数据库事务</text>
+  <text x="206" y="190" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">① 在同一个本地事务中提交</text>
 
   <rect x="76" y="220" width="260" height="84" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.8"/>
   <text x="206" y="256" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="800" class="sans">1. 更新实物余额</text>
@@ -83,13 +83,13 @@
   <text x="545" y="254" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">MQ 消息队列</text>
   <text x="545" y="286" text-anchor="middle" fill="#C7D2FE" font-size="17" class="sans">领域事件异步分发</text>
   <rect x="462" y="314" width="166" height="104" rx="12" fill="#451A03" stroke="#F59E0B" stroke-width="1.6"/>
-  <text x="545" y="344" text-anchor="middle" fill="#FCD34D" font-size="16" font-weight="800" class="sans">防线②：秒级监控</text>
+  <text x="545" y="344" text-anchor="middle" fill="#FCD34D" font-size="16" font-weight="800" class="sans">② 监控与告警</text>
   <text x="545" y="370" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 消费延迟 P99</text>
   <text x="545" y="394" text-anchor="middle" fill="#FDE68A" font-size="15" class="sans">• 死信队列 &amp; 负库存</text>
 
   <!-- Arrow MQ -> Business Inventory -->
   <line x1="650" y1="324" x2="708" y2="324" stroke="#10B981" stroke-width="3.2" marker-end="url(#arrGreen)"/>
-  <text x="679" y="308" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700" class="sans">强幂等</text>
+  <text x="679" y="308" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700" class="sans">去重</text>
 
   <!-- Step 3: Business Inventory Consumer -->
   <rect x="716" y="184" width="308" height="278" rx="18" fill="#0F2942" stroke="#38BDF8" stroke-width="2.4"/>
@@ -99,7 +99,7 @@
   <text x="870" y="320" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 核销预占、扣减总账</text>
   <text x="870" y="352" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 按版本和状态处理乱序</text>
   <text x="870" y="384" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">• 重发 3 次只扣 1 次</text>
-  <text x="870" y="424" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">兼顾高并发与最终一致</text>
+  <text x="870" y="424" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">按发运记录更新业务账</text>
 
   <!-- Dotted Reconciliation Feeds -->
   <path d="M 206 462 L 206 588 L 304 588" fill="none" stroke="#818CF8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrIndigo)"/>
@@ -110,7 +110,7 @@
   <!-- Reconciliation Engine Box -->
   <rect x="312" y="514" width="456" height="148" rx="18" fill="#1E1B4B" stroke="#818CF8" stroke-width="2.6"/>
   <rect x="404" y="498" width="272" height="32" rx="16" fill="#6366F1"/>
-  <text x="540" y="520" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线③：自动化对账引擎</text>
+  <text x="540" y="520" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">③ 自动对账</text>
   <text x="540" y="568" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">同步窗口后，按单据和操作号核对</text>
   <text x="540" y="604" text-anchor="middle" fill="#C7D2FE" font-size="18" class="sans">核对实收、实发与调整，排除纯库内移库</text>
   <text x="540" y="634" text-anchor="middle" fill="#A5B4FC" font-size="17" class="sans">分别验算余额与可售量，低峰期再对快照</text>
@@ -122,22 +122,22 @@
   <!-- Left Outcome: Tech Auto-Heal -->
   <rect x="56" y="750" width="464" height="236" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.4"/>
   <rect x="84" y="776" width="164" height="32" rx="8" fill="#10B981"/>
-  <text x="166" y="798" text-anchor="middle" fill="#022C22" font-size="17" font-weight="900" class="sans">技术类差异自愈</text>
-  <text x="84" y="846" fill="#FFFFFF" font-size="24" font-weight="800" class="sans">漏发补推 · 按原操作号重放</text>
+  <text x="166" y="798" text-anchor="middle" fill="#022C22" font-size="17" font-weight="900" class="sans">消息处理异常</text>
+  <text x="84" y="846" fill="#FFFFFF" font-size="24" font-weight="800" class="sans">按原操作号补发或重放</text>
   <text x="84" y="886" fill="#D1FAE5" font-size="18" class="sans">• 核实事件漏发或消费失败</text>
   <text x="84" y="918" fill="#D1FAE5" font-size="18" class="sans">• 重放后复核，防止重复扣减</text>
-  <text x="84" y="954" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">✓ 大幅减少人工连库手写 SQL 修账</text>
+  <text x="84" y="954" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">记录补发原因与处理结果</text>
 
   <!-- Right Outcome: Physical Audit Workflow -->
   <rect x="560" y="750" width="464" height="236" rx="18" fill="#271705" stroke="#F59E0B" stroke-width="2.4"/>
   <rect x="588" y="776" width="164" height="32" rx="8" fill="#D97706"/>
-  <text x="670" y="798" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">物理类差异闭环</text>
-  <text x="588" y="846" fill="#FEF3C7" font-size="24" font-weight="800" class="sans">差异工单 → 盲盘复核冲正</text>
-  <text x="588" y="886" fill="#FDE68A" font-size="18" class="sans">• 判定属于丢货、破损或现场误拿</text>
-  <text x="588" y="918" fill="#FDE68A" font-size="18" class="sans">• 自动派发盲盘复核工单给仓管员</text>
-  <text x="588" y="954" fill="#FBBF24" font-size="18" font-weight="700" class="sans">✓ 审批后走标准冲正接口，账实留痕</text>
+  <text x="670" y="798" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">仓内账实不符</text>
+  <text x="588" y="846" fill="#FEF3C7" font-size="24" font-weight="800" class="sans">登记差异并发起复核</text>
+  <text x="588" y="886" fill="#FDE68A" font-size="18" class="sans">• 核实错放、短少或破损等原因</text>
+  <text x="588" y="918" fill="#FDE68A" font-size="18" class="sans">• 根据复核结果选择处理流程</text>
+  <text x="588" y="954" fill="#FBBF24" font-size="18" font-weight="700" class="sans">审批后按单处理并保留记录</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 09 / 12 · 双账最终一致闭环</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 09 / 12 · 实物账与业务账核对</text>
 </svg>

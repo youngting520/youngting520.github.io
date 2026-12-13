@@ -56,8 +56,8 @@
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
   <rect x="56" y="46" width="254" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
-  <text x="183" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 二：充血聚合根</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">代码对比：贫血写法 vs 充血聚合根</text>
+  <text x="183" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 二 · 库存分配</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">库存分配代码对比：分散校验与集中校验</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- TOP CARD: Legacy Anemic Service -->
   <rect x="56" y="176" width="968" height="278" rx="16" fill="#0D1117" stroke="#EF4444" stroke-width="2.4"/>
@@ -65,7 +65,7 @@
   <circle cx="88" cy="202" r="7" fill="#EF4444"/>
   <circle cx="112" cy="202" r="7" fill="#F59E0B"/>
   <circle cx="136" cy="202" r="7" fill="#475569"/>
-  <text x="164" y="209" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">✕ 传统贫血写法：校验散落各处，外部可直接改数</text>
+  <text x="164" y="209" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">分散校验　·　不同入口各自判断余量并修改余额</text>
 
   <!-- Legacy Code Lines -->
   <text x="86" y="274" fill="#8B949E" font-size="19" class="mono">1</text>
@@ -79,7 +79,7 @@
   <text x="154" y="364" fill="#E6EDF3" font-size="20" class="mono">inv.<tspan fill="#FCA5A5">setAvailableQty</tspan>(inv.getAvailableQty() - qty);</text>
 
   <text x="86" y="408" fill="#8B949E" font-size="19" class="mono">4</text>
-  <text x="154" y="408" fill="#E6EDF3" font-size="20" class="mono">mapper.<tspan fill="#D2A8FF">updateById</tspan>(inv); <tspan fill="#8B949E" class="sans" font-size="18">// 散落在几十处，漏改极易出事故</tspan></text>
+  <text x="154" y="408" fill="#E6EDF3" font-size="20" class="mono">mapper.<tspan fill="#D2A8FF">updateById</tspan>(inv); <tspan fill="#8B949E" class="sans" font-size="18">// 其他入口还需分别检查</tspan></text>
 
   <text x="86" y="442" fill="#8B949E" font-size="19" class="mono">5</text>
   <text x="122" y="442" fill="#E6EDF3" font-size="20" class="mono">&#125;</text>
@@ -90,7 +90,7 @@
   <circle cx="88" cy="506" r="7" fill="#34D399"/>
   <circle cx="112" cy="506" r="7" fill="#38BDF8"/>
   <circle cx="136" cy="506" r="7" fill="#818CF8"/>
-  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">✓ 聚合根校验分配规则　·　按操作号去重，按单据版本与状态处理乱序</text>
+  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">集中校验　·　聚合根检查分配规则，持久化时还需校验余额版本</text>
 
   <!-- Rich Code Lines -->
   <text x="86" y="576" fill="#8B949E" font-size="19" class="mono">1</text>
@@ -133,7 +133,7 @@
 
   <rect x="718" y="914" width="306" height="82" rx="14" fill="#172554" stroke="#2DD4BF" stroke-width="1.6"/>
   <text x="738" y="948" fill="#99F6E4" font-size="18" font-weight="800" class="sans">盘点任务聚合</text>
-  <text x="738" y="978" fill="#94A3B8" font-size="15" class="sans">盲盘→复盘→审批→调平闭环</text>
+  <text x="738" y="978" fill="#94A3B8" font-size="15" class="sans">盲盘 → 复盘 → 审批 → 调账</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>

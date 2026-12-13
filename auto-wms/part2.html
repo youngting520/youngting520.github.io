@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>中篇｜不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？ · youngting520</title>
-  <meta name="description" content="复盘传统三层 CRUD 贫血模型在复杂汽配 WMS 中的 5 个典型问题：8000 行上帝 Service、概念打架、幽灵库存与僵尸在途、服务宕机与消息重复消费导致实物账与业务账不一致，以及规则僵化。">
+  <title>中篇｜汽配 WMS 为什么越来越难改？五个常见的架构问题 · youngting520</title>
+  <meta name="description" content="结合刹车片分配、机油短收和客户效期要求，分析汽配 WMS 中的五个常见问题，说明如何区分重复分配、货位账实不符、在途差异和跨系统账务偏差。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -26,9 +26,9 @@
       <span class="series-bar-label">汽配 WMS 四部曲：</span>
       <a class="series-pill" href="index.html">总览与 12 张配图</a>
       <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
-      <a class="series-pill active" href="part2.html" aria-current="page">中篇 · 传统架构五个问题</a>
+      <a class="series-pill active" href="part2.html" aria-current="page">中篇 · 五个常见架构问题</a>
       <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
-      <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
+      <a class="series-pill" href="part4.html">终篇 · AI 与业务规则验证</a>
     </nav>
 
     <main class="content-grid">
@@ -42,134 +42,135 @@
         </div>
 
         <header>
-          <span class="ep-badge warn">中篇 · 典型架构隐患篇（含全景结构图）</span>
-          <h1 class="post-title">不做领域驱动设计，汽配 WMS 为什么容易演变成“大泥球”？</h1>
+          <span class="ep-badge warn">中篇 · 五个常见架构问题（含全景图）</span>
+          <h1 class="post-title">汽配 WMS 为什么越来越难改？五个常见的架构问题</h1>
           <p class="meta">汽配后市场 WMS × 领域驱动设计系列（2/4） · 预计阅读 5 分钟</p>
         </header>
 
         <details class="compact">
           <summary>本篇目录</summary>
           <nav aria-label="文章目录">
-            <a href="#why-crud-breaks">开场：初期交付很快，半年后为何频频救火？</a>
-            <a href="#pit-1">问题 1：8000 行上帝 Service，改一条规则牵一发而动全身</a>
-            <a href="#pit-2">问题 2：概念边界不清，财务、仓管和研发“鸡同鸭讲”</a>
-            <a href="#pit-3">问题 3：仓内“幽灵库存” + 跨仓“僵尸在途”</a>
-            <a href="#pit-4">问题 4：实物库存与业务总库存频繁不一致，被迫人工修账</a>
-            <a href="#pit-5">问题 5：规则持续变化，系统逐渐僵化成“大泥球”</a>
+            <a href="#why-crud-breaks">仓网扩展后，修改规则为何更难？</a>
+            <a href="#pit-1">问题 1：库存校验分散在多个业务入口</a>
+            <a href="#pit-2">问题 2：不同岗位对同一术语的理解有差异</a>
+            <a href="#pit-3">问题 3：重复分配、货位账实不符与在途差异未核销</a>
+            <a href="#pit-4">问题 4：发运后实物账与业务账出现偏差</a>
+            <a href="#pit-5">问题 5：客户规则与作业流程耦合，变更影响范围扩大</a>
           </nav>
         </details>
 
         <div id="post-content">
           <div class="lead-box" id="why-crud-breaks">
-            <p>上篇拆解了汽配后市场的三级仓网，以及 WMS 的<strong>“五步核心主线 + 三大汽配重点”</strong>。在业务起步阶段，仓库数量少、商品形态简单，采用经典的<strong>三层架构（Controller → Service → DAO）+ 贫血模型（Anemic Domain Model）</strong>面向数据库表做增删改查（CRUD），配合严格的开发规范，完全可以快速交付并稳定运行。</p>
-            <p>铺开三级仓网后，同一件配件会经历订单预占、仓内分配、跨仓调拨和召回冻结。如果每个入口各写一套校验，改一条规则就要追查多条链路。下面五个问题常出现在这类系统中。<strong>领域驱动设计（DDD）帮助团队划清业务边界、统一规则。</strong>要扛住并发抢单和消息故障，还得落实并发控制、可靠投递和对账。</p>
+            <p>上篇拆解了汽配后市场的三级仓网，以及 WMS 的<strong>五步主线与三大难点</strong>。仓库少、规则简单时，团队用<strong>三层架构（Controller → Service → DAO）</strong>组织代码，围绕数据表做增删改查（CRUD），也可以快速交付并稳定运行。本例中，实体主要保存数据，业务规则写在服务层，这种建模方式常称为贫血模型（Anemic Domain Model）。</p>
+            <p>仓网扩展到三级后，同一款配件可能涉及订单预占、仓内分配、跨仓调拨和召回冻结。如果每个入口各写一套校验，改一条规则就要追查多条链路。下面五个问题常出现在这类系统中。<strong>领域驱动设计（DDD）帮助团队划清业务边界、统一规则。</strong>要避免两张单重复分配同一件货，还需要并发控制。跨系统同步库存时，则要考虑消息的可靠投递和事后对账。</p>
           </div>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig5-legacy-pain-points.svg" alt="没有领域驱动设计的传统汽配 WMS 五个典型问题：8000 行上帝 Service、概念混战、幽灵库存、僵尸在途、服务宕机与消息重复消费导致双账不一致" width="1080" height="1080">
+              <img src="assets/fig5-legacy-pain-points.svg" alt="汽配 WMS 的五个常见架构问题，包括校验分散、术语歧义、库存分配与在途处理异常、跨系统账务偏差和规则与流程耦合" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 06｜没有领域驱动设计：传统架构的 5 个典型问题全景</strong></span>
+              <span class="diagram-caption"><strong>图 06｜汽配 WMS 的五个常见架构问题</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_传统架构的五个典型问题_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_汽配WMS的五个常见架构问题_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
 
           <hr>
 
-          <h2 id="pit-1" tabindex="-1">问题 1：8000 行上帝 Service，改一条规则牵一发而动全身</h2>
+          <h2 id="pit-1" tabindex="-1">问题 1：库存校验分散在多个业务入口</h2>
 
-          <p>根因很简单：<strong>数据和规则分家了。</strong>在汽配仓里，修改库存和库位的业务入口非常多：入库收货核数、验货不良品分流、退货鉴损重上架、智能上架绑定、大仓存储区向快拣位补货移库、跨仓调拨挂在途、收货核销在途、前置仓急单出库与复核拦截、动碰盘点调盈亏、临期和质量召回批量冻结、电瓶亏电冻结充电等。</p>
+          <p>厂家通知召回一批刹车片。研发在修理厂急单分配时加了批次校验，测试也通过了。第二天，门店却通过平调单调走了同一批货。检查代码后才发现，<strong>急单和平调单各自判断一件货能不能分配，只有急单检查了召回状态。</strong></p>
 
-          <p>在传统的贫血模型里，实体类（DO / POJO）通常只承担数据载体角色，只有 <code>getter/setter</code>，业务校验散落在各个 Service 方法中。随着迭代推进，项目里很容易逐渐膨胀出数千行（例如动辄 5000~8000 行）的 <code>InventoryService</code> 和 <code>LocationService</code>。</p>
+          <p>在这个例子里，业务代码通过 <code>getter/setter</code> 读写库存数据。收货、验货、退货、补货移库、跨仓调拨、急单出库、盘点调整和批次冻结等操作，都由 <code>InventoryService</code> 和 <code>LocationService</code> 处理。假设库存服务类已有 8000 行，要估计一次召回规则变更的工作量，还得看有多少处代码各自判断批次状态。</p>
 
-          <p>如果运营提出一条合理的新规：“正在盘点锁定的货位禁止被上架和移库推荐选中；过期和召回批次严禁被急单预占。”开发往往需要全局检索几十处直接更新库存表的 SQL。只要漏改一处，就可能把带油污的退货件或已冻结批次发往修理厂，引发客诉和安全隐患。</p>
+          <p>可以逐个核对业务入口。召回批次禁止分配，手工补发和拣货报缺后的重新分配是否也执行这项检查？盘点锁定的库位不能接收新货，上架推荐和移库推荐是否都能排除它？同一项检查写在多个方法里，每次变更都得逐处核对和测试。</p>
 
           <hr>
 
-          <h2 id="pit-2" tabindex="-1">问题 2：概念边界不清，财务、仓管和研发“鸡同鸭讲”</h2>
+          <h2 id="pit-2" tabindex="-1">问题 2：不同岗位对同一术语的理解有差异</h2>
 
-          <p>汽配领域的业务术语重叠度很高，如果不在设计初期划清语义边界，跨部门沟通与代码维护都会持续内耗：</p>
+          <p>仓管说“还有 1 件”，客服却说“已经没货了”。如果最后 1 件刹车片已被订单预占、尚未拣走，两人说的都对。对接系统前，先要弄清仓管说的“库存”指架上的实物数，客服说的则是还能卖出的数量。</p>
 
           <ul>
-            <li><strong>同样叫“零件号”</strong>：修理厂口头报的是车型 <strong>OE 码</strong>；上游目录匹配出博世、天合、菲罗多等可互换替代的<strong>品牌 SKU</strong>；仓库货架上 PDA 扫码管理的，则是具体某一盒带 <strong>SN 序列号</strong> 和<strong>批次号</strong>的实物。</li>
-            <li><strong>同样叫“库存”</strong>：仓内实物现货、中台逻辑可售、订单预占、盘点冻结、采购在途、调拨在途、退货在途全挤在一张几十个字段的宽表里。</li>
-            <li><strong>同样叫“单据”</strong>：前置仓急送单、同城平调单、夜间纵向补货单、仓内补货移库单、修理厂试装借出单、坏件三包退换单、盘点盈亏调整单，全塞进同一张 <code>t_wms_order</code> 表，靠十几个 <code>order_type</code> 和 <code>biz_flag</code> 分支打补丁。</li>
+            <li><strong>零件号。</strong>修理厂按原厂件号（OE 码）查适配关系，同一车型可能有博世、天合、菲罗多等多个品牌的 <strong>SKU</strong> 可选。仓管按选定的 SKU 拣货，按批次号追溯来源，需要逐件追踪时还要记录<strong>序列号（SN）</strong>。</li>
+            <li><strong>库存。</strong>仓内实物数、订单预占量和可售量各有用途。盘点冻结、采购在途、调拨在途和退货在途对可售量的影响也不同。如果接口只返回一个叫“库存”的字段，前台就可能把仍在货架上、但已预占的货再次计入可售量。</li>
+            <li><strong>单据。</strong>前置仓急送单、同城平调单、夜间补货单、仓内移库单、试装借出单、三包退换单和盘点调整单各有处理流程。若都存入同一张 <code>t_wms_order</code> 表，业务代码又只靠 <code>order_type</code> 和 <code>biz_flag</code> 区分，维护人员就要先查明每种组合的含义。</li>
           </ul>
 
-          <p>仓库经理说的“移库”、采购说的“退供”、财务说的“货权转移”在代码里彼此缠绕，到处出现 <code>if (type == 4 &amp;&amp; flag == 9)</code> 这样缺少业务语义的隐晦判断，只有资深维护者才敢改动。</p>
+          <p>例如，单看 <code>if (type == 4 &amp;&amp; flag == 9)</code>，很难判断这段代码处理的是仓内移库、退回供应商，还是货权转移。三种操作需要核对的单据和库存变化并不相同。</p>
 
           <hr>
 
-          <h2 id="pit-3" tabindex="-1">问题 3：仓内“幽灵库存” + 跨仓“僵尸在途”</h2>
+          <h2 id="pit-3" tabindex="-1">问题 3：重复分配、货位账实不符与在途差异未核销</h2>
 
-          <p>当高并发物理作业遇上多级仓网流转，缺乏统一保护边界的系统容易在仓内和跨仓同时出现账实失真：</p>
+          <p>同样是门店要货、仓库却无法按计划发出，排查时要分别看分配记录、货位实物和调拨单。</p>
 
           <ul>
-            <li><strong>前置仓的最后 1 件刹车片</strong>。修理厂的急单和门店的平调单可能同时读到可分配量为 1。若两边只在内存里检查余量，保存时又不校验库存是否已变，两张单都可能分配成功。另一种风险是<strong>“幽灵库存”</strong>。系统显示有 1 件，拣货员到货位却找不到。此时要先报缺、锁定异常货位，发起差异复盘，确认短少后再审批调账。</li>
-            <li><strong>跨仓黑洞 → “僵尸在途”</strong>：例如区域仓发出 10 桶机油干线补货，途中破损丢失 2 桶。前置仓按实收 8 桶扫码入库后，若缺少强制的差异核销闭环，差额的 2 桶就会长期悬空，成为消不掉的<strong>“僵尸在途库存”</strong>。这不仅拖累月底财务对账，还会误导补货算法以为 2 桶仍在途中，造成前置仓持续缺货。</li>
+            <li><strong>同一件货被分配给两张单。</strong>前置仓还剩 1 件刹车片，修理厂急单和门店平调单同时读到可分配量为 1。若两边只在内存里检查余量，保存时都直接把可分配量写成 0，两笔分配就可能都成功。此时余额没有出现负数，核对分配明细才会发现两张单一共分走了 2 件。</li>
+            <li><strong>货位账实不符。</strong>账面显示某个货位有 1 件，拣货员到现场却找不到。先报缺并锁定异常货位，安排盘点和复核。若货放在其他库位，需查清移库记录。确认实物短少后，再按审批结果调账。</li>
+            <li><strong>在途差异未核销。</strong>区域仓发出 10 桶机油，前置仓只收到 8 桶。调拨系统应按实收核销 8 桶，把余下 2 桶标为待查差异，暂时从有效供给中剔除。如果两仓已确认这 2 桶在运输中破损，系统却仍将其计入预计到货量，补货计划就可能少算 2 桶。两仓要核对交接记录，按处理结果核销差异。</li>
           </ul>
 
           <hr>
 
-          <h2 id="pit-4" tabindex="-1">问题 4：实物库存与业务总库存频繁不一致，被迫人工修账</h2>
+          <h2 id="pit-4" tabindex="-1">问题 4：发运后实物账与业务账出现偏差</h2>
 
           <div class="callout warn">
-            <div class="callout-title">供应链研发团队最常见、也最耗费精力的生产隐患</div>
-            <p>WMS 维护实物库存，中台库存中心维护业务总库存，两者通常依赖异步消息（MQ）保持最终一致。若缺少严谨的容错与对账机制，网络抖动、发版重启或下游超时都可能让两套账迅速出现偏差（图 06 重点标出了最常触发生产事故的前两类情形）。</p>
+            <div class="callout-title">先确认同步时间，再核对同一次发运</div>
+            <p>WMS 维护实物账，库存中心维护业务账。两端通过消息队列（MQ）传递库存变动时，入账时间可能不同。超过约定的同步窗口后，若同一笔发运的单据明细、操作号和数量仍对不上，就要检查消息是否漏发、重复处理或乱序到达。图 06 展示了前两种情况。</p>
           </div>
 
           <table>
             <thead>
               <tr>
-                <th>高频故障场景</th>
+                <th>故障场景</th>
                 <th>发生了什么</th>
                 <th>直接业务后果</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>服务突然宕机</strong></td>
-                <td>WMS 本地事务扣完实物库存、包裹已装车发走，正要发 MQ 通知中台时进程中断</td>
-                <td>业务总库存未扣减，<strong>账比实多</strong>。如果系统仅凭超时就错误释放履约占用，前台可能超卖</td>
+                <td><strong>发运消息漏发</strong></td>
+                <td>WMS 已确认发运并扣减实物库存，进程在发送消息前中断，恢复后未补发</td>
+                <td>库存中心的<strong>业务总库存偏高</strong>。若系统未核实发运状态就按超时释放预占，前台可能超卖</td>
               </tr>
               <tr>
                 <td><strong>消息重复消费</strong></td>
-                <td>MQ 抖动将同一条“出库确认”或“盘亏调减”消息投递两次，消费端未做强幂等</td>
-                <td>业务总库存被<strong>重复扣减</strong>，账面虚减导致误判缺货</td>
+                <td>同一条“出库确认”或“盘亏调减”消息投递两次，消费端没有按操作号去重</td>
+                <td>业务总库存被<strong>重复扣减</strong>，可能误判缺货</td>
               </tr>
               <tr>
                 <td><strong>消息乱序到达</strong></td>
                 <td>同一单据的“冻结 → 解冻”或“预占 → 释放”消息乱序抵达消费端</td>
-                <td>旧状态覆盖新状态，库存被错误锁死</td>
+                <td>若直接用旧状态覆盖新状态，已解冻或已释放的库存可能再次无法分配</td>
               </tr>
               <tr>
                 <td><strong>缺乏监控与自动对账</strong></td>
-                <td>两套账偏差多日未被及时发现，直到门店投诉断货或财务月结对账暴露</td>
-                <td>研发被迫排查海量日志、<strong>手工执行 SQL 补账</strong>，操作风险高且难以追溯</td>
+                <td>门店反馈缺货或财务月结时，团队才发现两套账存在差异</td>
+                <td>需要人工核对单据和日志。若直接修改余额而未记录调整流水，后续难以追溯</td>
               </tr>
             </tbody>
           </table>
 
           <hr>
 
-          <h2 id="pit-5" tabindex="-1">问题 5：规则持续变化，系统逐渐僵化成“大泥球（Big Ball of Mud）”</h2>
+          <h2 id="pit-5" tabindex="-1">问题 5：客户规则与作业流程耦合，变更影响范围扩大</h2>
 
-          <p>汽配供应链的业务规则迭代频率很高，几乎每个季度都会引入新约束：</p>
+          <p>一家连锁修理厂要求机油送达时至少还剩 12 个月保质期。仓里有一批只剩 10 个月的机油，不能分配给这家客户，却仍可供给接受该效期的其他客户。若直接把整批货冻结，就会影响其他订单。除了客户的效期要求，季节、品类和供货渠道也会改变作业规则。</p>
           <ul>
-            <li><strong>上架与移库规则</strong>：冬夏换季需要切换快拣区，接入新能源三电配件又带来新的安全隔离规范；</li>
-            <li><strong>品类效期分化</strong>：机油看保质期、轮胎看 DOT 生产周与年份、电瓶看在库静置补电周期，大客户还常提出定制的允收与允出红线；</li>
-            <li><strong>多级寻源与新业态</strong>：缺货寻源优先级频繁调整，业务还要从标准易损件扩展到<strong>全车件</strong>，并支持<strong>加盟门店共享库存</strong>与<strong>中心仓越库直发</strong>。</li>
+            <li><strong>上架与移库。</strong>换季时要调整快拣位，引入新能源三电配件后还要考虑安全隔离要求。</li>
+            <li><strong>品类与客户要求。</strong>机油看保质期，轮胎看 DOT 生产周与年份，电瓶看在库静置补电周期。不同客户还可能约定各自的收发货条件。</li>
+            <li><strong>多级寻源。</strong>从易损件扩展到全车件，或引入加盟门店共享库存、中心仓越库直发，都可能改变缺货时的寻源顺序。</li>
           </ul>
 
-          <p>如果把寻源、在途、验货、上架、移库、盘点、效期、复核发运、TMS 派车和财务过账全部耦合在臃肿的大事务里，每次变更都伴随着较高的回归风险。开发不敢触碰老逻辑，只能不断在表层打补丁。久而久之，系统逐渐僵化成难以重构的<strong>“大泥球”</strong>，原本一周可上线的新需求被拉长到一两个月，技术架构反过来制约了业务演进。</p>
+          <p>以机油为例，如果接单、分配、换货位和出库复核各自写了客户效期条件，新增一家客户就得修改多处流程，还要回归测试其他客户的订单。<strong>客户要求越多，需要核对的客户、批次和作业环节组合就越多。</strong></p>
 
           <div class="callout tip">
-            <div class="callout-title">下篇预告：如何把混乱的“大通铺”改造成边界清晰的仓配架构？</div>
-            <p>上述五个问题，靠单纯堆人力或频繁加班很难根治。在下篇，我们避开空洞的概念堆砌，结合四项核心实践（包括<strong>贫血写法与充血聚合根的代码对比</strong>、<strong>可靠事件投递与自动对账闭环</strong>，以及现实的<strong>工程取舍</strong>），拆解如何用领域驱动设计重构百万 SKU 汽配 WMS。</p>
+            <div class="callout-title">下篇预告｜如何划分业务职责、统一库存规则？</div>
+            <p>下篇用四项实践介绍领域驱动设计在百万 SKU 汽配 WMS 中的应用。我们会对照代码，看<strong>哪些库存校验适合放到聚合根里</strong>，再看怎样用<strong>并发控制、可靠消息投递和自动对账</strong>处理最后 1 件刹车片的分配和发运后的账务差异。</p>
           </div>
         </div>
 
@@ -187,12 +188,12 @@
 
       <aside class="toc" aria-label="文章目录">
         <div class="toc-title">本篇目录</div>
-        <a href="#why-crud-breaks">初期交付快，后期为何救火</a>
-        <a href="#pit-1">问题 1：8000 行上帝 Service</a>
-        <a href="#pit-2">问题 2：概念边界不清</a>
-        <a href="#pit-3">问题 3：幽灵库存与僵尸在途</a>
+        <a href="#why-crud-breaks">仓网扩展后的变化</a>
+        <a href="#pit-1">问题 1：库存校验分散</a>
+        <a href="#pit-2">问题 2：业务术语有歧义</a>
+        <a href="#pit-3">问题 3：重复分配与库存差异</a>
         <a href="#pit-4">问题 4：实物账与业务账偏差</a>
-        <a href="#pit-5">问题 5：规则僵化成大泥球</a>
+        <a href="#pit-5">问题 5：规则与流程耦合</a>
       </aside>
     </main>
 

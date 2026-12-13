@@ -59,31 +59,31 @@
   <text x="341" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度四部曲 · 含 12 张矢量图</text>
 
   <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">汽配后市场 WMS</text>
-  <text x="104" y="336" fill="#38BDF8" font-size="58" font-weight="900" class="sans" letter-spacing="0.5">仓网 · DDD · AI 时代架构</text>
+  <text x="104" y="336" fill="#38BDF8" font-size="58" font-weight="900" class="sans" letter-spacing="0.5">仓网调度 · DDD · AI 辅助开发</text>
 
-  <text x="104" y="424" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">百万 SKU 三级仓网调度、双层库存与在途治理，</text>
-  <text x="104" y="472" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">以及领域驱动设计在传统与 AI 时代的架构演进</text>
+  <text x="104" y="424" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">从三级仓网的补货和调拨，到仓内收发与库存对账，</text>
+  <text x="104" y="472" fill="#CBD5E1" font-size="30" font-weight="600" class="sans">看团队如何定义业务规则、设计模型并验证代码。</text>
 
   <!-- Bottom 4 Episode Pills -->
   <rect x="104" y="556" width="212" height="128" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
-  <text x="124" y="596" fill="#7DD3FC" font-size="18" font-weight="800" class="sans">上篇 · 业务仓网</text>
-  <text x="124" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">仓网与五步主线</text>
+  <text x="124" y="596" fill="#7DD3FC" font-size="18" font-weight="800" class="sans">上篇 · 仓网调度</text>
+  <text x="124" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">三级仓网如何协作</text>
   <text x="124" y="662" fill="#94A3B8" font-size="15" class="sans">五步主线 · 三大难点</text>
 
   <rect x="330" y="556" width="212" height="128" rx="16" fill="#2A0B10" stroke="#EF4444" stroke-width="2"/>
-  <text x="350" y="596" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">中篇 · 架构隐患</text>
-  <text x="350" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">传统架构五个问题</text>
-  <text x="350" y="662" fill="#94A3B8" font-size="15" class="sans">上帝类 · 幽灵 · 双账偏差</text>
+  <text x="350" y="596" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">中篇 · 架构问题</text>
+  <text x="350" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">规则为何难修改</text>
+  <text x="350" y="662" fill="#94A3B8" font-size="15" class="sans">重复分配 · 在途差异</text>
 
   <rect x="556" y="556" width="212" height="128" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
   <text x="576" y="596" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">下篇 · 领域重构</text>
   <text x="576" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">领域驱动设计实践</text>
-  <text x="576" y="662" fill="#94A3B8" font-size="15" class="sans">聚合根 · 代码 · 对账自愈</text>
+  <text x="576" y="662" fill="#94A3B8" font-size="15" class="sans">聚合根 · 投递与对账</text>
 
   <rect x="782" y="556" width="212" height="128" rx="16" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
-  <text x="802" y="596" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">终篇 · AI 时代</text>
-  <text x="802" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">还有多少长期价值</text>
-  <text x="802" y="662" fill="#94A3B8" font-size="15" class="sans">业务契约 · 7 大资产</text>
+  <text x="802" y="596" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">终篇 · AI 辅助开发</text>
+  <text x="802" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">如何验证业务规则</text>
+  <text x="802" y="662" fill="#94A3B8" font-size="15" class="sans">验收用例 · 七类资产</text>
 
   <!-- Right Mini Visual Blueprint Card -->
   <rect x="1064" y="96" width="756" height="626" rx="24" fill="#0F172A" stroke="#334155" stroke-width="2"/>
@@ -93,13 +93,13 @@
   <!-- Mini Network Flow -->
   <rect x="1114" y="200" width="188" height="84" rx="14" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
   <text x="1208" y="238" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">中心仓 CDC</text>
-  <text x="1208" y="268" text-anchor="middle" fill="#7DD3FC" font-size="16" class="sans">总蓄水池 · 全车件</text>
+  <text x="1208" y="268" text-anchor="middle" fill="#7DD3FC" font-size="16" class="sans">集中备货 · 全车件</text>
 
   <line x1="1302" y1="242" x2="1348" y2="242" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
 
   <rect x="1356" y="200" width="188" height="84" rx="14" fill="#132A43" stroke="#6366F1" stroke-width="2"/>
   <text x="1450" y="238" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">区域仓 RDC</text>
-  <text x="1450" y="268" text-anchor="middle" fill="#C7D2FE" font-size="16" class="sans">省仓中转 · 干线补</text>
+  <text x="1450" y="268" text-anchor="middle" fill="#C7D2FE" font-size="16" class="sans">中转 · 干线补货</text>
 
   <line x1="1544" y1="242" x2="1590" y2="242" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
 
@@ -112,8 +112,8 @@
   <circle cx="1144" cy="348" r="6" fill="#EF4444"/><circle cx="1164" cy="348" r="6" fill="#F59E0B"/><circle cx="1184" cy="348" r="6" fill="#10B981"/>
   <text x="1208" y="354" fill="#6EE7B7" font-size="16" font-weight="700" class="mono">StockUnitAggregate.java</text>
   <text x="1140" y="398" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">public void</tspan> <tspan fill="#D2A8FF" font-weight="700">allocate</tspan>(<tspan fill="#FF7B72">int</tspan> qty, <tspan fill="#79C0FF">String</tspan> flowNo) &#123;</text>
-  <text x="1168" y="438" fill="#7EE787" font-size="20" class="mono">assertIdempotent(flowNo);        <tspan fill="#6EE7B7" class="sans" font-size="17">// 强幂等防重</tspan></text>
-  <text x="1168" y="478" fill="#79C0FF" font-size="20" class="mono">assertHealthyAndNotRecalled();   <tspan fill="#7DD3FC" class="sans" font-size="17">// 效期/召回把关</tspan></text>
+  <text x="1168" y="438" fill="#7EE787" font-size="20" class="mono">assertIdempotent(flowNo);        <tspan fill="#6EE7B7" class="sans" font-size="17">// 按操作号去重</tspan></text>
+  <text x="1168" y="478" fill="#79C0FF" font-size="20" class="mono">assertHealthyAndNotRecalled();   <tspan fill="#7DD3FC" class="sans" font-size="17">// 效期与召回校验</tspan></text>
   <text x="1168" y="518" fill="#FFA657" font-size="20" class="mono">recordOutboxEvent(StockAllocatedEvent);</text>
 
   <!-- Bottom Metrics Strip -->

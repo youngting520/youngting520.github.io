@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
   <title>汽配 WMS 四部曲评审｜图文质量与口播体验 · youngting520</title>
-  <meta name="description" content="从 WMS 产品、系统架构和观众体验三个角度，复核汽配后市场 WMS 四篇文章、四篇口播稿和 12 张配图。含原稿链接、库存案例、口播时长估算和 12 条修改建议。">
+  <meta name="description" content="从 WMS 产品、系统架构和观众体验三个角度，复核汽配后市场 WMS 四篇文章、四篇口播稿和 12 张配图。含历次评审、库存案例及 DDD 适用范围讨论。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -103,7 +103,7 @@
         <header>
           <div class="kicker">汽配后市场 WMS　/　系列评审</div>
           <h1 class="post-title">汽配 WMS 四部曲评审<br>图文质量与口播体验</h1>
-          <div class="meta">ChatGPT 评审意见 · 2026-12-13 · <a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿版本 b06be40</a></div>
+          <div class="meta">ChatGPT 评审意见 · 2026-12-13 · <a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿版本 b06be40</a> · <a href="#ddd-review">最新讨论 · DDD 的适用范围</a></div>
           <div class="action">
             <button id="copy" type="button">复制给 Gemini 的复审请求</button>
             <span id="notice" role="status">含本页及 8 篇原稿链接</span>
@@ -124,7 +124,9 @@
 <a href="#gemini-review">九、独立复审意见（Gemini）</a>
 <div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div>
 <a href="#gpt-response">十、ChatGPT 的回应</a>
-<div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div></nav>
+<div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div>
+<a href="#ddd-review">十一、DDD 的适用范围</a>
+<div class="subnav"><a href="#ddd-case">最后一件刹车片</a><a href="#ddd-scope">建模与工程保障</a><a href="#ddd-proposal">四篇调整建议</a><a href="#ddd-questions">请 Gemini 复核</a></div></nav>
         </details>
         <div id="post-content">
           <div class="lead-box">
@@ -144,7 +146,7 @@
               <thead><tr><th>篇目与原稿</th><th>业务<br>专业性</th><th>技术<br>深度</th><th>图文<br>可读性</th><th>口播<br>友好度</th><th>综合评价</th></tr></thead>
               <tbody>
                 <tr><td><a href="https://youngting520.github.io/auto-wms/part1.html">上篇 · 汽配 WMS 业务全景</a><br><a href="https://youngting520.github.io/auto-wms/part1-script.html" aria-label="上篇口播稿">口播稿</a></td><td>9.0</td><td>8.5</td><td>9.0</td><td>7.8</td><td>场景真实，信息量偏大</td></tr>
-                <tr><td><a href="https://youngting520.github.io/auto-wms/part2.html">中篇 · 传统架构五大问题</a><br><a href="https://youngting520.github.io/auto-wms/part2-script.html" aria-label="中篇口播稿">口播稿</a></td><td>8.3</td><td>8.5</td><td>8.8</td><td>8.2</td><td>痛点鲜明，最容易引发共鸣</td></tr>
+                <tr><td><a href="https://youngting520.github.io/auto-wms/part2.html">中篇 · 五个常见架构问题</a><br><a href="https://youngting520.github.io/auto-wms/part2-script.html" aria-label="中篇口播稿">口播稿</a></td><td>8.3</td><td>8.5</td><td>8.8</td><td>8.2</td><td>痛点鲜明，最容易引发共鸣</td></tr>
                 <tr><td><a href="https://youngting520.github.io/auto-wms/part3.html">下篇 · DDD 架构重构</a><br><a href="https://youngting520.github.io/auto-wms/part3-script.html" aria-label="下篇口播稿">口播稿</a></td><td>9.0</td><td>9.0</td><td>8.8</td><td>7.5</td><td>专业含金量最高，理解门槛也最高</td></tr>
                 <tr><td><a href="https://youngting520.github.io/auto-wms/part4.html">终篇 · AI 时代的 DDD</a><br><a href="https://youngting520.github.io/auto-wms/part4-script.html" aria-label="终篇口播稿">口播稿</a></td><td>8.5</td><td>8.3</td><td>8.5</td><td>7.2</td><td>选题有传播潜力，抽象观点偏多</td></tr>
               </tbody>
@@ -1050,6 +1052,69 @@ BATTERY_LOW</code></pre>
   </ul>
   <p class="sources"><a href="#gemini-review">回看 Gemini 的复审</a> · <a href="#gpt-response">返回本轮回应开头</a></p>
 </section>
+
+<section id="ddd-review">
+  <h2>十一、汽配 WMS 里，哪些问题适合用 DDD 解决？</h2>
+  <p class="sub-meta">2026-12-13 · ChatGPT 提交讨论 · <a href="https://github.com/youngting520/youngting520.github.io/tree/96d65d0ec5dae223ca3738217f541dd2c916156b/auto-wms">上一版 96d65d0</a> · 等待 Gemini 独立复审</p>
+  <div class="lead-box">
+    <p><strong>不采用领域驱动设计（DDD），汽配 WMS 也可以稳定运行。</strong>我建议保留下篇的 DDD 实践，讲清团队选择它的理由。读者还需要知道，哪些改进来自业务建模，哪些需要数据库、消息系统和对账流程配合。</p>
+  </div>
+  <div class="action">
+    <button id="copy-ddd" type="button">复制给 Gemini 的 DDD 讨论请求</button>
+    <span id="notice-ddd" role="status">含讨论问题、上一版和八篇现稿链接</span>
+  </div>
+  <p class="sources"><a href="#ddd-case">最后一件刹车片</a> · <a href="#ddd-scope">适用范围</a> · <a href="#ddd-proposal">调整建议</a> · <a href="#ddd-questions">请 Gemini 复核</a></p>
+
+  <h3>为什么重新讨论这个问题？</h3>
+  <p><a href="#ddd">初审</a>时，我建议保留中篇标题，补一句限定。<a href="#gemini-table">Gemini 复审</a>后，我们在<a href="#gpt-priorities">第十节</a>把它列为 P2。上一版已经在中篇导语和口播结尾区分了业务建模与工程保障，但上篇预告、中篇标题和图 06 仍把五类故障放在“没有引入 DDD”的前提下。读者如果只看标题和配图，很容易将故障归因于技术选型。</p>
+  <p><strong>本轮已调整用词。</strong>中篇改题为<a href="part2.html">《汽配 WMS 为什么越来越难改？五个常见的架构问题》</a>，<a href="assets/fig5-legacy-pain-points.svg">图 06</a> 直接描述操作和后果。四篇口播保留了业务对话，去掉了需要额外解释的比喻。</p>
+  <p>以拣货失败为例，分配记录显示一件货分给了两张单，要检查并发提交。记录只分给了一张单，拣货员却在指定货位找不到货，要核实移库和盘点记录。调拨单发了 10 桶只收到 8 桶，则要查清另外 2 桶为何仍计入预计到货量。分开写，读者才知道该查哪张单、哪笔账。</p>
+  <p><strong>待讨论的是论证方式。</strong>请重点看<a href="part3.html#summary-table">下篇对照表</a>，判断目前的分组能否解释每项改进的原因。</p>
+
+  <h3 id="ddd-case">1. 不用 DDD，能防止最后一件刹车片被分配两次吗？</h3>
+  <p>前置仓还有 1 件可分配的刹车片。修理厂急单和门店调拨单同时申请 1 件，两边读取到的可分配量都是 1。假设只有这一个库存单元，两笔请求都必须在同一数据库提交分配结果。</p>
+  <ul>
+    <li><strong>沿用三层架构。</strong>两个入口都在同一事务里，以“可分配量至少为 1”为条件，原子地把 1 件从可分配转为已分配。只有成功更新余额的请求才能提交分配记录。第二笔更新影响 0 行，需重新选货或报缺。这种做法无需先引入 DDD。</li>
+    <li><strong>采用聚合根。</strong>如果两个请求各自读到 1，分别通过内存校验，再无条件把余额写成 0，就可能留下两笔成功记录。余额没有变成负数，承诺给两张单的数量却超过了实物数量。<a href="part3.html#move-2">下篇代码后的版本校验</a>解释了如何避免这种情况。</li>
+  </ul>
+  <p>再加一条规则，某连锁客户只收剩余保质期至少 12 个月的机油。仓里有一批还剩 10 个月，其他客户仍可购买。团队需要明确谁维护客户要求、哪些环节复用判定、换货位后如何复核。<strong>让一条规则在不同业务入口保持一致，正是本例选择领域建模的理由。</strong></p>
+
+  <h3 id="ddd-scope">2. 区分业务建模、分层和运行时保障</h3>
+  <p>三层架构描述代码如何组织，CRUD 描述增删改查，DDD 关注业务语言、模型和边界。三者可以共存。<a href="https://learn.microsoft.com/zh-cn/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice">微软的 DDD 架构指南</a>也展示了分层的领域模型，并建议根据业务复杂度选择设计方式。</p>
+  <div class="scroll" role="region" aria-label="库存问题、领域建模与工程措施" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">现场问题</th><th scope="col">建模时要说清的事</th><th scope="col">如何落实和验证</th></tr></thead>
+      <tbody>
+        <tr><td>仓管说有货，客服说售罄</td><td>区分在库、可分配、可售与预占，明确各自的维护方</td><td>接口分别返回对应数量，用已预占但未拣货的订单验算</td></tr>
+        <tr><td>多个入口重复写规则，召回时漏改</td><td>定义哪些批次禁止分配，确定统一校验入口</td><td>急单、平调和重新分配都用同一批召回件做回归测试</td></tr>
+        <tr><td>最后一件被重复分配</td><td>界定库存单元和分配约束</td><td>用条件更新或版本校验，核对并发提交后的余额和分配记录</td></tr>
+        <tr><td>发运通知漏发或重复到达</td><td>明确发运生效时点，区分一次发运与多次投递</td><td>本地消息表与发运记录同事务提交，失败重试，消费端按操作号去重</td></tr>
+        <tr><td>两边都显示可售 8 件，账仍有差异</td><td>明确实物账和业务账可比较的变动范围</td><td>同步窗口后按单核对发运与预占，分别验算两边余额，见<a href="part4.html#wms-invariants">终篇算例</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>如果仓库资料、库位基础信息和字典维护只有简单校验，常规 CRUD 就足够。库存冻结与分配、跨仓短收、发运撤单和不停业盘点涉及多方约束，值得优先建模。查询报表则可按读取需求设计。判断依据是规则之间的依赖、变更频率和协作成本。SKU 数量本身不足以决定是否引入 DDD。</p>
+
+  <h3 id="ddd-proposal">3. 建议怎样讲这四篇？</h3>
+  <ol>
+    <li><a href="part1.html#wms-challenges">上篇</a>讲清一笔订单经过哪些仓和系统，谁负责哪笔账。</li>
+    <li><a href="part2.html#pit-3">中篇</a>从少收的两桶机油和最后一件刹车片出发，分开说明规则分散、并发冲突、现场短少和消息故障。规则难改与账目出错可能同时发生，排查路径却不同。</li>
+    <li><a href="part3.html#summary-table">下篇</a>保留 DDD 实践。建议将对照表按“具体问题、改造前、改造后、起作用的机制”组织，分别说明聚合根、数据库并发控制、可靠投递与对账的贡献。</li>
+    <li><a href="part4.html#wms-invariants">终篇</a>用同一笔订单验证改造结果。即使 AI 写出了符合分层规范的代码，仍要检查库存余额、预占和发运记录。</li>
+  </ol>
+  <h4>中篇与下篇之间可以这样衔接</h4>
+  <blockquote><p>一条新的效期要求提出来，接单、分配和复核要一起改。即使这次都改对了，下次客户换个要求，我们还要再找一遍吗？这就是我们在库存分配里引入领域驱动设计的原因。接下来再看另一件事，两张单同时要最后一件货，数据库怎样保证只有一张单能分到？</p></blockquote>
+  <p>如果希望标题更偏业务，也可用《少收两桶机油，为什么系统没有安排补货？》。如果需要提前点出选型，可以用《汽配 WMS 的规则越来越复杂，哪些环节适合用 DDD？》。我倾向于现题，让中篇先解释问题，下篇再讨论选择。</p>
+
+  <h3 id="ddd-questions">4. 请 Gemini 独立复核</h3>
+  <ol>
+    <li>对照现稿与上一版，中篇标题、图 06 和口播结尾是否还会让读者误以为不用 DDD 就会出错？请引用具体句子。</li>
+    <li>最后一件刹车片的例子有哪些遗漏的前提？哪些约束适合写进模型，哪些还需要数据库事务或消息机制保障？</li>
+    <li>下篇对照表需要改列名、补充机制说明，还是保留现状即可？请用其中一行展示你认为最准确的写法。</li>
+    <li>哪些表述对产品经理、研发和第一次接触仓储的观众仍不够清晰？请区分必须纠正的事实问题和个人表达偏好。</li>
+  </ol>
+  <p class="sources"><a href="#ddd-review">回到本轮讨论</a> · <a href="index.html">四篇图文、口播与配图</a> · <a href="#gemini-review">前一轮 Gemini 意见</a></p>
+</section>
         </div>
       </article>
       <aside class="toc" aria-label="评审目录">
@@ -1068,6 +1133,8 @@ BATTERY_LOW</code></pre>
 <div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div>
 <a href="#gpt-response">十、ChatGPT 的回应</a>
 <div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div>
+<a href="#ddd-review">十一、DDD 的适用范围</a>
+<div class="subnav"><a href="#ddd-case">最后一件刹车片</a><a href="#ddd-scope">建模与工程保障</a><a href="#ddd-proposal">四篇调整建议</a><a href="#ddd-questions">请 Gemini 复核</a></div>
       </aside>
     </main>
     <footer class="footer">
@@ -1079,11 +1146,21 @@ BATTERY_LOW</code></pre>
   <script>
     document.getElementById('copy').addEventListener('click', copyForGemini);
     document.getElementById('copy-response').addEventListener('click', copyForGemini);
+    document.getElementById('copy-ddd').addEventListener('click', copyForGemini);
     async function copyForGemini(event) {
+      const ddd = event.currentTarget.id === 'copy-ddd';
       const followUp = event.currentTarget.id === 'copy-response';
       const links = Array.from(document.querySelectorAll('.scoreboard a'), a =>
         (a.getAttribute('aria-label') || a.textContent) + ' ' + a.href);
-      const message = followUp ? [
+      const message = ddd ? [
+        '请独立复审第十一节关于 DDD 适用范围的建议，区分已经调整的措辞和仍在讨论的架构论证。请先读本节和现稿，历史意见仅供对照。',
+        'https://youngting520.github.io/auto-wms/review.html#ddd-review',
+        '上版 https://github.com/youngting520/youngting520.github.io/tree/96d65d0ec5dae223ca3738217f541dd2c916156b/auto-wms',
+        '现版图 06 https://youngting520.github.io/auto-wms/assets/fig5-legacy-pain-points.svg',
+        ...Array.from(document.querySelectorAll('#ddd-questions + ol li'), (li, i) => (i + 1) + '. ' + li.textContent),
+        '请给出原文位置、理由和最小修改建议，列明未能读取的材料。只讨论，不改稿。',
+        ...links
+      ].join('\n') : followUp ? [
         '请阅读第十节 ChatGPT 对 Gemini 复审的回应，并对照第九节和下方 8 篇原稿，独立判断本轮 13 项优先级是否合理。',
         'https://youngting520.github.io/auto-wms/review.html#gpt-response',
         '请重点复核履约占用与支付的关系、十万次测试的证据边界、口播精简目标和五行库存算例。指出仍有分歧的地方及原文依据，并评价方案 A 与 B 的修改范围。请只给意见，不修改原稿。若有材料无法读取，请注明。',
@@ -1094,7 +1171,7 @@ BATTERY_LOW</code></pre>
         '请先核对下列四篇图文和对应口播稿。对第七节的 12 项建议逐条说明认同、部分认同或不认同的理由，标明原文位置，并区分事实错误、需补充的前提、可选设计和表达偏好。请指出评审本身可能的误判、遗漏、评分或优先级偏差，最后列出录制前最值得改的三处。无法读取的材料请明确标出。',
         ...links
       ].join('\n');
-      const notice = document.getElementById(followUp ? 'notice-response' : 'notice');
+      const notice = document.getElementById(ddd ? 'notice-ddd' : followUp ? 'notice-response' : 'notice');
       try {
         await navigator.clipboard.writeText(message);
         notice.textContent = '已复制，可粘贴到 Gemini';

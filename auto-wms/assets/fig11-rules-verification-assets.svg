@@ -35,8 +35,8 @@
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
   <rect x="56" y="46" width="216" height="34" rx="17" fill="#451A03" stroke="#FBBF24" stroke-width="1.2"/>
-  <text x="164" y="69" text-anchor="middle" fill="#FBBF24" font-size="16" font-weight="700" class="sans">终篇 · 验证与资产转移</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="37" font-weight="800" class="sans" letter-spacing="0.3">十万次操作验证方案 × 未来 7 大软件资产</text>
+  <text x="164" y="69" text-anchor="middle" fill="#FBBF24" font-size="16" font-weight="700" class="sans">终篇 · 验证与维护</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="37" font-weight="800" class="sans" letter-spacing="0.3">十万次操作验证示例与七类软件资产</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Top Panel: Rules -> AI 100k Automated Verification -->
   <rect x="56" y="174" width="968" height="394" rx="18" fill="#101B30" stroke="#38BDF8" stroke-width="2.2"/>
@@ -46,8 +46,8 @@
   <rect x="84" y="240" width="440" height="300" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
   <rect x="104" y="258" width="218" height="30" rx="8" fill="#059669"/>
   <text x="213" y="279" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">每步检查 WMS 库存规则</text>
-  <text x="104" y="320" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 任何情况下，可分配库存不能为负</text>
-  <text x="104" y="360" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 同一笔出库绝不能重复扣减库存</text>
+  <text x="104" y="320" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 可分配库存不得为负</text>
+  <text x="104" y="360" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 同一笔出库只能扣减一次</text>
   <text x="104" y="400" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 移库拆零后，同一 SKU 按基本单位守恒</text>
   <text x="104" y="440" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 已发运的货，撤单不能直接加回库存</text>
   <text x="104" y="480" fill="#E2E8F0" font-size="18" font-weight="600" class="sans">• 任何库存变动必须可追溯业务操作</text>
@@ -62,7 +62,7 @@
   <text x="723" y="279" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">AI 辅助设计 6 类测试</text>
 
   <rect x="600" y="306" width="182" height="44" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="691" y="334" text-anchor="middle" fill="#BAE6FD" font-size="17" font-weight="700" class="sans">高并发抢单测试</text>
+  <text x="691" y="334" text-anchor="middle" fill="#BAE6FD" font-size="17" font-weight="700" class="sans">并发分配测试</text>
   <rect x="794" y="306" width="182" height="44" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
   <text x="885" y="334" text-anchor="middle" fill="#BAE6FD" font-size="17" font-weight="700" class="sans">随机操作序列测试</text>
 
@@ -82,8 +82,8 @@
   <!-- Bottom Panel: Shift in Software Assets -->
   <rect x="56" y="594" width="968" height="398" rx="18" fill="#1E170A" stroke="#F59E0B" stroke-width="2.4"/>
   <rect x="84" y="618" width="236" height="32" rx="8" fill="#D97706"/>
-  <text x="202" y="640" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">长期资产重心发生转移</text>
-  <text x="338" y="642" fill="#FEF3C7" font-size="25" font-weight="800" class="sans">当 AI 可低成本重写代码，什么最具价值？</text>
+  <text x="202" y="640" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">长期维护的资料与工具</text>
+  <text x="338" y="642" fill="#FEF3C7" font-size="25" font-weight="800" class="sans">系统改造时，团队需要保留什么？</text>
 
   <!-- 7 Assets Grid (Row 1: 4 cards, Row 2: 3 cards) -->
   <rect x="84" y="672" width="214" height="96" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.6"/>
@@ -100,7 +100,7 @@
 
   <rect x="780" y="672" width="216" height="96" rx="12" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
   <text x="888" y="708" text-anchor="middle" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">④ 历史异常案例</text>
-  <text x="888" y="742" text-anchor="middle" fill="#CBD5E1" font-size="15" class="sans">防止踩过的坑重演</text>
+  <text x="888" y="742" text-anchor="middle" fill="#CBD5E1" font-size="15" class="sans">用已知故障做回归测试</text>
 
   <rect x="84" y="784" width="290" height="96" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
   <text x="229" y="820" text-anchor="middle" fill="#7DD3FC" font-size="20" font-weight="800" class="sans">⑤ 真实业务数据</text>
@@ -112,12 +112,12 @@
 
   <rect x="704" y="784" width="292" height="96" rx="12" fill="#0F172A" stroke="#10B981" stroke-width="1.8"/>
   <text x="850" y="820" text-anchor="middle" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">⑦ 自动化评测体系</text>
-  <text x="850" y="854" text-anchor="middle" fill="#CBD5E1" font-size="15" class="sans">持续守住每次 AI 改动的质量</text>
+  <text x="850" y="854" text-anchor="middle" fill="#CBD5E1" font-size="15" class="sans">持续验证代码改动</text>
 
   <!-- Contrast Strip -->
   <rect x="84" y="900" width="912" height="68" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.4"/>
-  <text x="540" y="929" text-anchor="middle" fill="#6EE7B7" font-size="17" font-weight="800" class="sans">✓ 拥有这 7 大资产：将来哪怕推倒重写整套 WMS，迁移风险也能大幅降低</text>
-  <text x="540" y="955" text-anchor="middle" fill="#FCA5A5" font-size="17" font-weight="700" class="sans">✕ 只剩几百万行缺乏规则说明的历史代码：AI 再强，重写仍伴随高风险</text>
+  <text x="540" y="929" text-anchor="middle" fill="#6EE7B7" font-size="17" font-weight="800" class="sans">✓ 有规则说明和验收用例，迁移时可以逐项核对新旧系统的行为</text>
+  <text x="540" y="955" text-anchor="middle" fill="#FCA5A5" font-size="17" font-weight="700" class="sans">✕ 只看历史代码，难以区分哪些行为是业务要求，哪些是遗留缺陷</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × AI 时代的领域驱动设计</text>

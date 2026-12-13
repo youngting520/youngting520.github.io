@@ -33,14 +33,14 @@
   <!-- Header -->
   <rect x="56" y="46" width="254" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
   <text x="183" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">上篇 · 五步主线 ④~⑤</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">库内管理与双轨出库发运闭环</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">库内管理与两种出库方式</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
 
   <!-- Top Section: Step 4 Internal Ops -->
   <rect x="56" y="176" width="968" height="356" rx="20" fill="#111C33" stroke="#38BDF8" stroke-width="2.2"/>
   <rect x="84" y="200" width="214" height="34" rx="8" fill="#0284C7"/>
   <text x="191" y="223" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">主线 ④ · 库内管理</text>
-  <text x="316" y="225" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">物动账动 · 边履约边守住账实相符</text>
+  <text x="316" y="225" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">实物移动时同步更新库存记录</text>
 
   <!-- 3 Internal Ops Cards -->
   <rect x="84" y="256" width="292" height="248" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="1.8"/>
@@ -48,7 +48,7 @@
   <text x="106" y="324" fill="#7DD3FC" font-size="15" font-weight="700" class="mono">Move &amp; Replenishment</text>
   <line x1="106" y1="340" x2="354" y2="340" stroke="#1E3A5F" stroke-width="1.4"/>
   <text x="106" y="374" fill="#E2E8F0" font-size="17" class="sans">• 存货区 → 零货快拣位</text>
-  <text x="106" y="404" fill="#E2E8F0" font-size="17" class="sans">• 低水位自动派发补货</text>
+  <text x="106" y="404" fill="#E2E8F0" font-size="17" class="sans">• 低于阈值生成补货任务</text>
   <text x="106" y="438" fill="#E2E8F0" font-size="17" class="sans">• 机油拆零，2 箱换算为 24 瓶</text>
   <text x="106" y="472" fill="#94A3B8" font-size="16" class="sans">按瓶折算，全仓总量不变</text>
 
@@ -57,9 +57,9 @@
   <text x="416" y="324" fill="#C7D2FE" font-size="15" font-weight="700" class="mono">Dynamic &amp; Static Count</text>
   <line x1="416" y1="340" x2="664" y2="340" stroke="#312E81" stroke-width="1.4"/>
   <text x="416" y="374" fill="#E2E8F0" font-size="17" class="sans">• 平时动盘：动碰 / ABC 循环</text>
-  <text x="416" y="408" fill="#E2E8F0" font-size="17" class="sans">• 多维拉单：库位/SKU/批次</text>
+  <text x="416" y="408" fill="#E2E8F0" font-size="17" class="sans">• 盘点范围：库位/SKU/批次</text>
   <text x="416" y="442" fill="#E2E8F0" font-size="17" class="sans">• 关键节点：年终/夜间静盘</text>
-  <text x="416" y="472" fill="#94A3B8" font-size="16" class="sans">盲盘防照抄 · 差异复盘调账</text>
+  <text x="416" y="472" fill="#94A3B8" font-size="16" class="sans">盲盘后复核差异，审批调账</text>
 
   <rect x="704" y="256" width="292" height="248" rx="16" fill="#271705" stroke="#F59E0B" stroke-width="1.8"/>
   <text x="726" y="294" fill="#FCD34D" font-size="21" font-weight="800" class="sans">③ 库存状态与冻结</text>
@@ -68,28 +68,28 @@
   <text x="726" y="374" fill="#E2E8F0" font-size="17" class="sans">• 质检异常/破损即时锁库</text>
   <text x="726" y="408" fill="#E2E8F0" font-size="17" class="sans">• 过期/亏电/召回自动禁售</text>
   <text x="726" y="442" fill="#E2E8F0" font-size="17" class="sans">• 补电或复检达标后解冻</text>
-  <text x="726" y="472" fill="#94A3B8" font-size="16" class="sans">阻断问题件流入履约端</text>
+  <text x="726" y="472" fill="#94A3B8" font-size="16" class="sans">冻结期间禁止分配</text>
 
   <!-- Connector Arrow -->
   <line x1="540" y1="532" x2="540" y2="578" stroke="#10B981" stroke-width="3.4" marker-end="url(#arrGreen)"/>
-  <text x="560" y="562" fill="#6EE7B7" font-size="17" font-weight="700" class="sans">账实就绪 · 进入出库发运</text>
+  <text x="560" y="562" fill="#6EE7B7" font-size="17" font-weight="700" class="sans">核对库存后安排出库</text>
 
   <!-- Bottom Section: Step 5 Outbound -->
   <rect x="56" y="584" width="968" height="410" rx="20" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
   <rect x="84" y="608" width="214" height="34" rx="8" fill="#059669"/>
   <text x="191" y="631" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">主线 ⑤ · 出库发运</text>
-  <text x="316" y="633" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">双轨调度 · 以在库 10 件、出库 2 件为例</text>
+  <text x="316" y="633" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">按波次或逐单拣货 · 在库 10 件，出库 2 件</text>
 
   <!-- Two Outbound Tracks -->
   <rect x="84" y="660" width="444" height="114" rx="14" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
-  <text x="108" y="694" fill="#38BDF8" font-size="20" font-weight="800" class="sans">轨道 A · 中心仓 / 区域仓大波次</text>
+  <text x="108" y="694" fill="#38BDF8" font-size="20" font-weight="800" class="sans">方式 A · 中心仓 / 区域仓按波次拣选</text>
   <text x="108" y="726" fill="#E2E8F0" font-size="17" class="sans">Wave Planning 波次规划 + 播种墙分拣</text>
-  <text x="108" y="754" fill="#94A3B8" font-size="16" class="sans">面向下级干线大批量补货，优先拼整体吞吐</text>
+  <text x="108" y="754" fill="#94A3B8" font-size="16" class="sans">合并下级仓补货需求，提高批量拣选效率</text>
 
   <rect x="552" y="660" width="444" height="114" rx="14" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
-  <text x="576" y="694" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">轨道 B · 前置仓“单单极速直通”</text>
-  <text x="576" y="726" fill="#E2E8F0" font-size="17" class="sans">修理厂急单免凑波次 · PDA 实时弹窗提示</text>
-  <text x="576" y="754" fill="#A7F3D0" font-size="16" class="sans">几分钟内完成拣选复核，直接交付末端骑手</text>
+  <text x="576" y="694" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">方式 B · 前置仓按急单逐单拣选</text>
+  <text x="576" y="726" fill="#E2E8F0" font-size="17" class="sans">急单无需等待波次，PDA 提示拣货</text>
+  <text x="576" y="754" fill="#A7F3D0" font-size="16" class="sans">完成拣选与复核后，交给骑手配送</text>
 
   <!-- Both tracks follow the same four inventory stages -->
   <path d="M 774 774 V 792 H 189 V 810" fill="none" stroke="#34D399" stroke-width="2.8" marker-end="url(#arrGreen)"/>

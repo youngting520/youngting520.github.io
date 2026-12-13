@@ -65,12 +65,12 @@
   <rect x="82" y="204" width="218" height="32" rx="8" fill="#0284C7"/>
   <text x="191" y="226" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">交易调度层 · 库存中心</text>
   <text x="82" y="276" fill="#F8FAFC" font-size="28" font-weight="800" class="sans">中台业务总库存</text>
-  <text x="82" y="310" fill="#7DD3FC" font-size="19" font-weight="700" class="sans">目标：高并发 · 毫秒级防超卖</text>
+  <text x="82" y="310" fill="#7DD3FC" font-size="19" font-weight="700" class="sans">按可售量控制订单预占</text>
   <line x1="82" y1="330" x2="454" y2="330" stroke="#1E3A5F" stroke-width="1.5"/>
   <text x="82" y="366" fill="#E2E8F0" font-size="19" class="sans">• 计算可承诺量（ATP），供 OMS 寻源</text>
   <text x="82" y="402" fill="#E2E8F0" font-size="19" class="sans">• 管理可售、订单预占与冻结</text>
   <text x="82" y="438" fill="#E2E8F0" font-size="19" class="sans">• 支撑 B2B / 门店 / 零售渠道分配</text>
-  <text x="82" y="478" fill="#94A3B8" font-size="17" class="sans">不关心货在货架第几排第几层</text>
+  <text x="82" y="478" fill="#94A3B8" font-size="17" class="sans">具体拣货库位由 WMS 确定</text>
 
   <!-- Middle Sync Bridge -->
   <line x1="484" y1="305" x2="594" y2="305" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrBlue)"/>
@@ -84,9 +84,9 @@
   <!-- Right: Physical WMS Inventory -->
   <rect x="600" y="180" width="424" height="330" rx="18" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
   <rect x="626" y="204" width="184" height="32" rx="8" fill="#059669"/>
-  <text x="718" y="226" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">物理唯一事实源</text>
+  <text x="718" y="226" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">仓内实物记录</text>
   <text x="626" y="276" fill="#F8FAFC" font-size="28" font-weight="800" class="sans">WMS 实物库存</text>
-  <text x="626" y="310" fill="#6EE7B7" font-size="19" font-weight="700" class="sans">目标：精细库位 · 精准账实相符</text>
+  <text x="626" y="310" fill="#6EE7B7" font-size="19" font-weight="700" class="sans">按库位记录实物数量与状态</text>
   <line x1="626" y1="330" x2="998" y2="330" stroke="#115E59" stroke-width="1.5"/>
   <text x="626" y="366" fill="#E2E8F0" font-size="19" class="sans">• 精确到库区、库位、批次与效期</text>
   <text x="626" y="402" fill="#E2E8F0" font-size="19" class="sans">• 区分良品与次品，按需追踪 SN</text>
