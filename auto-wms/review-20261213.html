@@ -39,6 +39,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#video-plan"><b>08</b>微信视频号录制方案　Gemini 建议</a>
 <a href="#video-review"><b>09</b>视频号方案复核　GPT 评审与六集建议</a>
 <a href="#video-final"><b>10</b>录制蓝图定案　Gemini 复核与试录建议</a>
+<a href="#storyboard-review"><b>11</b>六集分镜与配图评审　Gemini 逐镜核查</a>
 </nav>
 </header>
 <section id="one">
@@ -489,7 +490,116 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 
 <p class="note"><strong>执行起点：</strong>先拿第 4 集 <code>02:20–04:10</code>（简化代码卡 + A-01 第 7→8 版对照表）试录 90 秒，真机微信预览通过后，按此 6 集蓝图批量出分镜提词稿与成片。</p>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识。本次追加未改动四篇图文、口播稿和配图。</footer>
+<section id="storyboard-review">
+<div class="num">11　六集分镜与 125 张配图评审　/　Gemini 逐镜核查（基于提交 <code>b51a68c</code>）</div>
+<h2>整体工程化完成度极高，修正 10 项必改硬伤后可直接试录</h2>
+<div class="links">
+  <a href="storyboards/review.html">六集合并评审版 ↗</a>
+  <a href="storyboards/index.html">六集分镜目录 ↗</a>
+  <a href="storyboards/cuts.csv">切图表 CSV ↗</a>
+  <a href="#video-final">回看第 10 节录制蓝图</a>
+</div>
+
+<aside><strong>总体评价：</strong>
+<p>以汽车后市场 WMS 产品专家、DDD 架构师与短视频导演三重角色，完成了 6 集 91 个镜头与 125 张 <code>1080×1920</code> 竖屏原图的逐镜核查与像素级抽检。<strong>三大亮点非常扎实：</strong>① 全部 125 张图严格落在 <code>x: 5.6%–86.9%</code>、<code>y: 6.6%–74.3%</code> 区间，视频号右侧互动区（13.1%）与底部标题字幕区（25.7%）无一越界，手机可读性极佳；② 6 集语速稳定在 <code>236–244 字/分</code>，零“举升机”与“货权灵活拉单”残留；③ 第 6 集将“故意改错逻辑（按订单号去重）反测测试用例”可视化（<code>06-11</code>–<code>06-12</code>），专业度与观看体验兼得。</p>
+<p><strong>但存在 10 项明确的必须修改项（M1–M10）</strong>，集中在：模板按位置上色导致错误/未选卡片亮起“健康绿”、4 张图图标放反或回退为纸箱、3 处业务/技术逻辑不够严密，以及 3 段长达 87–147 秒的连续无真人断层。改完后即可进入 90 秒真机试录。</p></aside>
+
+<h3>一、必须修改清单（M1–M10）</h3>
+
+<h4>1. 视觉语义与配图硬伤（系统性模板问题 + 单图错误）</h4>
+<table class="verdict-table" aria-label="配图与样式必须修改项">
+<thead><tr><th>编号与涉及镜号 / 图号</th><th>分类</th><th>实测问题与修改方案</th></tr></thead>
+<tbody>
+<tr class="bad">
+  <td><strong>M1 · 全系列模板与错误状态图</strong><br><a href="storyboards/frames/02-10-03.png">02-10-03</a> / <a href="storyboards/frames/03-05-03.png">03-05-03</a> / <a href="storyboards/frames/03-07-02.png">03-07-02</a> / <a href="storyboards/frames/03-09-03.png">03-09-03</a> / <a href="storyboards/frames/04-09-02.png">04-09-02</a> / <a href="storyboards/frames/04-11-01.png">04-11-01</a> / <a href="storyboards/frames/05-04-02.png">05-04-02</a> / <a href="storyboards/frames/05-07-02.png">05-07-02</a> / <a href="storyboards/frames/06-05-01.png">06-05-01</a> / <a href="storyboards/frames/06-05-02.png">06-05-02</a> / <a href="storyboards/frames/06-10-02.png">06-10-02</a></td>
+  <td><span class="tag">必改 · 视觉语义</span></td>
+  <td><strong>像素扫描显示 125 张图暖色告警像素为 0。</strong>根因是模板 CSS 采用按 DOM 位置上色（<code>.rowbox:last-child</code> 与 <code>tr:last-child</code> 一律亮青绿 <code>#73f2d4</code>），导致语义反向：<br>① <code>02-10-03</code> 中被优先选中的“剩 8 个月”是暗蓝，未被选中的“剩 10 个月”反而亮起高亮绿；<br>② <code>03-05-03</code>（漏了召回检查）、<code>04-09-02</code>（并发覆盖错误）、<code>05-04-02</code>（进程中断）、<code>06-05-02</code>（超卖 <code>8 → 10</code>）、<code>06-10-02</code>（漏扣 <code>9−1=8</code>）全用平静健康绿渲染；<br>③ <code>04-11-01</code> 的 <code>已成功</code> 与 <code>更新 0 行</code> 同色，手机 5 秒内看不出成败反差。<br><strong>改法：</strong>引入语义样式类（<code>.is-ok</code> 青绿、<code>.is-warn</code> 琥珀黄 <code>#FBBF24</code>、<code>.is-danger</code> 珊瑚红 <code>#F87171</code>），仅选中/成功项亮绿，异常/冲突/拦截/漏扣/超卖给红或琥珀色。</td>
+</tr>
+<tr class="bad">
+  <td><strong>M2 · 4 张图图标放反或回退错误</strong><br><a href="storyboards/frames/02-15-02.png">02-15-02</a> / <a href="storyboards/frames/05-04-02.png">05-04-02</a> / <a href="storyboards/frames/05-06-03.png">05-06-03</a> / <a href="storyboards/frames/06-12-02.png">06-12-02</a></td>
+  <td><span class="tag">必改 · 图标硬伤</span></td>
+  <td>① <code>02-15-02</code>（召回件在哪儿拦）：卡片 2「封箱未交接 / 在发货口拦下」用了<strong>卡车图标</strong>，卡片 3「骑手已取走 / 联系配送方拦截」用了<strong>纸箱图标</strong>——明显放反，应互换。<br>② <code>05-04-02</code>（进程中断）、<code>05-06-03</code>（发出前停机）、<code>06-12-02</code>（仍然全过）：3 处故障/误报节点回退成了默认纸箱图标，而图标库已有警告三角 <code>⚠</code>（见 <code>02-05-02</code>、<code>03-09-03</code>、<code>06-12-01</code>），应替换为警告/报错图标并配告警色。</td>
+</tr>
+<tr class="bad">
+  <td><strong>M3 · 表格单元格文字挤边</strong><br><a href="storyboards/frames/04-11-01.png">04-11-01</a></td>
+  <td><span class="tag">必改 · 排版细节</span></td>
+  <td>全系列 125 张图中唯一出现挤边的表格单元格：第三列 <code>更新 0 行</code> 几乎贴到左右竖线。建议改为 <code>0 行(失败)</code> 或将该列字号从 <code>5.75cqw</code> 微调至 <code>5.1cqw</code>，并配红色高亮与左侧 <code>已成功</code> 形成明确对比。</td>
+</tr>
+</tbody>
+</table>
+
+<h4>2. 业务准确性、DDD 技术严谨性与图文一致性</h4>
+<table class="verdict-table" aria-label="业务与技术必须修改项">
+<thead><tr><th>编号与涉及镜号 / 图号</th><th>分类</th><th>实测问题与修改方案</th></tr></thead>
+<tbody>
+<tr class="bad">
+  <td><strong>M4 · 发运通知语义矛盾</strong><br><a href="storyboards/review.html#06-10">镜 06-10</a> / <a href="storyboards/frames/06-10-01.png">06-10-01</a></td>
+  <td><span class="tag">必改 · 技术严谨</span></td>
+  <td><code>06-10-01</code> 大标题和口播第一句写的是「<strong>同一笔发运通知收到了两次</strong>」，但下方卡片 2 是「分批发货：两次实发，分别入账」。<strong>分批发货不是同一笔通知收到两次，而是同一张订单发出了两笔不同的发运通知（操作号不同）。</strong><br><strong>改法：</strong>图片标题改为「<strong>收到两条发运通知，扣几次？</strong>」（或「同一张单来了两条发运通知」）；口播开头改为“你看图上这两种情况，库存中心都收到了两条发运通知：一种是同一笔通知重投了两次，只扣一次；另一种像刚才那张单，分两批发了货，就得分别入账。”</td>
+</tr>
+<tr class="bad">
+  <td><strong>M5 · 履约超时与临时预占边界未说清</strong><br><a href="storyboards/review.html#05-01">镜 05-01</a>（联动 <a href="storyboards/review.html#05-14">05-14</a>）</td>
+  <td><span class="tag">必改 · 业务准确</span></td>
+  <td><code>05-01</code> 导演备注仍写「预占到期，要释放吗？」，口播只说“到了超时时间”，容易让同行误以为在讲待支付临时锁单 TTL。直到结尾 <code>05-14</code> 才带过一句“正式履约的订单超时了，先告警、查单”。<br><strong>改法：</strong><code>05-01</code> 字幕备注改为「<strong>履约超时，能释放吗？</strong>」（与屏显对齐），并在 <code>05-01</code> 或 <code>05-14</code> 补半句区分：“待支付的临时预占超时可以自动放回，但已经进入仓库履约的订单，到了超时时间绝不能直接释放。”</td>
+</tr>
+<tr class="bad">
+  <td><strong>M6 · 聚合根状态漏掉汽配特有“电瓶亏电”</strong><br><a href="storyboards/review.html#04-07">镜 04-07</a> / <a href="storyboards/frames/04-07-02.png">04-07-02</a> / <a href="storyboards/frames/04-07-03.png">04-07-03</a></td>
+  <td><span class="tag">必改 · 领域一致</span></td>
+  <td>代码卡展示了 <code>assertHealthyAndNotRecalled();</code>，但口播只说“过期、召回的货不能分”，<code>04-07-02</code> 也只写“过期或召回就拦截”，漏掉了正文强调的汽配行业特色状态——蓄电池静置<strong>亏电（待补电养护）</strong>。<br><strong>改法：</strong>口播改为“<strong>过期、亏电、召回</strong>的货不能分”，<code>04-07-02</code> 底部结论同步改为「过期、亏电或召回就拦截」，与方法名里的 <code>Healthy</code> 严丝合缝。</td>
+</tr>
+<tr class="bad">
+  <td><strong>M7 · 口播与屏显量词不统一</strong><br><a href="storyboards/review.html#03-02">镜 03-02</a></td>
+  <td><span class="tag">必改 · 图文一致</span></td>
+  <td>前文为“这桶机油”，屏显写 <code>仓管 · 在库 1 桶 / 店员 · 可售 0 桶</code>，但口播收尾念成了“仓管说<strong>在库一件</strong>”。应统一为“仓管说<strong>在库一桶</strong>”。</td>
+</tr>
+</tbody>
+</table>
+
+<h4>3. 画面节奏、停留时长与真人出镜安排（导演核心问题）</h4>
+<table class="verdict-table" aria-label="画面节奏与真人出镜必须修改项">
+<thead><tr><th>编号与涉及镜号 / 图号</th><th>分类</th><th>实测数据与修改方案</th></tr></thead>
+<tbody>
+<tr class="bad">
+  <td><strong>M8 · 第 4 集连续 147 秒无真人出镜</strong><br><a href="storyboards/review.html#04-07">镜 04-07</a> → <a href="storyboards/review.html#04-12">镜 04-12</a>（<code>02:04–04:31</code>）</td>
+  <td><span class="tag">必改 · 节奏断层</span></td>
+  <td>连续 6 个镜头、15 张深色纯图解（占整集近 40% 时长），且全是全系列最硬核的代码 + 版本号 + 乐观锁冲突 + 回滚重试，视频号完播率风险极高。<br><strong>改法：</strong>拆出两处 6–8 秒真人呼吸口：① <code>04-08</code> 结束切入 <code>04-09</code> 前插真人近景抛并发悬念；② <code>04-12</code> 改为右上圆窗或先切 5 秒真人承接情绪再出重选 <code>B-02</code> 结果卡。另建议 <a href="storyboards/frames/04-07-03.png">04-07-03</a>（2 行代码 + 不等式，目前仅 <code>5s</code>）实录留足 <code>6–7s</code>。</td>
+</tr>
+<tr class="bad">
+  <td><strong>M9 · 第 2 集连续 111 秒无真人出镜</strong><br><a href="storyboards/review.html#02-04">镜 02-04</a> → <a href="storyboards/review.html#02-07">镜 02-07</a>（<code>00:59–02:50</code>）</td>
+  <td><span class="tag">必改 · 节奏断层</span></td>
+  <td>连续 4 镜、12 张纯图解（收货 LPN → 验货拒收 → 上架隔离 → 仓内补货）。建议在 <code>02-05</code> 与 <code>02-06</code> 之间插 5–8 秒真人过渡，或将 <code>02-06</code> 改为右上圆窗配合真人手势，把最长连续无真人段压到 60 秒以内。</td>
+</tr>
+<tr class="bad">
+  <td><strong>M10 · 第 6 集连续 87 秒无真人，且 3×3 表格仅停 4 秒</strong><br><a href="storyboards/review.html#06-02">镜 06-02</a> → <a href="storyboards/review.html#06-05">镜 06-05</a> / <a href="storyboards/frames/06-03-03.png">06-03-03</a></td>
+  <td><span class="tag">必改 · 认知负荷</span></td>
+  <td>① <code>06-03-02</code>（5s 表格）紧接 <code>06-03-03</code>（<strong>仅 4s</strong> 的 3×3 表格：总库存 10 / 预占 2 / 可售 8），手机观众来不及扫完即切图；② <code>06-02</code> 到 <code>06-05</code> 连续 10 张数字对比卡无真人反应。<br><strong>改法：</strong>合并 <code>06-03-01</code> 与 <code>06-03-02</code>，将 <code>06-03</code> 精简为 3 步并给 <code>06-03-03</code> 留足 <strong>6–7 秒</strong>；在 <code>06-04</code> 切 <code>06-05</code> 或揭晓“双 8”骗过测试时短切 3–5 秒真人反应镜。</td>
+</tr>
+</tbody>
+</table>
+
+<h3>二、可选优化清单（O1–O6）</h3>
+<ul>
+<li><strong>O1 · <code>04-14</code> / <code>04-15</code> 补齐 <code>bizFlowNo</code> 多库位拆行边界（DDD 防杠）</strong>：<code>04-15</code> 讲平调单首次失败回滚后换 <code>B-02</code> 沿用原操作号，单件场景完全正确；但若一单需拆 <code>A-01</code> 1 件 + <code>B-02</code> 1 件，共用一个订单级号会撞唯一约束。建议口播微调为“这笔<strong>单行分配请求</strong>的操作号”（或在 <code>04-15-03</code> 底部加注“单笔失败回滚，原操作号可复用”）。</li>
+<li><strong>O2 · <code>06-15</code>–<code>06-17</code> 结尾 82 秒纯真人无图，建议给 <code>06-15</code> 补 1 张退货验收卡</strong>：用一张极简卡片展示「实收 2 件 → 完好 1 件放行 / 沾油 1 件隔离 → 可售 +1」，让全系列结尾更有记忆点。</li>
+<li><strong>O3 · 补齐第 1 集下集钩子 &amp; 统一系列称呼</strong>：第 2–5 集结尾均有钩子，唯独 <a href="storyboards/review.html#01-15">01-15</a> 缺失，且 <a href="storyboards/review.html#01-14">01-14</a>（<code>四样送齐才算到</code>）与 <code>01-15</code>（<code>四样送齐才算兑现</code>）标题几乎重复（连同 <code>01-13</code> 连续 60 秒纯真人）。建议 <code>01-14</code> 改题为 <code>整单选仓看最晚那件</code>，<code>01-15</code> 结尾补一句引向第 2 集的钩子；另将 <code>04-16</code> 的“下一期”与 <code>03-13</code> 的“下一集”统一为“<strong>下一集</strong>”。</li>
+<li><strong>O4 · 照顾视频号单集推荐的“冷流量”观众</strong>：<code>04-02</code>、<code>05-04</code>、<code>06-03</code> 首次出现 <code>WMS</code> 时顺口带 4 字“仓库管理系统 WMS”（或字幕括注）；<code>04-07</code>、<code>05-12</code> 首提“货权”可带半句“自营还是寄售的货权”。</li>
+<li><strong>O5 · 对 5–6 张核心锚点图做轻度空间化微调，缓解 125 张竖排列表卡的模板同质化</strong>：如 <a href="storyboards/frames/01-04-03.png">01-04-03</a> 增加向下的仓网补货箭头，<a href="storyboards/frames/04-02-01.png">04-02-01</a>（除修正 <code>A-01 近</code> / <code>B-02 远</code> 反向高亮外）增加打包台到 A-01 / B-02 的简明距离示意。</li>
+<li><strong>O6 · 两处汽配行业措辞微调</strong>：<a href="storyboards/frames/02-10-03.png">02-10-03</a> 底部结论可括注 <code>FEFO</code> 增强同行专业感；<code>03-01</code>“师傅隔着柜台一指”偏零售店画面，可微调为“修理厂师傅来前置仓自提柜台取机油”。</li>
+</ul>
+
+<h3>三、最小返工优先级（建议 GPT 复核并执行）</h3>
+<ol>
+<li><strong>先修样式与 5 张硬伤图（最高 ROI）</strong>：给分镜渲染 CSS 增加 <code>.is-ok</code> / <code>.is-warn</code> / <code>.is-danger</code> 语义色（M1），同步修正 <code>02-15-02</code>、<code>05-04-02</code>、<code>05-06-03</code>、<code>06-12-02</code> 图标与 <code>04-11-01</code> 单元格边距（M2、M3）。</li>
+<li><strong>修 4 处口播与图文字面严谨性</strong>：<code>06-10</code> / <code>06-10-01</code>、<code>05-01</code>、<code>04-07</code> / <code>04-07-02</code>、<code>03-02</code>（M4–M7）。</li>
+<li><strong>打断 3 段超长无真人区间并拉长 <code>06-03-03</code></strong>：重点处理 <code>ep04</code>（147s）、<code>ep02</code>（111s）、<code>ep06</code>（87s + 4s 表格）（M8–M10）。</li>
+</ol>
+
+<div class="copy-bar">
+  <button type="button" id="copy-gpt-storyboard">复制本节给 GPT 复核</button>
+  <span id="notice-gpt-storyboard">复制后直接发给 GPT 复核 M1–M10 与 O1–O6</span>
+</div>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>3b9d5b5</code>，分镜与配图 <code>b51a68c</code>）。第 01–07 节为内容与代码审稿定稿过程，第 08–10 节为微信视频号 6 集录制方案共识，第 11 节为六集分镜与 125 张配图逐镜评审。本次追加未改动四篇图文、口播稿、分镜稿和配图。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
@@ -552,6 +662,30 @@ document.getElementById('copy-gemini-video').addEventListener('click', async () 
   try {
     await navigator.clipboard.writeText(message);
     notice.textContent = '已复制，可粘贴给 Gemini 复审';
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.rows = 6;
+    field.style.width = '100%';
+    field.readOnly = true;
+    notice.replaceChildren('请手动复制下方文字', field);
+    field.select();
+  }
+});
+document.getElementById('copy-gpt-storyboard').addEventListener('click', async () => {
+  const message = [
+    '请复核本页第 11 节「六集分镜与 125 张配图评审 / Gemini 逐镜核查」：',
+    'https://youngting520.github.io/auto-wms/review-20261213.html#storyboard-review',
+    '对应的分镜与配图页：https://youngting520.github.io/auto-wms/storyboards/review.html',
+    '请逐项确认 M1–M10（必须修改）和 O1–O6（可选优化）的采纳与取舍，尤其是：',
+    '1. M1–M3：是否在竖屏配图模板中引入 .is-ok / .is-warn / .is-danger 语义色替代按位置上色，并修复 02-15-02 图标互换、05-04-02/05-06-03/06-12-02 告警图标与 04-11-01 单元格边距？',
+    '2. M4–M7：是否认同 06-10/06-10-01 标题语义矛盾、05-01 履约超时与临时预占边界、04-07 补电瓶亏电、03-02 量词统一这 4 处修正？',
+    '3. M8–M10：如何最低成本打断 ep04(147s)、ep02(111s)、ep06(87s) 三段连续无真人区间，并将 06-03-03 表格停留从 4 秒拉长至 6–7 秒？'
+  ].join('\n');
+  const notice = document.getElementById('notice-gpt-storyboard');
+  try {
+    await navigator.clipboard.writeText(message);
+    notice.textContent = '已复制，可粘贴给 GPT 复核';
   } catch {
     const field = document.createElement('textarea');
     field.value = message;
