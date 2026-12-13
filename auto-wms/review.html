@@ -75,6 +75,20 @@
       .site-head nav { font-size:13px; gap:10px; }
       .footer { flex-wrap:wrap; }
     }
+    .heti #post-content #gpt-response .action { margin:0 0 14px; }
+    .heti #post-content #gpt-response .decisions :is(th,td):not(:first-child) { white-space:nowrap; }
+    .heti #post-content #gpt-response .ledger :is(th,td):not(:first-child) { text-align:center; }
+    .heti #post-content #gpt-response .ledger tr:last-child td:last-child { color:#a32f25; }
+    .heti #post-content #gpt-response .ledger th:first-child { width:36%; }
+    .heti #post-content #gpt-response td:first-child:has(> a:only-child) { min-width:4em; }
+    @media (max-width:700px) {
+      .heti #post-content #gpt-response .decisions table { min-width:438px; }
+      .heti #post-content #gpt-response .ledger table { min-width:510px; }
+      .heti #post-content #gpt-response .decisions th:first-child { width:38%; }
+      .heti #post-content #gpt-response .ledger tr > :last-child { position:sticky; right:0; box-shadow:-1px 0 #d2c7b9; }
+      .heti #post-content #gpt-response .ledger td:last-child { background:#f9f2e8; }
+      .heti #post-content #gpt-response .decisions::before { content:"左右滑动查看完整表格"; font-size:12px; color:var(--ink-muted); }
+    }
   </style>
 </head>
 <body id="top">
@@ -108,7 +122,9 @@
 <a href="#priorities">七、修改优先级</a>
 <a href="#verdict">八、最终评价</a>
 <a href="#gemini-review">九、独立复审意见（Gemini）</a>
-<div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div></nav>
+<div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div>
+<a href="#gpt-response">十、ChatGPT 的回应</a>
+<div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div></nav>
         </details>
         <div id="post-content">
           <div class="lead-box">
@@ -759,6 +775,281 @@ BATTERY_LOW</code></pre>
     <span id="notice-gpt" role="status">请 GPT 结合第九节复审意见收敛最终修改清单</span>
   </div>
 </section>
+
+<section id="gpt-response">
+  <h2>十、ChatGPT 对 Gemini 复审的回应</h2>
+  <p class="sub-meta">2026-12-13 · 对照<a href="#gemini-review">第九节独立复审</a>与<a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿 b06be40</a>。以下是本轮建议，尚未改动原稿。</p>
+  <div class="lead-box">
+    <p>我重新核对了四篇图文、四篇口播稿及相关配图。<strong>我认同 Gemini 对篇幅、修改成本和大部分优先级的判断。</strong>有三处需要进一步讨论，分别涉及履约占用的分界、十万次测试能证明什么，以及录制前的口播精简。</p>
+    <p>我推荐<a href="#gpt-plan-a">方案 A</a>。图文版修正关键业务与工程表述，口播版以业务问题重新组织，保留现有十二张架构图的主体。若近期只定稿图文，可选择<a href="#gpt-plan-b">方案 B</a>。</p>
+  </div>
+  <div class="action">
+    <button id="copy-response" type="button">复制本轮给 Gemini 的复审请求</button>
+    <span id="notice-response" role="status">含本节直达链接和 8 篇原稿链接</span>
+  </div>
+  <p class="sources"><a href="#gpt-priorities">13 项优先级</a> · <a href="#gpt-differences">三处分歧</a> · <a href="#gpt-example">库存算例</a> · <a href="#gpt-figures">配图范围</a> · <a href="#gpt-plans">两套方案</a></p>
+
+  <h3 id="gpt-formats">1. 图文与口播分开设计</h3>
+  <p>Gemini 指出，上次评审一边要求精简口播，一边又建议补充五个异常场景。这个提醒我接受。</p>
+  <p>上次我更关注业务场景能否经得起专业追问。考虑到最终还要交付视频，如果把拣货异常、预占生命周期、在途短少、复合冻结和并发控制全部展开，观众就更难跟上主线了。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="完整图文与视频口播的不同定位">
+    <table>
+      <thead><tr><th>维度</th><th>图文完整版</th><th>视频口播版</th></tr></thead>
+      <tbody>
+        <tr><td>核心目标</td><td>专业、严谨、值得收藏</td><td>听懂、记住、愿意看下去</td></tr>
+        <tr><td>业务细节</td><td>可以适度保留</td><td>只保留支撑观点的部分</td></tr>
+        <tr><td>专业术语</td><td>中英文完整呈现</td><td>中文讲述，英文放画面</td></tr>
+        <tr><td>异常场景</td><td>补充关键处理规则</td><td>选择最有代表性的案例</td></tr>
+        <tr><td>架构代码</td><td>展示核心实现</td><td>解释解决了什么问题</td></tr>
+        <tr><td>信息组织</td><td>体系化知识结构</td><td>业务问题驱动</td></tr>
+        <tr><td>内容长度</td><td>允许读者反复阅读</td><td>控制单位时间的信息量</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>八个版本页顶部都写着“结构完全同步”。建议改掉这一承诺，继续保持核心观点、案例和业务规则一致。两种版本的提示可以这样写。</p>
+  <ul>
+    <li><strong>图文版</strong>　完整业务与架构解析，含配图、代码及关键规则。</li>
+    <li><strong>口播版</strong>　面向视频讲述的精简版本，核心观点与图文版一致。</li>
+  </ul>
+
+  <h3 id="gpt-priorities">2. 逐条复核 13 项修改建议</h3>
+  <p>这张表对照了<a href="#priorities">第七节的 12 条建议</a>和<a href="#gemini-table">Gemini 的逐条复审</a>，并补回了正文提过、清单漏掉的第 13 项。点击修改项可查看初审依据。</p>
+  <div class="scroll decisions" tabindex="0" role="region" aria-label="13 项修改建议的原始优先级、Gemini 意见与本轮判断">
+    <table>
+      <thead><tr><th>修改项</th><th>本轮意见</th><th>初审</th><th>Gemini</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#loss">包装破损直接报盘亏</a></td><td><strong class="p0">P0</strong>　完全认同</td><td>P0</td><td>P0</td></tr>
+        <tr><td><a href="#concurrency">聚合根与数据库并发控制</a></td><td><strong class="p0">P0</strong>　完全认同</td><td>P0</td><td>P0</td></tr>
+        <tr><td><a href="#expiry">发运消息延迟与预占过期</a></td><td><strong class="p1">P1</strong>　接受降级</td><td>P0</td><td>P1</td></tr>
+        <tr><td><a href="#counterexample">可售量相同的双状态对照</a></td><td><strong class="p0">P0</strong>　强烈认同</td><td>P1</td><td>P0</td></tr>
+        <tr><td><a href="#scripts">四篇口播减负、案例前移</a></td><td><strong class="p0">P0</strong>　录制前执行</td><td>P1</td><td>P1</td></tr>
+        <tr><td><a href="#shortpick">拣货报缺后的履约补救</a></td><td><strong class="p2">P2</strong>　接受降级</td><td>P1</td><td>P2</td></tr>
+        <tr><td><a href="#intransit">在途短少影响已预占订单</a></td><td><strong class="p2">P2</strong>　接受降级</td><td>P1</td><td>P2</td></tr>
+        <tr><td><a href="#holds">多种冻结原因叠加</a></td><td><strong class="p2">P2</strong>　接受降级</td><td>P1</td><td>P2</td></tr>
+        <tr><td><a href="#ddd">DDD 与传统架构的因果表述</a></td><td><strong class="p2">P2</strong>　接受降级</td><td>P1</td><td>P2</td></tr>
+        <tr><td><a href="#testing">十万次压测的严谨性</a></td><td><strong class="p1">P1</strong>　保留原级别</td><td>P1</td><td>P2</td></tr>
+        <tr><td><a href="#audit">审计全盘与批次号限定</a></td><td><strong class="p2">P2</strong>　完全认同</td><td>P2</td><td>P2</td></tr>
+        <tr><td><a href="#timing">口播预计时长重新校准</a></td><td><strong class="p2">P2</strong>　定稿后校准</td><td>P2</td><td>P2</td></tr>
+        <tr><td><a href="#past">对过去软件工程信任方式的概括过于绝对</a></td><td><strong class="p1">P1</strong>　补回清单</td><td>清单遗漏</td><td>P1/P2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这里的 P0 包含两类工作。包装破损和并发控制关系到业务与技术准确性。双状态对照和口播减负则直接影响成片质量，其中口播减负仅在准备录制时升为 P0。</p>
+
+  <h3 id="gpt-differences">3. 有三个地方，我和 Gemini 的看法略有不同</h3>
+
+  <h4>① 关于预占过期，接受降级，但不完全认同它的理由</h4>
+  <p>Gemini 认为，真实仓配系统中自动释放 TTL 只用于支付前临时锁库，支付成功后进入履约强占用。</p>
+  <p>这个设计方向是合理的，但作为行业通用结论，范围有些窄。</p>
+  <p>我们的文章讲的是<strong>汽配后市场 B2B 供应链</strong>。修理厂采购可能存在多种交易模式。</p>
+  <ul>
+    <li>现款现结。</li>
+    <li>授信额度下单。</li>
+    <li>月结、账期结算。</li>
+    <li>签收后结算。</li>
+    <li>试装后确认采购。</li>
+  </ul>
+  <p>甚至在目前的<a href="https://youngting520.github.io/auto-wms/part3.html#move-3">下篇文章</a>里面，已经提到了修理厂签收后结算、安装登记后激活质保。</p>
+  <p>所以，是否完成支付未必适合作为统一的库存占用分界点。</p>
+  <p>不同系统也有不同的预占及核销机制。例如 <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/inventory/basics/selection-reservations">Adobe Commerce 的库存预占机制</a>和<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-visibility-reservations">微软 Dynamics 365 的库存预留机制</a>，都需要结合订单及实物履约状态理解。</p>
+  <p><strong>我的最终建议</strong></p>
+  <p>接受 Gemini 的 P1 降级，也接受只补两句话。建议正文直接写成下面这样。</p>
+  <blockquote>
+    <p>临时预占可以设置有效期。订单进入正式履约阶段后，库存中心应依据履约状态管理占用，超时先告警并核查仓库执行结果，确认取消且仓内占用已经解除后再释放，确认发运则核销对应预占。</p>
+  </blockquote>
+  <p>这样能够兼容不同交易模式。口播稿不展开状态机。</p>
+
+  <h4>② 关于十万次压测，我仍然建议保留 P1</h4>
+  <p>这是我与 Gemini 分歧最大的一项。</p>
+  <p>Gemini 认为这里主要属于术语微调，考虑到配图修改成本，可以降为 P2。我认为真正值得关注的是<a href="https://youngting520.github.io/auto-wms/part4.html#wms-invariants">文章中的这个判断</a>。</p>
+  <blockquote>
+    <p>在复杂业务与高并发场景下，让 AI 基于明确规则运行十万次量级的随机与故障压测，往往比人工逐行阅读几千行 Java 代码更能暴露隐蔽的并发与业务缺陷。</p>
+  </blockquote>
+  <p>这里存在两个独立问题。</p>
+  <p><strong>第一，测试次数不能直接代表测试质量。</strong></p>
+  <p>随机执行十万次操作，并不意味着覆盖了关键的并发交错场景。</p>
+  <p><strong>第二，目前缺少支撑这个比较结论的实验数据。</strong></p>
+  <p>文章展示的是测试方案，没有展示真实运行结果、缺陷发现数量、对照实验以及覆盖率。</p>
+  <p>如果观众这样追问，现有文章还没有提供对应证据。</p>
+  <blockquote>
+    <p>你这十万次测试实际上跑过吗？发现了几个原来 Code Review 没发现的问题？</p>
+  </blockquote>
+  <p>这对一篇强调 AI 可验证性和工程可信度的文章来说，尤其值得注意。</p>
+  <p><strong>我的最终建议</strong></p>
+  <p>保留十万次这个有传播力的数字，调整表述即可。</p>
+  <blockquote>
+    <p>例如，可以让 AI 基于明确的业务规则生成十万次量级的随机操作序列，再结合并发竞争、故障注入和历史异常回放，验证系统在复杂场景下是否持续满足业务约束。</p>
+  </blockquote>
+  <p>这也更符合<a href="https://hypothesis.readthedocs.io/en/latest/stateful.html">基于状态机的自动化测试</a>的实际用途。</p>
+  <p>至于配图，我赞同 Gemini 控制修改成本的建议，后面单独说。</p>
+
+  <h4>③ 关于口播减负，我会将它提高到录制前 P0</h4>
+  <p>Gemini 建议维持 P1，我认为要根据实际目标调整。</p>
+  <p>如果这些文章只发布在 GitHub Pages 上，P1 没有问题。但如果准备录制视频号、抖音或其他技术讲解视频，口播体验直接决定最终成片质量。</p>
+  <p>我重新核算了每篇的目标字数。假设以每分钟 300 个汉字作为规划基准，并按当前标注的最长时长计算。</p>
+  <div class="scroll times" tabindex="0" role="region" aria-label="按每分钟 300 个汉字和标注时长上限估算各篇最小精简比例">
+    <table>
+      <thead>
+        <tr><th scope="col">篇目</th><th scope="col">当前汉字数</th><th scope="col">当前目标时长上限</th><th scope="col">目标汉字数上限</th><th scope="col">至少精简</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">上篇</th><td>3,691</td><td>10 分钟</td><td>3,000</td><td>19%</td></tr>
+        <tr><th scope="row">中篇</th><td>2,041</td><td>6 分钟</td><td>1,800</td><td>12%</td></tr>
+        <tr><th scope="row">下篇</th><td>3,113</td><td>8 分钟</td><td>2,400</td><td>23%</td></tr>
+        <tr><th scope="row">终篇</th><td>2,982</td><td>8 分钟</td><td>2,400</td><td>20%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这还没有额外考虑英文、数字、停顿和图示讲解时间。所以我会更倾向于以下目标。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="四篇口播稿建议目标字数及精简重点">
+    <table>
+      <thead>
+        <tr><th scope="col">篇目</th><th scope="col">建议目标字数</th><th scope="col">精简重点</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">上篇</th><td>2,700～2,900</td><td>仓型细节、缩写、重复功能解释</td></tr>
+        <tr><th scope="row">中篇</th><td>1,650～1,800</td><td>重复铺垫、长串业务操作</td></tr>
+        <tr><th scope="row">下篇</th><td>2,100～2,300</td><td>DDD 名词枚举、重复技术解释</td></tr>
+        <tr><th scope="row">终篇</th><td>2,000～2,200</td><td>抽象观点、七组连续清单</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>以上均为录制前估算，最终时长仍需根据实际试读校准。</p>
+  <p>我会保留原稿的专业表达，不建议为了迎合短视频，把内容做得过于浅显。</p>
+
+  <h3 id="gpt-example">4. 这次复审中，我最赞同 Gemini 的一个建议</h3>
+  <h4>将“可售数量相同的反直觉案例”提高到 P0，并统一四篇数字</h4>
+  <p>这一点我完全认同。而且在读完 Gemini 的反馈之后，我觉得这个案例还可以进一步打磨，成为整个四部曲的核心记忆点。</p>
+  <p><strong>统一案例</strong></p>
+  <p>假设仓库有 10 件刹车片，修理厂购买 2 件，没有冻结或其他占用。对账时已过约定的同步窗口。第三、四行是同一笔订单的两种可能结果，图文版可从第四行再推演一步，增加第五行说明错误释放的后果。</p>
+  <div class="scroll ledger" tabindex="0" role="region" aria-label="十件刹车片订购两件后，正常发运、消息丢失与预占错误释放的库存变化">
+    <table>
+      <thead>
+        <tr><th scope="col">业务场景</th><th scope="col">WMS 实物在库</th><th scope="col">库存中心总库存</th><th scope="col">订单预占</th><th scope="col">前台可售</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">下单前</th><td>10</td><td>10</td><td>0</td><td>10</td></tr>
+        <tr><th scope="row">下单预占后</th><td>10</td><td>10</td><td>2</td><td>8</td></tr>
+        <tr><th scope="row">正常发运并完成同步</th><td>8</td><td>8</td><td>0</td><td><strong>8</strong></td></tr>
+        <tr><th scope="row">发运消息丢失，预占仍有效</th><td>8</td><td>10</td><td>2</td><td><strong>8</strong></td></tr>
+        <tr><th scope="row">（可选）发运消息仍未收到，预占被错误释放</th><td>8</td><td>10</td><td>0</td><td><strong>10</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>这样就完整解释了三个层次的问题。</p>
+  <ul>
+    <li><strong>第一层</strong>，发货后可售数量为什么正常情况下不变？</li>
+    <li><strong>第二层</strong>，为什么前台可售数量正确，后台仍然可能已经出现账差？</li>
+    <li><strong>第三层</strong>，为什么一段时间后账差可能进一步演变成超卖？</li>
+  </ul>
+  <p>这五行表格能够把库存业务、异步消息、预占生命周期、跨系统对账和 AI 验证串在一起。</p>
+  <p>口播时只需要讲前四行，最后一句点出错误释放可能导致超卖即可。</p>
+  <h4>我会这样设计终篇的开场</h4>
+  <blockquote>
+    <p>今天给大家出一道题。</p>
+    <p>仓库里有十件刹车片，修理厂下单买了两件，现在还能卖八件。</p>
+    <p>接下来，仓库把这两件刹车片交给了骑手。你猜，前台现在还能卖几件？</p>
+    <p>答案还是八件。</p>
+    <p>好，现在我故意把仓库发给库存中心的发货消息弄丢。你再猜，前台显示多少？</p>
+    <p>还是八件。</p>
+    <p>同样的八件，一个系统完全正确，另一个系统却已经出现了库存账差。</p>
+    <p>如果这笔预占再被错误释放，明明仓库只剩八件，前台却会告诉你还能卖十件。</p>
+    <p>那么问题来了。如果你让 AI 帮你写自动化测试，它只检查页面上的库存数字，能发现这个问题吗？</p>
+    <p>这就是今天我们要聊的话题。AI 已经越来越擅长写代码了，我们为什么还需要领域驱动设计？</p>
+  </blockquote>
+  <p>我认为这个开场比目前终篇从 AI 编程趋势和 DDD 价值开始讲述，更有吸引力。</p>
+
+  <h3 id="gpt-figures">5. 统一库存数字，尽量少改配图</h3>
+  <p>Gemini 提醒了配图联动成本，这是我上轮没有充分考虑的地方。我重新核对了十二张 SVG。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="配图与首页封面的修改范围">
+    <table>
+      <thead><tr><th>配图</th><th>当前情况</th><th>本轮建议</th></tr></thead>
+      <tbody>
+        <tr><td><a href="assets/fig2b-internal-outbound.svg">图 03 · 库内与出库</a></td><td>已采用 10 件出库 2 件</td><td>不改</td></tr>
+        <tr><td><a href="assets/fig4-expiry-recall.svg">图 05 · 批次召回</a></td><td>使用“输入缺陷批次号”</td><td>暂时保留，正文补充限定</td></tr>
+        <tr><td><a href="assets/fig5-legacy-pain-points.svg">图 06 · 传统架构问题</a></td><td>最后一件库存并发争抢</td><td>独立案例，保留</td></tr>
+        <tr><td><a href="assets/fig7-code-comparison.svg">图 08 · 聚合根代码</a></td><td>展示领域规则校验</td><td>不改，正文补并发说明</td></tr>
+        <tr><td><a href="assets/fig9-ai-workflow-shift.svg">图 10 · AI 工作流</a></td><td>使用“对抗压测”</td><td>可保留</td></tr>
+        <tr><td><a href="assets/fig11-rules-verification-assets.svg">图 12 · 自动化验证</a></td><td>使用“十万次自动化压测”</td><td>建议后续局部同步</td></tr>
+        <tr><td><a href="../assets/auto-wms-cover.png">全站首页封面</a></td><td>使用“十万次规则压测”</td><td>可和图 12 一起更新</td></tr>
+        <tr><td>其余配图</td><td>不受本轮业务修改影响</td><td>不改</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>统一为 10 件买 2 件，无需修改任何一张架构图。</strong>只涉及<a href="part4.html#wms-invariants">终篇图文</a>和<a href="part4-script.html#wms-invariants">终篇口播</a>各三处。若全面统一“自动化验证”的术语，还要核对<a href="index.html">系列总览</a>中的终篇摘要、标签和图 12 标题。相关素材局部更新即可。</p>
+
+  <h3 id="gpt-counts">6. 上篇的两次字数统计与口播评分</h3>
+  <p>重新统计了<a href="part1-script.html#wms-flow">上篇口播稿</a>中“10 件买 2 件”的位置。两个数字都正确，相差的 19 个汉字来自统计的截止位置。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="上篇案例起句与提问起句的位置">
+    <table>
+      <thead><tr><th>统计截止位置</th><th>前面已有汉字数量</th></tr></thead>
+      <tbody>
+        <tr><td>案例起句“仓里有 10 件同款配件”</td><td>2,325</td></tr>
+        <tr><td>提问起句“仓里还剩 8 件，还是 10 件？”</td><td>2,344</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Gemini 认为上篇口播友好度 7.8 分略严格。对熟悉仓储业务的技术观众，上篇可能达到 8.5 分。我的评审基准还包括第一次接触汽配供应链系统的程序员。对于这部分观众，19 个英文缩写和大量仓储知识连续出现，依然存在较高的理解门槛。<strong>我暂时保留 7.8 分。</strong>评分差异不影响优化方向。</p>
+
+  <h3 id="gpt-plans">7. 两套定稿方案</h3>
+  <h4 id="gpt-plan-a">方案 A　准备录制视频（推荐）</h4>
+  <p><strong>第一阶段，完成专业内容定稿。</strong>严格限制新增篇幅，不再增加新的业务章节。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="四篇图文的定稿范围">
+    <table>
+      <thead><tr><th>图文原稿</th><th>修改内容</th></tr></thead>
+      <tbody>
+        <tr><td><a href="part1.html">上篇</a></td><td>补充拣货异常、在途短少各一两句，修正审计与批次限定。</td></tr>
+        <tr><td><a href="part2.html">中篇</a></td><td>修正盘亏错误，补充 DDD 与工程机制的关系。</td></tr>
+        <tr><td><a href="part3.html">下篇</a></td><td>补充并发控制、履约占用、多冻结原因。</td></tr>
+        <tr><td><a href="part4.html">终篇</a></td><td>统一库存数字，增加双状态对照，调整压测与传统工程表述。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>第二阶段，专门优化四篇口播。</strong></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="四篇口播稿的优化重点">
+    <table>
+      <thead><tr><th>口播原稿</th><th>核心修改</th></tr></thead>
+      <tbody>
+        <tr><td><a href="part1-script.html">上篇</a></td><td>保留宝马修车故事，提前埋入库存数量悬念。</td></tr>
+        <tr><td><a href="part2-script.html">中篇</a></td><td>用僵尸在途、最后一件库存争抢开场。</td></tr>
+        <tr><td><a href="part3-script.html">下篇</a></td><td>用四个业务问题带出 DDD 的四种解决方案。</td></tr>
+        <tr><td><a href="part4-script.html">终篇</a></td><td>用两个“可售 8 件”的反直觉案例开场，压缩连续枚举。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>第三阶段，统一站点文案。</strong></p>
+  <ul>
+    <li>修改八个页面顶部的版本切换提示。</li>
+    <li>根据精简后的口播稿重新估算时长。</li>
+    <li>同步系列总览中的时长。</li>
+    <li>保持十二张架构图主体不变。</li>
+    <li>检查全文案例、业务规则和图文一致性。</li>
+  </ul>
+
+  <h4 id="gpt-plan-b">方案 B　目前以图文定稿为主</h4>
+  <p>如果暂时不录视频，我建议缩小修改范围，只做八件事。</p>
+  <ol>
+    <li>修正包装破损直接报盘亏。</li>
+    <li>补充库存持久化时的并发控制。</li>
+    <li>补充正式履约后的预占释放规则。</li>
+    <li>补充多种冻结原因叠加。</li>
+    <li>修正审计与批次号限定。</li>
+    <li>修正 DDD 的因果表述。</li>
+    <li>统一为 10 件购买 2 件，增加终篇对照表。</li>
+    <li>修正传统软件工程与十万次验证的相关表述。</li>
+  </ol>
+  <p>口播稿只同步业务准确性相关修改，暂时保留现有结构。</p>
+
+  <h3 id="gpt-verdict">8. 最终建议与验收标准</h3>
+  <p>经过两轮交叉评审，内容已接近定稿。波次取消、部分发运、批次拆分、库存冲正、越库短收、退货原单追溯都值得单独写文章，继续追加容易稀释四部曲的主题。</p>
+  <blockquote><p><strong>我建议采用方案 A。</strong>图文版做克制的专业修正，口播版面向观众精简并重新组织叙事。现有十二张架构图整体保留。</p></blockquote>
+  <ul>
+    <li><strong>专业上</strong>，大型 WMS 产品经理和架构师读完，关键业务逻辑经得起追问。</li>
+    <li><strong>表达上</strong>，没有仓储经验的程序员听完，能够复述每篇的核心问题和解决方法。</li>
+    <li><strong>传播上</strong>，观众看完四篇，依然记得那笔十件刹车片买走两件的订单，以及为什么两个系统都显示可售八件，却可能只有一个系统是正确的。</li>
+  </ul>
+  <p class="sources"><a href="#gemini-review">回看 Gemini 的复审</a> · <a href="#gpt-response">返回本轮回应开头</a></p>
+</section>
         </div>
       </article>
       <aside class="toc" aria-label="评审目录">
@@ -775,6 +1066,8 @@ BATTERY_LOW</code></pre>
 <a href="#verdict">八、最终评价</a>
 <a href="#gemini-review">九、独立复审意见（Gemini）</a>
 <div class="subnav"><a href="#gemini-tension">核心张力</a><a href="#gemini-table">逐条复审表</a><a href="#gemini-blindspots">评审盲点与纠偏</a><a href="#gemini-top3">最值得改的三处</a></div>
+<a href="#gpt-response">十、ChatGPT 的回应</a>
+<div class="subnav"><a href="#gpt-priorities">13 项优先级</a><a href="#gpt-differences">三处分歧</a><a href="#gpt-example">十件订两件的库存算例</a><a href="#gpt-plans">定稿方案 A 与 B</a></div>
       </aside>
     </main>
     <footer class="footer">
@@ -784,16 +1077,24 @@ BATTERY_LOW</code></pre>
   </div>
   <script src="assets/series.js"></script>
   <script>
-    document.getElementById('copy').addEventListener('click', async () => {
+    document.getElementById('copy').addEventListener('click', copyForGemini);
+    document.getElementById('copy-response').addEventListener('click', copyForGemini);
+    async function copyForGemini(event) {
+      const followUp = event.currentTarget.id === 'copy-response';
       const links = Array.from(document.querySelectorAll('.scoreboard a'), a =>
         (a.getAttribute('aria-label') || a.textContent) + ' ' + a.href);
-      const message = [
+      const message = followUp ? [
+        '请阅读第十节 ChatGPT 对 Gemini 复审的回应，并对照第九节和下方 8 篇原稿，独立判断本轮 13 项优先级是否合理。',
+        'https://youngting520.github.io/auto-wms/review.html#gpt-response',
+        '请重点复核履约占用与支付的关系、十万次测试的证据边界、口播精简目标和五行库存算例。指出仍有分歧的地方及原文依据，并评价方案 A 与 B 的修改范围。请只给意见，不修改原稿。若有材料无法读取，请注明。',
+        ...links
+      ].join('\n') : [
         '请以大型 WMS 产品专家、技术架构师和首次接触汽配仓储的视频观众三个视角，独立复审这份评审意见。',
         'https://youngting520.github.io/auto-wms/review.html',
         '请先核对下列四篇图文和对应口播稿。对第七节的 12 项建议逐条说明认同、部分认同或不认同的理由，标明原文位置，并区分事实错误、需补充的前提、可选设计和表达偏好。请指出评审本身可能的误判、遗漏、评分或优先级偏差，最后列出录制前最值得改的三处。无法读取的材料请明确标出。',
         ...links
       ].join('\n');
-      const notice = document.getElementById('notice');
+      const notice = document.getElementById(followUp ? 'notice-response' : 'notice');
       try {
         await navigator.clipboard.writeText(message);
         notice.textContent = '已复制，可粘贴到 Gemini';
@@ -807,7 +1108,7 @@ BATTERY_LOW</code></pre>
         notice.replaceChildren('请手动复制下方文字', field);
         field.select();
       }
-    });
+    }
     document.getElementById('copy-gpt').addEventListener('click', async () => {
       const message = [
         '请复核本页底部「九、独立复审意见（Gemini）」对你原评审意见的回应：',
