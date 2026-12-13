@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5ebe2">
+  <title>汽配 WMS 四部曲评审｜图文质量与口播体验 · youngting520</title>
+  <meta name="description" content="从 WMS 产品、系统架构和观众体验三个角度，复核汽配后市场 WMS 四篇文章、四篇口播稿和 12 张配图。含原稿链接、库存案例、口播时长估算和 12 条修改建议。">
+  <link rel="stylesheet" href="../assets/retypeset.css">
+  <link rel="stylesheet" href="../assets/preview.css">
+  <link rel="stylesheet" href="assets/series.css">
+  <style>
+    .site-head nav { flex-wrap:wrap; justify-content:flex-end; }
+    .kicker { font:600 14px/1.6 var(--reading-sans); color:var(--green); letter-spacing:.1em; margin-bottom:10px; }
+    .heti .post-title { font-size:clamp(30px,3.35vw,43px); line-height:1.35; }
+    .meta a { white-space:nowrap; text-decoration:underline; text-underline-offset:3px; }
+    .action { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-top:15px; font-size:14px; color:var(--ink-muted); }
+    .action button { cursor:pointer; padding:9px 15px; font:600 14px/1.4 var(--reading-sans); color:white; background:var(--green); border-radius:7px; }
+    .action button:hover { background:#25463c; }
+    .heti #post-content .lead-box p:last-child { margin-bottom:0; }
+    .heti #post-content .sources { gap:.2em .6em; align-items:baseline; color:var(--ink-muted); margin-bottom:1.1em; }
+    .heti #post-content :is(section,h4,[id]) { scroll-margin-top:22px; }
+    .heti #post-content h2 { padding-top:24px; margin:34px 0 16px; border-top:1px solid var(--line); }
+    .heti #post-content #scores { padding-top:0; margin-top:24px; border:0; }
+    .heti #post-content h3 { font-size:clamp(20px,2vw,24px); color:var(--green); margin:30px 0 6px; }
+    .heti #post-content h2 + section h3 { margin-top:10px; }
+    .heti #post-content h4 { font:650 1.07em/1.6 var(--reading-sans); margin:1.3em 0 .55em; }
+    .heti #post-content blockquote { color:#314b41; padding:12px 18px; background:#fff9f2aa; border-color:#648878; }
+    .heti #post-content pre { padding:16px; background-color:#18332c !important; color:#f5f3e9; margin:12px 0 18px; border-radius:8px; white-space:pre; overflow:auto; font:14px/1.7 ui-monospace,monospace; }
+    .heti #post-content pre code { font:inherit; color:inherit; }
+    .scroll { overflow-x:auto; margin:14px 0 20px; }
+    .heti #post-content .scroll table { table-layout:auto; margin:0; background:#fffaf388; font-variant-numeric:tabular-nums; }
+    .heti #post-content :is(th,td) { font-size:15px; padding:10px; text-align:left; }
+    .heti #post-content th { color:white; background:var(--green); border-color:#547367; }
+    .heti #post-content tfoot td { font-weight:650; background:#e6ede2; }
+    .heti #post-content .scoreboard :is(th,td):nth-child(n+2):nth-child(-n+5),
+    .heti #post-content .times :is(th,td):not(:first-child) { text-align:center; }
+    .heti #post-content :is(.scoreboard,.times) th,
+    .heti #post-content .scoreboard td:first-child,
+    .heti #post-content #part3 th:first-child,
+    .heti #post-content .story-table td:first-child { white-space:nowrap; }
+    .heti #post-content .scoreboard :is(td,th) { padding:9px 7px; }
+    .heti #post-content .scroll th[scope="row"] { background:#e9e7dc; border-color:#d2c7b9; color:#314b41; }
+    .heti #post-content #part4 .scroll:has(th:nth-child(5)) td { text-align:center; }
+    .heti #post-content .p0 { color:#a32f25; }
+    .heti #post-content .p1 { color:#954608; }
+    .heti #post-content .p2 { color:var(--green); }
+    .heti #post-content .priority td:first-child { font-weight:700; }
+    .heti #post-content .priority :is(td,th):not(:nth-child(2)) { white-space:nowrap; text-align:center; }
+    .toc { max-height:calc(100vh - 52px); overflow:auto; }
+    .subnav { padding-left:10px; margin:1px 0 6px 6px; border-left:1px solid var(--line); }
+    .subnav a { color:var(--ink-muted); font-size:13px; }
+    .parts { display:flex; flex-wrap:wrap; gap:12px; }
+    @media (max-width:700px) {
+      .heti #post-content :is(td,th) { font-size:14px; padding:8px 7px; }
+      .heti .post-title { font-size:clamp(25px,7.6vw,30px); }
+      .heti #post-content pre { font-size:13px; padding:10px; }
+      .heti #post-content .scoreboard table { min-width:650px; }
+      .heti #post-content .times table { min-width:530px; }
+      .heti #post-content #part4 .scroll:has(th:nth-child(5)) table { min-width:505px; }
+      .heti #post-content .lead-box { font-size:16px; padding:15px; }
+      .heti #post-content .scroll:has(th:nth-child(5))::before { content:"左右滑动查看完整表格"; display:block; font-size:12px; color:var(--ink-muted); margin-bottom:5px; }
+      .brand { font-size:21px; }
+      .site-head nav { font-size:13px; gap:10px; }
+      .footer { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="read-progress" id="readProgress"></div>
+  <div class="shell">
+    <header class="site-head">
+      <a href="https://youngting520.github.io/index.html" class="brand">youngting520</a>
+      <nav aria-label="网站导航"><a href="https://youngting520.github.io/auto-wms/index.html">系列总览</a><a href="#priorities">修改清单</a></nav>
+    </header>
+    <main class="content-grid">
+      <article class="heti">
+        <header>
+          <div class="kicker">汽配后市场 WMS　/　系列评审</div>
+          <h1 class="post-title">汽配 WMS 四部曲评审<br>图文质量与口播体验</h1>
+          <div class="meta">ChatGPT 评审意见 · 2026-12-13 · <a href="https://github.com/youngting520/youngting520.github.io/tree/b06be4080a60ec4db88ebe55df88777cb30962ab/auto-wms">原稿版本 b06be40</a></div>
+          <div class="action">
+            <button id="copy" type="button">复制给 Gemini 的复审请求</button>
+            <span id="notice" role="status">含本页及 8 篇原稿链接</span>
+          </div>
+        </header>
+        <details class="compact">
+          <summary>评审目录</summary>
+          <nav aria-label="评审目录"><a href="#scores">一、整体质量评分</a>
+<a href="#articles">二、逐篇专业评审</a>
+<div class="subnav"><a href="#part1">上篇 · 业务全景</a><a href="#part2">中篇 · 架构隐患</a><a href="#part3">下篇 · DDD 重构</a><a href="#part4">终篇 · AI 与验证</a></div>
+<a href="#timing">三、口播时长与听感</a>
+<a href="#scripts">四、逐篇口播建议</a>
+<div class="subnav parts"><a href="#script1">上篇</a><a href="#script2">中篇</a><a href="#script3">下篇</a><a href="#script4">终篇</a></div>
+<a href="#diagrams">五、架构图的展示</a>
+<a href="#story">六、贯穿四篇的案例</a>
+<a href="#priorities">七、修改优先级</a>
+<a href="#verdict">八、最终评价</a></nav>
+        </details>
+        <div id="post-content">
+          <div class="lead-box">
+            <p><strong>图文版已经具备较高的专业分享价值，口播版还有明显的提升空间。</strong>尤其是后两篇，内容的专业程度超过了目前的表达效率。</p>
+            <p>本页汇总对<a href="https://youngting520.github.io/auto-wms/index.html">四篇图文、四篇口播稿和 12 张架构图</a>的评审。下文的修改建议和示范台词均供复审，原稿保持不变。</p>
+          </div>
+          <p>我分别站在三个角色的角度评审。</p>
+          <ul>
+            <li><strong>大型 WMS 产品负责人</strong>，看业务深度、系统边界和异常处理。</li>
+            <li><strong>资深技术架构师</strong>，看技术方案能否经得起生产环境的追问。</li>
+            <li><strong>第一次接触汽配仓储的技术观众</strong>，看能否听懂、愿不愿意继续看、看完能记住什么。</li>
+          </ul>
+          <h2 id="scores">一、整体质量评分</h2>
+          <p>以下为主观专业评审评分，满分 10 分。点击篇名或“口播稿”可核对原文。</p>
+          <div class="scroll scoreboard" tabindex="0" role="region" aria-label="四篇图文和口播稿的原文链接与评分">
+            <table>
+              <thead><tr><th>篇目与原稿</th><th>业务<br>专业性</th><th>技术<br>深度</th><th>图文<br>可读性</th><th>口播<br>友好度</th><th>综合评价</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://youngting520.github.io/auto-wms/part1.html">上篇 · 汽配 WMS 业务全景</a><br><a href="https://youngting520.github.io/auto-wms/part1-script.html" aria-label="上篇口播稿">口播稿</a></td><td>9.0</td><td>8.5</td><td>9.0</td><td>7.8</td><td>场景真实，信息量偏大</td></tr>
+                <tr><td><a href="https://youngting520.github.io/auto-wms/part2.html">中篇 · 传统架构五大问题</a><br><a href="https://youngting520.github.io/auto-wms/part2-script.html" aria-label="中篇口播稿">口播稿</a></td><td>8.3</td><td>8.5</td><td>8.8</td><td>8.2</td><td>痛点鲜明，最容易引发共鸣</td></tr>
+                <tr><td><a href="https://youngting520.github.io/auto-wms/part3.html">下篇 · DDD 架构重构</a><br><a href="https://youngting520.github.io/auto-wms/part3-script.html" aria-label="下篇口播稿">口播稿</a></td><td>9.0</td><td>9.0</td><td>8.8</td><td>7.5</td><td>专业含金量最高，理解门槛也最高</td></tr>
+                <tr><td><a href="https://youngting520.github.io/auto-wms/part4.html">终篇 · AI 时代的 DDD</a><br><a href="https://youngting520.github.io/auto-wms/part4-script.html" aria-label="终篇口播稿">口播稿</a></td><td>8.5</td><td>8.3</td><td>8.5</td><td>7.2</td><td>选题有传播潜力，抽象观点偏多</td></tr>
+              </tbody>
+              <tfoot><tr><td>系列平均</td><td>8.7</td><td>8.6</td><td>8.8</td><td>7.7</td><td>值得发布，建议录制前再打磨一轮</td></tr></tfoot>
+            </table>
+          </div>
+          <p>如果目标观众主要是 Java 开发、架构师、供应链产品经理和技术管理者，这套内容的定位是成立的。我尤其认可整个系列的叙事结构。</p>
+          <blockquote><p>业务到底有多复杂 → 传统架构为什么容易失控 → 如何通过领域建模解决 → AI 时代这些经验还有什么价值。</p></blockquote>
+          <p>这个递进关系很好，四篇都值得保留。</p>
+          <h2 id="articles">二、从大型 WMS 产品专家视角，逐篇评审</h2>
+<section id="part1">
+  <h3>01　上篇｜业务全景</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part1.html">图文版</a> · <a href="https://youngting520.github.io/auto-wms/part1-script.html">口播版</a></p>
+
+  <h4>我认为写得最好的地方</h4>
+  <p>上一轮修改之后，这篇的专业程度确实提高了不少。</p>
+  <p>尤其是以下几个细节，我建议全部保留。</p>
+  <ul>
+    <li>区分 WMS、OMS、TMS、库存中心和计划补货中心的职责。</li>
+    <li>区分仓内移库补货和跨仓计划补货。</li>
+    <li>引入 UOM、LPN、批次、SN 分级采集。</li>
+    <li>区分分配、拣货、打包、发运四个库存阶段。</li>
+    <li>区分已打包未发运的拦截与已发运后的逆向退货。</li>
+    <li>解释在途可售和动态配送时效的关系。</li>
+    <li>结合轮胎 DOT、电瓶补电、油液效期等汽配行业特征。</li>
+  </ul>
+  <p>这些内容让文章具备了明显的行业辨识度。</p>
+
+  <h4 id="shortpick">问题一，开篇提出了一个很好的履约问题，但后面没有完全回答</h4>
+  <p>开头的宝马车主着急接孩子，修理厂需要在 30 分钟内拿到四种配件，这个场景非常好。</p>
+  <p>但作为大型 WMS 产品负责人，我读完后还会追问一句。</p>
+  <p><strong>如果四种配件里面，三种已经拣好了，最后一种刹车片却找不到，怎么办？</strong></p>
+  <p>现在文章已经讲清楚正常流程，也提到了拣货报缺触发动碰盘点，但还缺少从客户订单视角出发的异常处理。</p>
+  <p>建议增加一个很短的场景。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="拣货异常与系统处理">
+    <table>
+      <thead><tr><th scope="col">异常发生</th><th scope="col">系统处理</th></tr></thead>
+      <tbody>
+        <tr><td>拣货员发现刹车片缺货</td><td>WMS 上报拣货异常</td></tr>
+        <tr><td>同仓其他货位还有库存</td><td>重新分配货位，继续拣货</td></tr>
+        <tr><td>本仓确认缺货</td><td>WMS 回传缺货明细，OMS 重新寻源</td></tr>
+        <tr><td>附近仓有货</td><td>判断平调、拆单配送能否满足时效</td></tr>
+        <tr><td>已无法满足原承诺</td><td>更新预计送达时间，通知修理厂</td></tr>
+        <tr><td>原货位账实不符</td><td>冻结异常库存，发起复盘和差异处理</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>成熟仓储产品也会提供拣货短缺后的重新分配能力，例如<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/tasks/set-up-short-picking-item-reallocation">微软 Dynamics 365 的拣货短缺重新分配机制</a>。</p>
+  <p>这里可以顺势引出一个更有产品负责人视角的指标。</p>
+  <p><strong>30 分钟整单准时履约率。</strong></p>
+  <p>四种配件送到了三种，修理厂依旧可能无法开工。</p>
+  <p>这一段能把整篇文章从仓储功能介绍，进一步提升到供应链履约产品设计。</p>
+
+  <h4 id="intransit">问题二，在途可售和在途短少还可以再衔接一步</h4>
+  <p>目前文章分别讲了在途预占和发出 10 块电瓶、实收 9 块电瓶的案例。</p>
+  <p>这两个案例可以串起来。</p>
+  <p>假设这 10 块电瓶已经被 10 张急单全部预占，结果只到了 9 块。</p>
+  <ul>
+    <li>少掉的那一块应该影响哪张订单？</li>
+    <li>哪张订单需要重新寻源？</li>
+    <li>哪张订单需要调整时效？</li>
+    <li>差异调查期间，这一块还能不能继续参与可售计算？</li>
+  </ul>
+  <p>建议补充按履约优先级识别受影响订单，暂停差异数量的有效供给，触发重新寻源或承诺调整。</p>
+  <p>这是一个非常能体现大型仓配系统产品深度的场景。</p>
+
+  <h4 id="audit">问题三，两处表述建议再严谨一点</h4>
+  <p><strong>① 关于审计与年度全盘</strong></p>
+  <p>原文将全年 100% 轮盘覆盖、账实准确率达标写成审计可能豁免停业全盘的前提，表述偏绝对。</p>
+  <p><a href="https://kjs.mof.gov.cn/zhengcefabu/201904/P020190409588125156513.pdf">财政部发布的《中国注册会计师审计准则第1311号》</a>主要规定存货监盘和审计证据要求，并没有给出这样的统一豁免门槛。</p>
+  <p>建议改成以下表述。</p>
+  <blockquote><p>是否需要集中停业全盘，取决于企业内控要求、循环盘点执行情况、库存准确性及审计取证安排。</p></blockquote>
+  <p><strong>② 关于批次召回</strong></p>
+  <p>原文提到凭批次号即可定位涉事库存。</p>
+  <p>建议明确按商品、供应商或生产厂家及批次号联合定位。如果使用全网唯一的内部批次 ID，也可以直接按该 ID 追溯。</p>
+  <p>避免不同商品恰好使用相同生产批号时误冻结其他库存。</p>
+</section>
+
+<section id="part2">
+  <h3>02　中篇｜传统架构的五大问题</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part2.html">图文版</a> · <a href="https://youngting520.github.io/auto-wms/part2-script.html">口播版</a></p>
+  <p>这一篇是四篇里<strong>最容易让有工作经验的程序员产生共鸣的一篇</strong>。</p>
+  <p>几千行的 InventoryService、几十个业务入口修改库存、消息重复消费、僵尸在途，都是技术人员能够迅速理解的痛点。</p>
+  <p>但这里还有两个问题。</p>
+
+  <h4 id="loss">问题一，外包装破损直接报盘亏，业务逻辑不准确</h4>
+  <p><a href="https://youngting520.github.io/auto-wms/part2.html#pit-3">中篇问题 3</a> 与口播稿都把包装破损和报盘亏直接联系在一起。图文版原句如下。</p>
+  <blockquote><p>发现外包装破损需要报盘亏。</p></blockquote>
+  <p>这一处我建议必须修改。</p>
+  <p>假设库存账上有一件刹车片，仓管员现场也找到了这一件，只是包装破损。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="质量异常与盘亏对在库和可分配数量的影响">
+    <table>
+      <thead><tr><th scope="col">状态</th><th scope="col">在库数量</th><th scope="col">可分配数量</th></tr></thead>
+      <tbody>
+        <tr><td>正常商品</td><td>1</td><td>1</td></tr>
+        <tr><td>包装破损，冻结待检</td><td>1</td><td>0</td></tr>
+        <tr><td>复检合格，重新放行</td><td>1</td><td>1</td></tr>
+        <tr><td>复盘确认实物丢失并审批调账</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>包装破损属于质量异常，盘亏属于实物数量差异。两者的后续处理流程不同。<a href="https://learn.microsoft.com/zh-cn/dynamics365/supply-chain/inventory/inventory-statuses">微软库存状态管理文档</a>也区分了损坏、不可用和阻止使用的库存状态。</p>
+  <p>为了保留当前并发冲突的场景，我建议直接改成以下说法。</p>
+  <blockquote><p>偏偏库管员也在对这个货位做动碰盘点，发现账上还有最后一件，现场却怎么也找不到，正在发起差异复盘。</p></blockquote>
+  <p>这样后面引出的幽灵库存也更顺畅。</p>
+
+  <h4 id="ddd">问题二，将传统架构的问题过多归因于没有使用 DDD</h4>
+  <p>这一点我会比较认真地提醒。</p>
+  <p>资深架构师看到文章后，很可能会提出以下质疑。</p>
+  <ul>
+    <li>三层架构也可以做好领域建模。</li>
+    <li>CRUD 系统也可以实现可靠消息。</li>
+    <li>使用 DDD 同样可能发生库存超卖。</li>
+    <li>聚合根本身无法解决数据库并发问题。</li>
+  </ul>
+  <p>这些质疑都成立。</p>
+  <p>DDD、三层架构、数据库并发控制和消息可靠性属于不同层面的问题。</p>
+  <p>建议保留目前的选题和标题，在正文前面增加一句限定。</p>
+  <blockquote><p>这里讨论的五类问题，主要出现在业务复杂度持续增长，而系统仍以数据库表为中心、缺少明确领域边界和统一业务规则的项目中。领域驱动设计是解决这些问题的一种系统化方法，工程上的并发控制、可靠消息与对账机制同样不可缺少。</p></blockquote>
+  <p>这句话能够显著提高整篇文章的技术严谨性。</p>
+</section>
+
+<section id="part3">
+  <h3>03　下篇｜DDD 重构百万 SKU 汽配 WMS</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part3.html">图文版</a> · <a href="https://youngting520.github.io/auto-wms/part3-script.html">口播版</a></p>
+  <p><strong>这一篇是我个人认为整个系列里最有专业含金量的一篇。</strong></p>
+  <p>尤其是上一轮增加的以下内容。</p>
+  <ul>
+    <li>四个仓内执行域与两个协作域。</li>
+    <li>库存余额的业务维度与稳定标识。</li>
+    <li>操作流水号与单据版本的区别。</li>
+    <li>库存余额和只追加的库存流水。</li>
+    <li>Outbox、监控和对账三道防线。</li>
+    <li>可售量与在库量分别验算。</li>
+  </ul>
+  <p>已经比常见的 DDD 概念介绍深入很多。</p>
+  <p>但是，如果按照大型 WMS 生产级设计去评审，我还会追问三个问题。</p>
+
+  <h4 id="concurrency">问题一，最后一件库存，两个不同订单同时分配，谁能成功？</h4>
+  <p>目前聚合根的核心逻辑大致是这样。</p>
+  <pre><code class="language-java">assertIdempotent(bizFlowNo);
+assertHealthyAndNotRecalled();
+assertAvailableEnough(qty);
+
+this.availableQty -= qty;
+this.allocatedQty += qty;</code></pre>
+  <p>这里有一个非常适合讲给架构师听的问题。</p>
+  <p>假设最后一件库存同时被两个不同订单申请。</p>
+  <div class="scroll" role="region" tabindex="0" aria-label="修理厂急单和门店平调单并发申请最后一件库存">
+    <table>
+      <thead>
+        <tr><th scope="col">时间</th><th scope="col">修理厂急单 A</th><th scope="col">门店平调单 B</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">T1</th><td>读取库存 1 件</td><td>读取库存 1 件</td></tr>
+        <tr><th scope="row">T2</th><td>流水号 A，幂等校验通过</td><td>流水号 B，幂等校验通过</td></tr>
+        <tr><th scope="row">T3</th><td>库存充足，校验通过</td><td>库存充足，校验通过</td></tr>
+        <tr><th scope="row">T4</th><td>尝试保存</td><td>尝试保存</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>两个操作号都合法，两个聚合对象也都通过了校验。</p>
+  <p><strong>到底靠什么保证只有一个订单能够分配成功？</strong></p>
+  <p>文章后面已经提到了乐观锁，但和这段代码还缺少直接衔接。</p>
+  <p>建议在代码后面补充下面这段说明。</p>
+  <blockquote><p>聚合根负责判断业务操作是否合法。持久化时，还需要通过库存单元 ID 与库存余额版本进行条件更新。若版本冲突，则回滚本次事务，重新读取最新库存并再次判断。</p></blockquote>
+  <p>这里需要特别区分库存余额版本和处理消息乱序的单据版本。<a href="https://learn.microsoft.com/zh-cn/ef/core/saving/concurrency">乐观并发控制的实现原理可参考微软技术文档</a>。</p>
+  <p>这几句话能把中篇的最后一件库存争抢问题真正回答完整。</p>
+
+  <h4 id="expiry">问题二，发运消息延迟期间，预占先过期怎么办？</h4>
+  <p>这是我认为本系列目前<strong>最值得补上的一个跨系统异常场景</strong>。</p>
+  <p>中篇已经明确指出了预占过期可能引发超卖，下篇提出了 Outbox 和自动对账。</p>
+  <p>但还有一个时间窗口。</p>
+  <div class="scroll" role="region" tabindex="0" aria-label="发运消息延迟期间预占过期导致超卖的时间线">
+    <table>
+      <thead>
+        <tr><th scope="col">时间</th><th scope="col">发生的事情</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">14:00</th><td>最后一件配件被订单 A 预占</td></tr>
+        <tr><th scope="row">14:10</th><td>WMS 已经将配件发给骑手</td></tr>
+        <tr><th scope="row">14:11</th><td>消息系统异常，发运确认暂未送达</td></tr>
+        <tr><th scope="row">14:15</th><td>库存中心的预占到期，自动释放</td></tr>
+        <tr><th scope="row">14:16</th><td>订单 B 再次购买了这件配件</td></tr>
+        <tr><th scope="row">14:20</th><td>发运消息补发成功</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>此时即使消息最终补发成功，超卖也已经发生。</p>
+  <p><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">Outbox 模式</a>解决了业务数据与待发送事件可靠写入的问题，预占生命周期还需要单独设计。</p>
+  <p>一种可行的方案是分阶段管理预占。</p>
+  <ul>
+    <li>下单阶段使用有有效期的临时预占。</li>
+    <li>进入正式履约阶段后，转换为履约占用。</li>
+    <li>履约中的占用超时后触发查单与告警。</li>
+    <li>确认仓库取消履约并解除占用后才释放。</li>
+    <li>确认已发运则执行核销。</li>
+  </ul>
+  <p>建议增加这一小段。这会让有大型电商、零售、供应链经验的读者明显感受到你的实战深度。</p>
+
+  <h4 id="holds">问题三，库存冻结原因可能同时存在</h4>
+  <p>当前示例使用了一个库存状态字段。</p>
+  <pre><code>HEALTHY
+FROZEN_EXPIRED
+FROZEN_RECALLED
+BATTERY_LOW</code></pre>
+  <p>如果这只是一段教学示例，没有问题。</p>
+  <p>但真实业务存在这样的情况。</p>
+  <blockquote><p>一块电瓶既处于亏电状态，又属于厂家召回批次。仓管员补电完成后，这块电瓶能不能重新销售？</p></blockquote>
+  <p>当然不能。</p>
+  <p>如果系统只维护一个互斥状态，就需要额外考虑多个冻结原因的叠加与解除。</p>
+  <p>建议补充下面这条放行规则。</p>
+  <blockquote><p>同一库存可能同时存在多个冻结原因，解除其中一项后，仍须检查其余限制条件，全部满足放行要求后才能恢复可分配。</p></blockquote>
+  <p>这个细节甚至可以直接成为终篇 AI 自动化测试的一个案例。</p>
+</section>
+
+<section id="part4">
+  <h3>04　终篇｜AI 时代，DDD 还有多少价值？</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part4.html">图文版</a> · <a href="https://youngting520.github.io/auto-wms/part4-script.html">口播版</a></p>
+  <p>这是四篇中选题传播潜力最大的一篇，也是我认为最值得继续打磨的一篇。</p>
+
+  <h4>我非常喜欢其中一个例子</h4>
+  <blockquote><p>前置仓刚发走一件刹车片，库存中心的可售数却没变。让 AI 写一条自动化测试，这时该判通过，还是报警？</p></blockquote>
+  <p>这个问题非常好。</p>
+  <p>它把一个容易陷入抽象争论的 AI 编程话题，落到了一个可以具体计算和验证的业务问题上。</p>
+  <p>我建议甚至再往前走一步。</p>
+
+  <h4 id="counterexample">将这个案例升级为整个系列最精彩的反转</h4>
+  <p>假设原有 10 件库存，下单预占 1 件。</p>
+  <div class="scroll" role="region" tabindex="0" aria-label="正常发运与发运消息漏掉后库存数字对照">
+    <table>
+      <thead>
+        <tr><th scope="col">场景</th><th scope="col">WMS 在库</th><th scope="col">库存中心总库存</th><th scope="col">订单预占</th><th scope="col">前台可售</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">下单前</th><td>10</td><td>10</td><td>0</td><td>10</td></tr>
+        <tr><th scope="row">下单预占后</th><td>10</td><td>10</td><td>1</td><td>9</td></tr>
+        <tr><th scope="row">正常发运并完成同步</th><td>9</td><td>9</td><td>0</td><td><strong>9</strong></td></tr>
+        <tr><th scope="row">已发运，但发运消息漏掉且预占仍有效</th><td>9</td><td>10</td><td>1</td><td><strong>9</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>你会发现，最后两行的前台可售居然完全一样。</p>
+  <p>一个系统是正确的，一个系统已经出现账差。</p>
+  <p><strong>如果 AI 生成的测试只验证可售数量，无论重复执行多少次，都无法区分这两种情况。</strong></p>
+  <p>这就是领域知识、业务规则和验证体系存在的意义。</p>
+  <p>其实当前文章已经提到了故意漏掉发运消息进行验证。我建议把这个对照表显性展示出来，产生的认知冲击会强很多。</p>
+
+  <h4 id="testing">问题一，十万次自动化压测的表述有些过满</h4>
+  <p>文章中提到，十万次随机与故障压测往往比人工逐行阅读代码更能暴露隐蔽缺陷。</p>
+  <p>我认同自动化验证的重要性，但目前文章展示的是测试方案，尚未提供真实测试结果或对照实验。</p>
+  <p>而且这几类测试需要区分。</p>
+  <div class="scroll" role="region" tabindex="0" aria-label="五类自动化测试及其验证重点">
+    <table>
+      <thead>
+        <tr><th scope="col">测试类型</th><th scope="col">重点验证</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">属性测试</th><td>业务规则是否始终成立</td></tr>
+        <tr><th scope="row">状态机测试</th><td>复杂操作顺序是否合法</td></tr>
+        <tr><th scope="row">并发测试</th><td>多个请求交错执行时是否正确</td></tr>
+        <tr><th scope="row">故障注入</th><td>宕机、消息丢失后能否恢复</td></tr>
+        <tr><th scope="row">性能压测</th><td>吞吐量、延迟和系统容量</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>串行随机操作十万次，也可能一次都没有触发两个请求同时读取最后一件库存的情况。</p>
+  <p>建议将“十万次自动化压测”调整为“十万次量级的自动化验证”，同时保留并发和故障注入的独立描述。</p>
+
+  <h4 id="past">问题二，对过去软件工程模式的概括过于绝对</h4>
+  <p>口播稿中提到，过去几十年建立软件信任的方式非常单一，主要依赖人手写代码、人工评审和手工测试。</p>
+  <p>资深工程师听到这里容易产生质疑，毕竟单元测试、持续集成、自动化回归、静态检查在 AI 编程普及之前就已经存在。</p>
+  <p>建议将观点调整为下面这句话。</p>
+  <blockquote><p>AI 编程显著提高了代码生成速度，也让自动化验证、领域规则和验收体系承担了更大的质量保障责任。</p></blockquote>
+  <p>这个观点更稳，也更容易得到技术管理者认可。</p>
+</section>
+
+<h2 id="timing">三、四篇口播稿，对观众到底友不友好？</h2>
+<p>这是本轮评审中，我认为<strong>比继续增加 WMS 专业知识更值得投入的部分</strong>。</p>
+<p>目前四篇口播稿的共同特点是，信息完整、表达准确，但有些段落依然保留着技术文章的组织方式。观众阅读文章时可以停下来、回看、查术语。听视频时通常只能顺着你的语速走。</p>
+<h3>当前口播时长明显偏乐观</h3>
+<p>我实际统计了四篇口播正文中的汉字数量，排除了 HTML、导航、标点、数字和英文缩写。</p>
+<div class="scroll times" tabindex="0" role="region" aria-label="四篇口播稿汉字数与时长估算">
+  <table>
+    <thead><tr><th>口播稿</th><th>实际汉字数</th><th>当前标注</th><th>每分钟 300 字估算</th><th>每分钟 260 字估算</th></tr></thead>
+    <tbody>
+      <tr><td>上篇</td><td>3,691</td><td>8～10 分钟</td><td>12.3 分钟</td><td>14.2 分钟</td></tr>
+      <tr><td>中篇</td><td>2,041</td><td>5～6 分钟</td><td>6.8 分钟</td><td>7.8 分钟</td></tr>
+      <tr><td>下篇</td><td>3,113</td><td>7～8 分钟</td><td>10.4 分钟</td><td>12.0 分钟</td></tr>
+      <tr><td>终篇</td><td>2,982</td><td>7～8 分钟</td><td>9.9 分钟</td><td>11.5 分钟</td></tr>
+    </tbody>
+    <tfoot><tr><td>合计</td><td>11,827</td><td>27～32 分钟</td><td>39.4 分钟</td><td>45.5 分钟</td></tr></tfoot>
+  </table>
+</div>
+<p>这还没有额外计算念英文缩写、展示架构图、解释代码、停顿和强调的时间。以上是文字推算，尚未通过实际录音进行计时。</p>
+<p>如果坚持原来的时长，我建议整体至少精简约 20%，部分知识密集的段落可以精简 30%。<strong>尽量不要通过提高语速来解决时长问题。</strong></p>
+<h2 id="scripts">四、逐篇口播体验及优化建议</h2>
+<section id="script1">
+  <h3>上篇｜开头很精彩，中间容易迷路</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part1-script.html">查看上篇口播稿</a> · 口播友好度 7.8 分</p>
+  <p>开头的修理厂故事非常自然，有人物、有时间压力、有业务冲突，建议原样保留。</p>
+  <p>但后续观众需要连续接收大量专业术语。</p>
+  <p>我统计了一下，上篇出现了 19 个不同的英文大写缩写。</p>
+  <p>WMS、VIN、SKU、CDC、RDC、FDC、ATP、OMS、TMS、PDA、ASN、LPN、UOM、OE、SN、ABC、RMA、DOT、EPC</p>
+  <p>对于第一次接触供应链系统的程序员，认知负担有些重。</p>
+  <p>其中有一个非常适合调动观众参与感的问题。</p>
+  <blockquote>
+    <p>仓里有 10 件同款配件，修理厂下单要 2 件。仓里还剩 8 件，还是 10 件？</p>
+  </blockquote>
+  <p>可惜这个问题直到正文约 2,344 个汉字之后才出现，按每分钟 300 字估算，已经接近第 8 分钟。</p>
+  <h4>我的建议</h4>
+  <p>在修理厂故事结束后，提前设置一个悬念。</p>
+  <blockquote>
+    <p>刚才师傅下单要了两件刹车片，假设仓库原来有十件。你觉得下单之后，仓库到底还剩八件，还是十件？</p>
+    <p>如果你觉得这个问题太简单，先记住自己的答案。等会儿我们走进仓库，看完这批货是怎么被拣出来、打包、交给骑手的，你可能会改变想法。</p>
+  </blockquote>
+  <p>随后继续讲三级仓网和仓内流程，讲到出库时揭晓答案。</p>
+  <p>另外，CDC、RDC、FDC、ASN、UOM 等缩写可以主要放在画面上，口播以中文为主。</p>
+</section>
+
+<section id="script2">
+  <h3>中篇｜最适合直接录制，但开头可以更有冲击力</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part2-script.html">查看中篇口播稿</a> · 口播友好度 8.2 分</p>
+  <p>这一篇有大量真实痛点，程序员很容易产生代入感。</p>
+  <p>当前开头先回顾上篇，再介绍三层架构和传统开发方式，之后才逐渐进入业务事故。</p>
+  <p>我建议直接用事故开场。</p>
+  <h4>推荐开头</h4>
+  <blockquote>
+    <p>假设你负责一家汽配公司的仓储系统。</p>
+    <p>区域仓明明发出了十桶机油，前置仓却只收到了八桶。剩下两桶在运输途中已经损坏了，可系统一直以为它们还在路上。</p>
+    <p>结果前置仓都快卖断货了，补货系统还在等这两桶永远不会到达的机油。</p>
+    <p>更麻烦的是，仓库里最后一副刹车片，同时被两家修理厂下单成功了。</p>
+    <p>如果你翻开代码，发现库存相关的逻辑全写在一个八千行的 Service 里面，你准备从哪儿开始查？</p>
+  </blockquote>
+  <p>接下来再介绍五大问题，观众会带着具体疑问听你拆解。</p>
+  <p>另外，中间关于零件号、库存、单据的那一段，目前一个自然段就包含约 194 个汉字和大量术语，建议拆开讲，配合图 06 分区域展示。</p>
+</section>
+
+<section id="script3">
+  <h3>下篇｜技术含金量最高，听众最容易掉队</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part3-script.html">查看下篇口播稿</a> · 口播友好度 7.5 分</p>
+  <p>这一篇最大的问题是概念层级较多。</p>
+  <p>观众需要依次理解下面这些内容。</p>
+  <ul>
+    <li>DDD 的战略设计和战术设计。</li>
+    <li>四个解决方案。</li>
+    <li>六个限界上下文。</li>
+    <li>四个聚合。</li>
+    <li>防腐层、通用语言、领域事件。</li>
+    <li>三道一致性防线。</li>
+    <li>多类策略抽象。</li>
+  </ul>
+  <p>对于有 DDD 经验的人，这些内容很有价值。</p>
+  <p>对于刚接触 DDD 的开发者，听完可能只记住了很多名词。</p>
+  <h4>建议用业务问题组织四个章节</h4>
+  <div class="scroll" role="region" tabindex="0" aria-label="下篇口播的四个业务问题">
+    <table>
+      <thead>
+        <tr><th scope="col">当前讲法</th><th scope="col">建议口播讲法</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>限界上下文、通用语言、防腐层</td><td>同样叫补货，究竟该谁做决定？</td></tr>
+        <tr><td>聚合根与充血领域模型</td><td>最后一件库存，谁有权修改？</td></tr>
+        <tr><td>领域事件与最终一致性</td><td>仓库已经发货，中台没收到消息怎么办？</td></tr>
+        <tr><td>领域服务与策略抽象</td><td>明天业务改了，能不能只改一处代码？</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>先让观众理解业务问题，再告诉他这个解决方案在 DDD 中叫什么。</p>
+  <p>举个例子。</p>
+  <blockquote>
+    <p>仓库有两种补货。</p>
+    <p>一种是快拣位没货了，仓管员从高位货架搬两箱下来。另一种是整个前置仓都快没货了，需要区域仓明天再送二十箱过来。</p>
+    <p>这两个动作都叫补货，但一个是仓库内部搬货，另一个涉及需求预测、库存计划和跨仓运输。</p>
+    <p>如果你在系统里只设计了一个补货方法，后面的麻烦可能就从这里开始了。</p>
+    <p>DDD 里面有一个非常重要的概念，叫限界上下文。它首先要解决的，就是这样的业务边界问题。</p>
+  </blockquote>
+  <p>这样讲，即使观众从未学过 DDD，也有机会跟上。</p>
+</section>
+
+<section id="script4">
+  <h3>终篇｜最有传播潜力，也最需要精简</h3>
+  <p class="sources"><a href="https://youngting520.github.io/auto-wms/part4-script.html">查看终篇口播稿</a> · 口播友好度 7.2 分</p>
+  <p>这一篇的前半部分有一个非常精彩的刹车片库存案例。</p>
+  <p>但后半部分连续出现了七组清单。</p>
+  <ul>
+    <li>四个终极问题。</li>
+    <li>五条业务规则。</li>
+    <li>六类自动化测试。</li>
+    <li>三个验证盲区。</li>
+    <li>五项升维能力。</li>
+    <li>四项降维能力。</li>
+    <li>七大核心软件资产。</li>
+  </ul>
+  <p>这些内容写在文章里方便读者收藏，连续口播容易造成疲劳。</p>
+  <p>尤其是七大核心软件资产，目前一个自然段就有约 284 个汉字，接近一分钟的连续列举。</p>
+  <h4>我强烈建议终篇更换开场顺序</h4>
+  <p>把前面提到的库存反转直接放在开头。</p>
+  <blockquote>
+    <p>今天给大家出一道题。</p>
+    <p>仓库里有十件刹车片，客户下单买了一件，现在还能卖九件。</p>
+    <p>接下来仓库把这一件发出去了。你猜，前台现在还能卖几件？</p>
+    <p>答案还是九件。</p>
+    <p>好，现在我故意把仓库发给库存中心的发货消息弄丢，你猜前台显示多少？</p>
+    <p>还是九件。</p>
+    <p>同样的结果，一个系统完全正确，另一个系统却已经出现了库存账差。</p>
+    <p>如果你让 AI 帮你写自动化测试，只检查前台还剩几件可卖，你觉得它能发现这个问题吗？</p>
+    <p>这就是今天我想和大家聊的。AI 已经越来越擅长写代码了，那我们花这么多时间学习领域驱动设计，到底还有多大价值？</p>
+  </blockquote>
+  <p>这个开头能够同时抓住程序员、产品经理和对 AI 编程感兴趣的观众。</p>
+  <p>后面的七大资产可以保留在图文版和图 12，口播集中讲三个最重要的东西。</p>
+  <ol>
+    <li>你懂不懂业务。</li>
+    <li>你能不能把业务规则说清楚。</li>
+    <li>你有没有办法证明系统做对了。</li>
+  </ol>
+  <p>观众更容易记住，也更容易复述。</p>
+</section>
+
+<h2 id="diagrams">五、配套的 12 张架构图适合直接用于视频吗？</h2>
+<p>我的评价是，<strong>适合图文阅读和收藏，录制竖屏视频时建议分区域展示。</strong></p>
+<p>我检查了 <a href="https://youngting520.github.io/auto-wms/index.html">12 张 SVG 架构图</a>，全部采用 1080 × 1080 的画布。其中几张信息密度尤其高。</p>
+<div class="scroll" role="region" aria-label="架构图字符数与视频展示建议" tabindex="0">
+  <table>
+    <thead><tr><th>架构图</th><th>图内字符数（约）</th><th>视频展示建议</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://youngting520.github.io/auto-wms/assets/fig2b-internal-outbound.svg">图 03 · 库内管理与出库</a></td><td>705</td><td>库内管理和出库分别展示</td></tr>
+      <tr><td><a href="https://youngting520.github.io/auto-wms/assets/fig3-dual-intransit.svg">图 04 · 双层库存与在途</a></td><td>564</td><td>先讲两本账，再展开四类在途</td></tr>
+      <tr><td><a href="https://youngting520.github.io/auto-wms/assets/fig5-legacy-pain-points.svg">图 06 · 五大架构问题</a></td><td>539</td><td>逐个高亮当前问题</td></tr>
+      <tr><td><a href="https://youngting520.github.io/auto-wms/assets/fig7-code-comparison.svg">图 08 · 贫血与充血模型</a></td><td>774</td><td>放大核心代码，分左右展示</td></tr>
+      <tr><td><a href="https://youngting520.github.io/auto-wms/assets/fig11-rules-verification-assets.svg">图 12 · 自动化验证与七大资产</a></td><td>539</td><td>验证体系和核心资产分开展示</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>这里的字符数包含英文、数字和符号，用于比较信息密度。</p>
+<p>如果在手机竖屏视频上方直接展示完整架构图，观众很难一边听你说话，一边读完里面的文字。建议保留现有原图，视频制作时分四步展示。</p>
+<ol>
+  <li>先展示全图，建立整体认知。</li>
+  <li>讲到哪个区域，就放大哪个区域。</li>
+  <li>其他区域适当降低亮度。</li>
+  <li>讲完后回到全图总结。</li>
+</ol>
+<p>这样不需要推翻现有的 12 张图，也能显著改善观看体验。</p>
+
+<h2 id="story">六、我最建议整个系列增加的一条叙事主线</h2>
+<p>如果让我担任这套技术视频的内容策划，我会让同一笔刹车片订单贯穿四篇。目前已经有了这个雏形，进一步统一数字和场景就可以。</p>
+<div class="scroll story-table" role="region" aria-label="建议采用的跨篇案例与学习目标" tabindex="0">
+  <table>
+    <thead><tr><th>篇目</th><th>贯穿案例</th><th>观众最终理解的知识</th></tr></thead>
+    <tbody>
+      <tr><td>上篇</td><td>仓库有 10 件，客户买 2 件，仓里还剩多少？</td><td>实物库存、可售库存和出库流程</td></tr>
+      <tr><td>中篇</td><td>两笔订单同时争抢最后 1 件，为什么会超卖？</td><td>业务规则分散、并发冲突和库存异常</td></tr>
+      <tr><td>下篇</td><td>如何保证只有一笔订单成功，消息丢了怎么办？</td><td>聚合根、并发控制、可靠事件和对账</td></tr>
+      <tr><td>终篇</td><td>正常发货和消息丢失，可售量为什么都显示 8 件？</td><td>业务规则、自动化验证和 AI 的能力边界</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="meta">数字说明　<a href="#counterexample">终篇原案例</a>按 10 件订 1 件计算，可售为 9。这里演示统一成 10 件订 2 件后的讲法，可售为 8。</p>
+<p>这样四篇结束后，观众脑海里会留下一个完整的故事。从一件真实的商品、一笔真实的订单出发，逐步理解大型软件系统为什么复杂，架构为什么这样设计，以及 AI 时代人还需要掌握什么。</p>
+<p>这也是这套系列最有差异化的地方。</p>
+<h2 id="priorities">七、最终修改优先级</h2>
+<p>如果准备进入最后一轮修改和视频录制，我建议控制好范围。点击修改项可跳转至相应评审意见。</p>
+<div class="scroll priority" role="region" aria-label="12 项修改建议与优先级" tabindex="0">
+  <table>
+    <thead><tr><th>优先级</th><th>修改项</th><th>建议</th></tr></thead>
+    <tbody>
+      <tr><td class="p0">P0</td><td><a href="#loss">包装破损直接报盘亏</a></td><td>必改</td></tr>
+      <tr><td class="p0">P0</td><td><a href="#expiry">发运消息延迟与预占过期引发超卖</a></td><td>必补</td></tr>
+      <tr><td class="p0">P0</td><td><a href="#concurrency">聚合根校验与数据库并发控制的衔接</a></td><td>必补</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#shortpick">拣货报缺后的订单履约补救</a></td><td>建议补</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#intransit">在途短少对已预占订单的影响</a></td><td>建议补</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#holds">多个冻结原因叠加</a></td><td>建议补</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#ddd">DDD 与传统架构的因果表述</a></td><td>建议调整</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#testing">十万次压测的技术严谨性</a></td><td>建议调整</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#scripts">四篇口播减负、案例前移</a></td><td>强烈建议</td></tr>
+      <tr><td class="p1">P1</td><td><a href="#counterexample">终篇增加两个可售量相同的对照案例</a></td><td>强烈建议</td></tr>
+      <tr><td class="p2">P2</td><td><a href="#audit">审计全盘和批次号限定</a></td><td>顺手修正</td></tr>
+      <tr><td class="p2">P2</td><td><a href="#timing">口播预计时长重新校准</a></td><td>顺手修正</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 id="verdict">八、最终评价</h2>
+<p>从一个资深 WMS 产品负责人的角度，我认为这套文章已经值得拿出去做公开技术分享。它具备相当不错的行业深度，也有自己的架构思考。</p>
+<p><strong>接下来我不建议继续无限扩充 WMS 知识点。</strong></p>
+<p>波次优化、库位热力图、自动化立库、WCS、WES、劳动力管理、库容利用率等方向都还可以继续展开，但会让目前的系列越来越像一本仓储系统教材。</p>
+<p>现在最值得做的事情有三项。</p>
+<ul>
+  <li><strong>图文版继续保证专业性。</strong>修正剩余的业务错误，补齐关键异常处理。</li>
+  <li><strong>口播版追求观众听得懂。</strong>减少术语堆叠和连续枚举，让案例带着观众走。</li>
+  <li><strong>视频版强化记忆点。</strong>每篇至少留给观众一个能讲给同事听的业务问题。</li>
+</ul>
+<p>我个人最看好的是终篇那个反直觉的库存案例。它有机会成为整套系列里最容易被观众记住、讨论和转发的一段。</p>
+<p><strong>图文版已经接近定稿，口播版值得再做一次专门面向观众的精修。</strong></p>
+        </div>
+      </article>
+      <aside class="toc" aria-label="评审目录">
+        <div class="toc-title">评审目录</div>
+        <a href="#scores">一、整体质量评分</a>
+<a href="#articles">二、逐篇专业评审</a>
+<div class="subnav"><a href="#part1">上篇 · 业务全景</a><a href="#part2">中篇 · 架构隐患</a><a href="#part3">下篇 · DDD 重构</a><a href="#part4">终篇 · AI 与验证</a></div>
+<a href="#timing">三、口播时长与听感</a>
+<a href="#scripts">四、逐篇口播建议</a>
+<div class="subnav parts"><a href="#script1">上篇</a><a href="#script2">中篇</a><a href="#script3">下篇</a><a href="#script4">终篇</a></div>
+<a href="#diagrams">五、架构图的展示</a>
+<a href="#story">六、贯穿四篇的案例</a>
+<a href="#priorities">七、修改优先级</a>
+<a href="#verdict">八、最终评价</a>
+      </aside>
+    </main>
+    <footer class="footer">
+      <a href="https://youngting520.github.io/auto-wms/index.html">← 返回四部曲与配图库</a>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+  <script src="assets/series.js"></script>
+  <script>
+    document.getElementById('copy').addEventListener('click', async () => {
+      const links = Array.from(document.querySelectorAll('.scoreboard a'), a =>
+        (a.getAttribute('aria-label') || a.textContent) + ' ' + a.href);
+      const message = [
+        '请以大型 WMS 产品专家、技术架构师和首次接触汽配仓储的视频观众三个视角，独立复审这份评审意见。',
+        'https://youngting520.github.io/auto-wms/review.html',
+        '请先核对下列四篇图文和对应口播稿。对第七节的 12 项建议逐条说明认同、部分认同或不认同的理由，标明原文位置，并区分事实错误、需补充的前提、可选设计和表达偏好。请指出评审本身可能的误判、遗漏、评分或优先级偏差，最后列出录制前最值得改的三处。无法读取的材料请明确标出。',
+        ...links
+      ].join('\n');
+      const notice = document.getElementById('notice');
+      try {
+        await navigator.clipboard.writeText(message);
+        notice.textContent = '已复制，可粘贴到 Gemini';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = message;
+        field.rows = 6;
+        field.style.width = '100%';
+        field.readOnly = true;
+        field.setAttribute('aria-label', '复审请求全文');
+        notice.replaceChildren('请手动复制下方文字', field);
+        field.select();
+      }
+    });
+  </script>
+</body>
+</html>
