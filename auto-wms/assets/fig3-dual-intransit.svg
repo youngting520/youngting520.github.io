@@ -67,8 +67,8 @@
   <text x="82" y="276" fill="#F8FAFC" font-size="28" font-weight="800" class="sans">中台业务总库存</text>
   <text x="82" y="310" fill="#7DD3FC" font-size="19" font-weight="700" class="sans">目标：高并发 · 毫秒级防超卖</text>
   <line x1="82" y1="330" x2="454" y2="330" stroke="#1E3A5F" stroke-width="1.5"/>
-  <text x="82" y="366" fill="#E2E8F0" font-size="19" class="sans">• 汇聚全网仓，支撑“全网一盘货”</text>
-  <text x="82" y="402" fill="#E2E8F0" font-size="19" class="sans">• 管理总账可售、订单预占与冻结</text>
+  <text x="82" y="366" fill="#E2E8F0" font-size="19" class="sans">• 计算可承诺量（ATP），供 OMS 寻源</text>
+  <text x="82" y="402" fill="#E2E8F0" font-size="19" class="sans">• 管理可售、订单预占与冻结</text>
   <text x="82" y="438" fill="#E2E8F0" font-size="19" class="sans">• 支撑 B2B / 门店 / 零售渠道分配</text>
   <text x="82" y="478" fill="#94A3B8" font-size="17" class="sans">不关心货在货架第几排第几层</text>
 
@@ -78,8 +78,8 @@
   <rect x="486" y="320" width="108" height="60" rx="12" fill="#1E293B" stroke="#818CF8" stroke-width="1.8"/>
   <text x="540" y="346" text-anchor="middle" fill="#C7D2FE" font-size="17" font-weight="800" class="sans">MQ 异步</text>
   <text x="540" y="370" text-anchor="middle" fill="#94A3B8" font-size="15" font-weight="600" class="sans">同步+对账</text>
-  <text x="540" y="288" text-anchor="middle" fill="#7DD3FC" font-size="15" font-weight="700" class="sans">下单预占下发</text>
-  <text x="540" y="422" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700" class="sans">实操出库回传</text>
+  <text x="540" y="288" text-anchor="middle" fill="#7DD3FC" font-size="15" font-weight="700" class="sans">预占后下发</text>
+  <text x="540" y="422" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="700" class="sans">实收实发回传</text>
 
   <!-- Right: Physical WMS Inventory -->
   <rect x="600" y="180" width="424" height="330" rx="18" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
@@ -89,8 +89,8 @@
   <text x="626" y="310" fill="#6EE7B7" font-size="19" font-weight="700" class="sans">目标：精细库位 · 精准账实相符</text>
   <line x1="626" y1="330" x2="998" y2="330" stroke="#115E59" stroke-width="1.5"/>
   <text x="626" y="366" fill="#E2E8F0" font-size="19" class="sans">• 精确到库区、库位、批次与效期</text>
-  <text x="626" y="402" fill="#E2E8F0" font-size="19" class="sans">• 追踪 SN 一物一码与良品/次品态</text>
-  <text x="626" y="438" fill="#E2E8F0" font-size="19" class="sans">• 区分自营 / 供应商寄售 VMI 货权</text>
+  <text x="626" y="402" fill="#E2E8F0" font-size="19" class="sans">• 区分良品与次品，按需追踪 SN</text>
+  <text x="626" y="438" fill="#E2E8F0" font-size="19" class="sans">• 按货权区分自有库存与供应商寄售库存</text>
   <text x="626" y="478" fill="#94A3B8" font-size="17" class="sans">同步记录电瓶在库补电养护状态</text>
 
   <!-- Connector to In-Transit -->
@@ -99,50 +99,50 @@
   <!-- Bottom Half: Full-Chain In-Transit Inventory -->
   <rect x="56" y="562" width="968" height="428" rx="20" fill="#271705" stroke="#F59E0B" stroke-width="2.4"/>
   <rect x="86" y="588" width="218" height="34" rx="8" fill="#D97706"/>
-  <text x="195" y="611" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">跑在高速与骑手箱里的货</text>
-  <text x="322" y="614" fill="#FEF3C7" font-size="27" font-weight="800" class="sans">全链路在途库存（虚拟账本）</text>
+  <text x="195" y="611" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">供应链中台与 WMS 协同</text>
+  <text x="322" y="614" fill="#FEF3C7" font-size="27" font-weight="800" class="sans">四类在途库存 · WMS 回传收发货交接记录</text>
 
   <!-- 4 In-Transit Types -->
   <rect x="86" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="1.6"/>
   <text x="192" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">① 采购在途</text>
-  <text x="192" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">品牌工厂已发</text>
-  <text x="192" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">正运往中心仓</text>
+  <text x="192" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">供应商已发货</text>
+  <text x="192" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">采购系统跟踪到货</text>
 
   <rect x="318" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="2.2"/>
   <text x="424" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">② 调拨/补货在途</text>
-  <text x="424" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">区域仓已扣现货</text>
-  <text x="424" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">干线车尚未签收</text>
+  <text x="424" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">调出仓已发运</text>
+  <text x="424" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">调拨系统核对两仓收发</text>
 
   <rect x="550" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="1.6"/>
   <text x="656" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">③ 逆向退货在途</text>
-  <text x="656" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">修理厂退件/三包</text>
-  <text x="656" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">尚未抵达质检台</text>
+  <text x="656" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">修理厂已寄回</text>
+  <text x="656" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">售后系统跟踪退件</text>
 
   <rect x="782" y="646" width="212" height="106" rx="14" fill="#1C1917" stroke="#F59E0B" stroke-width="1.6"/>
   <text x="888" y="684" text-anchor="middle" fill="#FCD34D" font-size="20" font-weight="800" class="sans">④ 配送待签收</text>
-  <text x="888" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">骑手已提货出发</text>
-  <text x="888" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">修理厂尚未签收</text>
+  <text x="888" y="714" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">骑手已提货</text>
+  <text x="888" y="736" text-anchor="middle" fill="#D6D3D1" font-size="16" class="sans">TMS 跟踪签收</text>
 
   <!-- 3 Value Pillars -->
-  <text x="86" y="796" fill="#FDE68A" font-size="20" font-weight="800" class="sans">管好在途库存的三大核心价值：</text>
+  <text x="86" y="796" fill="#FDE68A" font-size="20" font-weight="800" class="sans">在途数据如何影响履约决策</text>
 
   <rect x="86" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
-  <text x="108" y="852" fill="#38BDF8" font-size="20" font-weight="800" class="sans">防重复补货</text>
+  <text x="108" y="852" fill="#38BDF8" font-size="20" font-weight="800" class="sans">计划端避免重复补货</text>
   <text x="108" y="886" fill="#CBD5E1" font-size="17" class="sans">架上剩 10 桶、在途 40 桶</text>
-  <text x="108" y="914" fill="#CBD5E1" font-size="17" class="sans">补货算清在途，避免超量</text>
-  <text x="108" y="942" fill="#64748B" font-size="16" class="sans">减少无效积压与资金占用</text>
+  <text x="108" y="914" fill="#CBD5E1" font-size="17" class="sans">计划系统计入有效在途量</text>
+  <text x="108" y="942" fill="#64748B" font-size="16" class="sans">按剩余缺口补货</text>
 
   <rect x="397" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
-  <text x="419" y="852" fill="#34D399" font-size="20" font-weight="800" class="sans">支撑在途可售越库</text>
-  <text x="419" y="886" fill="#CBD5E1" font-size="17" class="sans">补货车 1 小时后到门口</text>
-  <text x="419" y="914" fill="#CBD5E1" font-size="17" class="sans">提前锁在途、大胆接急单</text>
-  <text x="419" y="942" fill="#64748B" font-size="16" class="sans">卸车即越库转交骑手</text>
+  <text x="419" y="852" fill="#34D399" font-size="20" font-weight="800" class="sans">核算 ATP，安排越库</text>
+  <text x="419" y="886" fill="#CBD5E1" font-size="17" class="sans">1 小时后到仓，另计配送时间</text>
+  <text x="419" y="914" fill="#CBD5E1" font-size="17" class="sans">重算送达时间，如 2 小时达</text>
+  <text x="419" y="942" fill="#64748B" font-size="16" class="sans">预先关联订单，到仓优先分拨</text>
 
   <rect x="708" y="816" width="286" height="144" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="1.6"/>
-  <text x="730" y="852" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">追踪途损与 SN 核销</text>
+  <text x="730" y="852" fill="#FCA5A5" font-size="20" font-weight="800" class="sans">核查调拨短收差异</text>
   <text x="730" y="886" fill="#CBD5E1" font-size="17" class="sans">发 10 块电瓶实收 9 块</text>
-  <text x="730" y="914" fill="#CBD5E1" font-size="17" class="sans">锁定丢失 SN 码在哪趟车</text>
-  <text x="730" y="942" fill="#64748B" font-size="16" class="sans">理赔核销闭环平账</text>
+  <text x="730" y="914" fill="#CBD5E1" font-size="17" class="sans">核对两端 SN 与交接记录</text>
+  <text x="730" y="942" fill="#64748B" font-size="16" class="sans">查明原因后按责处理并核销</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>

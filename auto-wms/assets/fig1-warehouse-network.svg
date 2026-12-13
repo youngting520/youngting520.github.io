@@ -82,7 +82,7 @@
   <!-- Tier 2: RDC -->
   <rect x="86" y="460" width="760" height="122" rx="16" fill="#132A43" stroke="#6366F1" stroke-width="2.2"/>
   <rect x="108" y="480" width="128" height="32" rx="8" fill="#4F46E5"/>
-  <text x="172" y="502" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">二级 · 分支血管</text>
+  <text x="172" y="502" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">二级 · 分支血管</text>
   <text x="252" y="504" fill="#F8FAFC" font-size="26" font-weight="800" class="sans">区域仓 / 省仓（RDC）</text>
   <text x="108" y="542" fill="#C7D2FE" font-size="20" font-weight="600" class="sans">定位：区域中转枢纽 · 辐射整省 / 核心城市群</text>
   <text x="108" y="570" fill="#94A3B8" font-size="18" class="sans">囤中高频件与南北季节备货，夜间高频干线补货下级前置仓</text>
@@ -117,15 +117,15 @@
   <!-- Arrow FDC A -> Repair Shop -->
   <line x1="266" y1="808" x2="266" y2="876" stroke="#10B981" stroke-width="3.8" marker-end="url(#arrGreen)"/>
   <rect x="108" y="822" width="144" height="32" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="1.4"/>
-  <text x="180" y="843" text-anchor="middle" fill="#6EE7B7" font-size="17" font-weight="800" class="sans">30分钟极速达</text>
+  <text x="180" y="843" text-anchor="middle" fill="#6EE7B7" font-size="17" font-weight="800" class="sans">现货 30 分钟达</text>
 
   <!-- Arrow ③ Cross-docking / Direct Dispatch on Right Lane -->
   <path d="M 846 520 L 946 520 L 946 936 L 856 936" fill="none" stroke="#10B981" stroke-width="3.4" stroke-dasharray="9 6" marker-end="url(#arrGreen)"/>
   <rect x="866" y="636" width="160" height="122" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1.6"/>
-  <text x="946" y="670" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">③ 动态寻源</text>
+  <text x="946" y="670" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="800" class="sans">③ OMS 寻源</text>
   <text x="946" y="700" text-anchor="middle" fill="#ECFDF5" font-size="17" font-weight="700" class="sans">冷门件跨级直发</text>
-  <text x="946" y="726" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">或到货不入架</text>
-  <text x="946" y="748" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">直接越库转骑手</text>
+  <text x="946" y="726" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">或到货直接越库</text>
+  <text x="946" y="748" text-anchor="middle" fill="#A7F3D0" font-size="16" class="sans">按路线重算时效</text>
 
   <!-- Bottom Target: Repair Shop -->
   <rect x="86" y="884" width="760" height="106" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.6"/>

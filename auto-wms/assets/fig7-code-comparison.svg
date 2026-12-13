@@ -90,7 +90,7 @@
   <circle cx="88" cy="506" r="7" fill="#34D399"/>
   <circle cx="112" cy="506" r="7" fill="#38BDF8"/>
   <circle cx="136" cy="506" r="7" fill="#818CF8"/>
-  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">✓ 领域驱动设计：聚合根收口唯一入口 + 值对象 + 强幂等</text>
+  <text x="164" y="513" fill="#A7F3D0" font-size="20" font-weight="800" class="sans">✓ 聚合根校验分配规则　·　按操作号去重，按单据版本与状态处理乱序</text>
 
   <!-- Rich Code Lines -->
   <text x="86" y="576" fill="#8B949E" font-size="19" class="mono">1</text>
@@ -104,14 +104,14 @@
 
   <rect x="114" y="672" width="884" height="36" rx="6" fill="#10B981" opacity="0.18"/>
   <text x="86" y="697" fill="#34D399" font-size="19" class="mono">4</text>
-  <text x="176" y="697" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#7EE787" font-weight="700">assertIdempotent</tspan>(bizFlowNo);     <tspan fill="#6EE7B7" class="sans" font-size="18">// 1. 唯一流水防重复消费</tspan></text>
+  <text x="176" y="697" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#7EE787" font-weight="700">assertIdempotent</tspan>(bizFlowNo);     <tspan fill="#6EE7B7" class="sans" font-size="18">// 1. 按操作号去重</tspan></text>
 
   <rect x="114" y="712" width="884" height="36" rx="6" fill="#38BDF8" opacity="0.16"/>
   <text x="86" y="737" fill="#38BDF8" font-size="19" class="mono">5</text>
   <text x="176" y="737" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#79C0FF" font-weight="700">assertHealthyAndNotRecalled</tspan>();  <tspan fill="#7DD3FC" class="sans" font-size="18">// 2. 过期/召回/亏电拒发</tspan></text>
 
   <text x="86" y="777" fill="#8B949E" font-size="19" class="mono">6</text>
-  <text x="176" y="777" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#D2A8FF">assertAvailableEnough</tspan>(qty);       <tspan fill="#8B949E" class="sans" font-size="18">// 3. 守住不变量防超卖</tspan></text>
+  <text x="176" y="777" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#D2A8FF">assertAvailableEnough</tspan>(qty);       <tspan fill="#8B949E" class="sans" font-size="18">// 3. 分配量须为正且不超可分配量</tspan></text>
 
   <text x="86" y="817" fill="#8B949E" font-size="19" class="mono">7</text>
   <text x="176" y="817" fill="#E6EDF3" font-size="20" class="mono"><tspan fill="#FF7B72">this</tspan>.availableQty -= qty; <tspan fill="#FF7B72">this</tspan>.allocatedQty += qty;</text>
@@ -125,7 +125,7 @@
   <!-- Bottom 3 Sibling Aggregates Summary Strip -->
   <rect x="56" y="914" width="306" height="82" rx="14" fill="#172554" stroke="#818CF8" stroke-width="1.6"/>
   <text x="76" y="948" fill="#C7D2FE" font-size="18" font-weight="800" class="sans">在途账本聚合</text>
-  <text x="76" y="978" fill="#94A3B8" font-size="15" class="sans">发车挂账 · 短少强制理赔</text>
+  <text x="76" y="978" fill="#94A3B8" font-size="15" class="sans">发车挂账 · 短收核查后核销</text>
 
   <rect x="387" y="914" width="306" height="82" rx="14" fill="#172554" stroke="#38BDF8" stroke-width="1.6"/>
   <text x="407" y="948" fill="#7DD3FC" font-size="18" font-weight="800" class="sans">库位聚合</text>

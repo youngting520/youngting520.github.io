@@ -65,14 +65,14 @@
   <text x="206" y="190" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线①：同一本地数据库事务</text>
 
   <rect x="76" y="220" width="260" height="84" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="1.8"/>
-  <text x="206" y="256" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="800" class="sans">1. 扣减 WMS 实物账</text>
-  <text x="206" y="284" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">库位 / SN 物理出库</text>
+  <text x="206" y="256" text-anchor="middle" fill="#F8FAFC" font-size="20" font-weight="800" class="sans">1. 更新实物余额</text>
+  <text x="206" y="284" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">同笔事务追加库存变动流水</text>
 
   <text x="206" y="330" text-anchor="middle" fill="#34D399" font-size="22" font-weight="900" class="sans">+</text>
 
   <rect x="76" y="346" width="260" height="90" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
   <text x="206" y="382" text-anchor="middle" fill="#7DD3FC" font-size="20" font-weight="800" class="sans">2. 写本地消息表 Outbox</text>
-  <text x="206" y="410" text-anchor="middle" fill="#A7F3D0" font-size="16" font-weight="600" class="sans">扛住宕机：重启自动补发</text>
+  <text x="206" y="410" text-anchor="middle" fill="#A7F3D0" font-size="16" font-weight="600" class="sans">宕机重启后补发事件</text>
 
   <!-- Arrow Outbox -> MQ -->
   <line x1="358" y1="324" x2="432" y2="324" stroke="#38BDF8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
@@ -94,26 +94,26 @@
   <!-- Step 3: Business Inventory Consumer -->
   <rect x="716" y="184" width="308" height="278" rx="18" fill="#0F2942" stroke="#38BDF8" stroke-width="2.4"/>
   <rect x="742" y="206" width="256" height="32" rx="8" fill="#0284C7"/>
-  <text x="870" y="228" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">唯一流水索引防重复消费</text>
+  <text x="870" y="228" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">按操作号去重，重试沿用原号</text>
   <text x="870" y="282" text-anchor="middle" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">中台业务总库存</text>
   <text x="870" y="320" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 核销预占、扣减总账</text>
-  <text x="870" y="352" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 状态机拦乱序消息</text>
+  <text x="870" y="352" text-anchor="middle" fill="#BAE6FD" font-size="18" class="sans">• 按版本和状态处理乱序</text>
   <text x="870" y="384" text-anchor="middle" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">• 重发 3 次只扣 1 次</text>
   <text x="870" y="424" text-anchor="middle" fill="#94A3B8" font-size="16" class="sans">兼顾高并发与最终一致</text>
 
   <!-- Dotted Reconciliation Feeds -->
   <path d="M 206 462 L 206 588 L 304 588" fill="none" stroke="#818CF8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrIndigo)"/>
   <path d="M 870 462 L 870 588 L 776 588" fill="none" stroke="#818CF8" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrIndigo)"/>
-  <text x="188" y="534" text-anchor="end" fill="#C7D2FE" font-size="17" font-weight="700" class="sans">实物流水增量</text>
-  <text x="888" y="534" text-anchor="start" fill="#C7D2FE" font-size="17" font-weight="700" class="sans">业务流水增量</text>
+  <text x="188" y="534" text-anchor="end" fill="#C7D2FE" font-size="17" font-weight="700" class="sans">仓内收发记录</text>
+  <text x="888" y="534" text-anchor="start" fill="#C7D2FE" font-size="17" font-weight="700" class="sans">中台业务记录</text>
 
   <!-- Reconciliation Engine Box -->
   <rect x="312" y="514" width="456" height="148" rx="18" fill="#1E1B4B" stroke="#818CF8" stroke-width="2.6"/>
   <rect x="404" y="498" width="272" height="32" rx="16" fill="#6366F1"/>
   <text x="540" y="520" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">防线③：自动化对账引擎</text>
-  <text x="540" y="568" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">准实时流水对账 + 低峰快照轧差</text>
-  <text x="540" y="604" text-anchor="middle" fill="#C7D2FE" font-size="18" class="sans">剔除正常在途时间窗，降低延迟误报</text>
-  <text x="540" y="634" text-anchor="middle" fill="#A5B4FC" font-size="17" class="sans">精准揪出每一笔漏推、重消或物理货差单据</text>
+  <text x="540" y="568" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">同步窗口后，按单据和操作号核对</text>
+  <text x="540" y="604" text-anchor="middle" fill="#C7D2FE" font-size="18" class="sans">核对实收、实发与调整，排除纯库内移库</text>
+  <text x="540" y="634" text-anchor="middle" fill="#A5B4FC" font-size="17" class="sans">分别验算余额与可售量，低峰期再对快照</text>
 
   <!-- Two Resolution Branches -->
   <path d="M 424 662 L 424 708 L 288 708 L 288 742" fill="none" stroke="#10B981" stroke-width="3.4" marker-end="url(#arrGreen)"/>
@@ -123,9 +123,9 @@
   <rect x="56" y="750" width="464" height="236" rx="18" fill="#064E3B" stroke="#34D399" stroke-width="2.4"/>
   <rect x="84" y="776" width="164" height="32" rx="8" fill="#10B981"/>
   <text x="166" y="798" text-anchor="middle" fill="#022C22" font-size="17" font-weight="900" class="sans">技术类差异自愈</text>
-  <text x="84" y="846" fill="#FFFFFF" font-size="24" font-weight="800" class="sans">自动补推 / 逆向冲红平账</text>
-  <text x="84" y="886" fill="#D1FAE5" font-size="18" class="sans">• 判定属于网络抖动漏推或消费失败</text>
-  <text x="84" y="918" fill="#D1FAE5" font-size="18" class="sans">• 系统自动触发补偿重放，无需人工值守</text>
+  <text x="84" y="846" fill="#FFFFFF" font-size="24" font-weight="800" class="sans">漏发补推 · 按原操作号重放</text>
+  <text x="84" y="886" fill="#D1FAE5" font-size="18" class="sans">• 核实事件漏发或消费失败</text>
+  <text x="84" y="918" fill="#D1FAE5" font-size="18" class="sans">• 重放后复核，防止重复扣减</text>
   <text x="84" y="954" fill="#6EE7B7" font-size="18" font-weight="700" class="sans">✓ 大幅减少人工连库手写 SQL 修账</text>
 
   <!-- Right Outcome: Physical Audit Workflow -->

@@ -113,14 +113,14 @@
   <rect x="84" y="736" width="912" height="72" rx="12" fill="#0F172A" stroke="#EF4444" stroke-width="1.8"/>
   <rect x="100" y="752" width="150" height="40" rx="8" fill="#7F1D1D"/>
   <text x="175" y="778" text-anchor="middle" fill="#FEE2E2" font-size="18" font-weight="800" class="sans">服务突然宕机</text>
-  <text x="270" y="778" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">WMS 扣完实物货已发走 → 发 MQ 前中断 →</text>
-  <text x="684" y="778" fill="#F87171" font-size="20" font-weight="800" class="sans">业务账虚高引发超卖</text>
+  <text x="270" y="778" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">实物已发运 → 发 MQ 前宕机 → 总账虚高</text>
+  <text x="684" y="778" fill="#F87171" font-size="20" font-weight="800" class="sans">预占若到期释放，可能超卖</text>
 
   <!-- Failure Strip B -->
   <rect x="84" y="822" width="912" height="72" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
   <rect x="100" y="838" width="150" height="40" rx="8" fill="#78350F"/>
   <text x="175" y="864" text-anchor="middle" fill="#FEF3C7" font-size="18" font-weight="800" class="sans">消息重复消费</text>
-  <text x="270" y="864" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">MQ 抖动投递 2 次 → 消费端未做幂等 →</text>
+  <text x="270" y="864" fill="#E2E8F0" font-size="19" font-weight="600" class="sans">出库确认投递 2 次 → 消费端未做幂等</text>
   <text x="684" y="864" fill="#FBBF24" font-size="20" font-weight="800" class="sans">连扣两遍致库存虚减</text>
 
   <!-- Bottom Mud Bar -->

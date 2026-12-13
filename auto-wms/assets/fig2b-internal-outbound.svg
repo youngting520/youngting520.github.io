@@ -48,9 +48,9 @@
   <text x="106" y="324" fill="#7DD3FC" font-size="15" font-weight="700" class="mono">Move &amp; Replenishment</text>
   <line x1="106" y1="340" x2="354" y2="340" stroke="#1E3A5F" stroke-width="1.4"/>
   <text x="106" y="374" fill="#E2E8F0" font-size="17" class="sans">• 存货区 → 零货快拣位</text>
-  <text x="106" y="404" fill="#E2E8F0" font-size="17" class="sans">  低水位自动派发补货</text>
-  <text x="106" y="438" fill="#E2E8F0" font-size="17" class="sans">• 换季调位与库容整理</text>
-  <text x="106" y="472" fill="#94A3B8" font-size="16" class="sans">PDA 扫轨迹 · 严防有账无货</text>
+  <text x="106" y="404" fill="#E2E8F0" font-size="17" class="sans">• 低水位自动派发补货</text>
+  <text x="106" y="438" fill="#E2E8F0" font-size="17" class="sans">• 机油拆零，2 箱换算为 24 瓶</text>
+  <text x="106" y="472" fill="#94A3B8" font-size="16" class="sans">按瓶折算，全仓总量不变</text>
 
   <rect x="394" y="256" width="292" height="248" rx="16" fill="#172554" stroke="#818CF8" stroke-width="1.8"/>
   <text x="416" y="294" fill="#A5B4FC" font-size="21" font-weight="800" class="sans">② 动静结合多维盘点</text>
@@ -78,7 +78,7 @@
   <rect x="56" y="584" width="968" height="410" rx="20" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
   <rect x="84" y="608" width="214" height="34" rx="8" fill="#059669"/>
   <text x="191" y="631" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="800" class="sans">主线 ⑤ · 出库发运</text>
-  <text x="316" y="633" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">双轨调度 → 拣货复核打包 → 交接发运</text>
+  <text x="316" y="633" fill="#F8FAFC" font-size="25" font-weight="800" class="sans">双轨调度 · 以在库 10 件、出库 2 件为例</text>
 
   <!-- Two Outbound Tracks -->
   <rect x="84" y="660" width="444" height="114" rx="14" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
@@ -91,32 +91,41 @@
   <text x="576" y="726" fill="#E2E8F0" font-size="17" class="sans">修理厂急单免凑波次 · PDA 实时弹窗提示</text>
   <text x="576" y="754" fill="#A7F3D0" font-size="16" class="sans">几分钟内完成拣选复核，直接交付末端骑手</text>
 
-  <!-- Arrows down into 3-step pipeline -->
-  <line x1="306" y1="774" x2="306" y2="812" stroke="#38BDF8" stroke-width="2.8" marker-end="url(#arrBlue)"/>
-  <line x1="774" y1="774" x2="774" y2="812" stroke="#34D399" stroke-width="2.8" marker-end="url(#arrGreen)"/>
+  <!-- Both tracks follow the same four inventory stages -->
+  <path d="M 774 774 V 792 H 189 V 810" fill="none" stroke="#34D399" stroke-width="2.8" marker-end="url(#arrGreen)"/>
+  <path d="M 306 774 V 792" fill="none" stroke="#38BDF8" stroke-width="2.8"/>
 
-  <!-- 3-Step Execution Pipeline -->
-  <rect x="84" y="818" width="280" height="150" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="1.8"/>
-  <text x="106" y="854" fill="#C4B5FD" font-size="20" font-weight="800" class="sans">1. FEFO 拣货与绑码</text>
-  <text x="106" y="888" fill="#E2E8F0" font-size="17" class="sans">• 先到期先出 + 允出校验</text>
-  <text x="106" y="918" fill="#E2E8F0" font-size="17" class="sans">• 强扫 SN 码与批次号</text>
-  <text x="106" y="948" fill="#94A3B8" font-size="16" class="sans">绑定订单全程留痕可追溯</text>
+  <rect x="84" y="816" width="210" height="132" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="100" y="849" fill="#38BDF8" font-size="20" font-weight="800" class="sans">1. 分配锁库</text>
+  <text x="100" y="881" fill="#E2E8F0" font-size="17" class="sans">锁定订单所需 2 件</text>
+  <text x="100" y="907" fill="#E2E8F0" font-size="17" class="sans">实物仍在货架上</text>
+  <text x="100" y="933" fill="#7DD3FC" font-size="16" class="sans">在库 10 · 可分配 8</text>
 
-  <line x1="364" y1="893" x2="394" y2="893" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <line x1="294" y1="882" x2="313" y2="882" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
 
-  <rect x="400" y="818" width="280" height="150" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="422" y="854" fill="#FCD34D" font-size="20" font-weight="800" class="sans">2. 扫码复核与打包</text>
-  <text x="422" y="888" fill="#E2E8F0" font-size="17" class="sans">• 防发错型号最后闸门</text>
-  <text x="422" y="918" fill="#E2E8F0" font-size="17" class="sans">• 保险杠/油底壳加固打包</text>
-  <text x="422" y="948" fill="#FDE68A" font-size="16" class="sans">错 1 块刹车片 = 工位空等数小时</text>
+  <rect x="318" y="816" width="210" height="132" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="1.8"/>
+  <text x="334" y="849" fill="#C4B5FD" font-size="20" font-weight="800" class="sans">2. 拣货下架</text>
+  <text x="334" y="881" fill="#E2E8F0" font-size="17" class="sans">按 FEFO 拣选效期件</text>
+  <text x="334" y="907" fill="#E2E8F0" font-size="17" class="sans">拣出 2 件转入暂存区</text>
+  <text x="334" y="933" fill="#C4B5FD" font-size="16" class="sans">在库 10 · 可分配 8</text>
 
-  <line x1="680" y1="893" x2="710" y2="893" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <line x1="528" y1="882" x2="547" y2="882" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrAmber)"/>
 
-  <rect x="716" y="818" width="280" height="150" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="1.8"/>
-  <text x="738" y="854" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">3. 称重交接与发运</text>
-  <text x="738" y="888" fill="#E2E8F0" font-size="17" class="sans">• 装车干线或交末端骑手</text>
-  <text x="738" y="918" fill="#E2E8F0" font-size="17" class="sans">• 实时扣减 WMS 实物账</text>
-  <text x="738" y="948" fill="#94A3B8" font-size="16" class="sans">同步回传 OMS 与 TMS</text>
+  <rect x="552" y="816" width="210" height="132" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="568" y="849" fill="#FCD34D" font-size="20" font-weight="800" class="sans">3. 复核打包</text>
+  <text x="568" y="881" fill="#E2E8F0" font-size="17" class="sans">核对型号与数量</text>
+  <text x="568" y="907" fill="#E2E8F0" font-size="17" class="sans">按需扫 SN 绑定订单</text>
+  <text x="568" y="933" fill="#FDE68A" font-size="16" class="sans">在库 10 · 可分配 8</text>
+
+  <line x1="762" y1="882" x2="781" y2="882" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <rect x="786" y="816" width="210" height="132" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="1.8"/>
+  <text x="802" y="849" fill="#6EE7B7" font-size="20" font-weight="800" class="sans">4. 交接发运</text>
+  <text x="802" y="881" fill="#E2E8F0" font-size="17" class="sans">装车或交给骑手</text>
+  <text x="802" y="907" fill="#E2E8F0" font-size="17" class="sans">确认发运，实扣 2 件</text>
+  <text x="802" y="933" fill="#A7F3D0" font-size="16" class="sans">在库 8 · 可分配 8</text>
+
+  <text x="540" y="978" text-anchor="middle" fill="#A7F3D0" font-size="17" font-weight="600" class="sans">已拣未发的撤单需拦截、复核返架后再释放库存 · 已发运的撤单不得直接回补库存</text>
 
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>

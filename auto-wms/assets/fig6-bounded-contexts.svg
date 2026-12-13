@@ -57,18 +57,18 @@
   <!-- Header -->
   <rect x="56" y="46" width="272" height="34" rx="17" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
   <text x="192" y="69" text-anchor="middle" fill="#34D399" font-size="16" font-weight="700" class="sans">下篇 · 一：战略划分边界</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">领域驱动设计：汽配 WMS 限界上下文地图</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">汽配仓配协同体系的限界上下文地图</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Upstream External Systems -->
   <rect x="106" y="174" width="868" height="68" rx="14" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
-  <text x="540" y="216" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">上游外部系统：EPC 电子配件目录 / OMS（复杂 VIN 解析 · 百万 OE 互换）</text>
+  <text x="540" y="216" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">EPC 车型与配件匹配　·　OMS 履约选仓　·　计划中心计算跨仓补货量</text>
 
   <!-- Arrow -> ACL Top -->
   <line x1="540" y1="242" x2="540" y2="274" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrAmber)"/>
 
   <!-- ACL Shield Bar Top -->
   <rect x="106" y="280" width="868" height="58" rx="14" fill="#451A03" stroke="#F59E0B" stroke-width="2.4"/>
-  <text x="540" y="317" text-anchor="middle" fill="#FDE68A" font-size="22" font-weight="800" class="sans">ACL 防腐层（海关安检）：隔离外部变化，翻译为统一内部语言</text>
+  <text x="540" y="317" text-anchor="middle" fill="#FDE68A" font-size="22" font-weight="800" class="sans">ACL 防腐层　·　把外部单据和规则转换为内部模型</text>
 
   <!-- Arrow -> Core Domain -->
   <line x1="540" y1="338" x2="540" y2="372" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
@@ -76,63 +76,63 @@
   <!-- Core Clean Modular Workshop Frame -->
   <rect x="56" y="378" width="968" height="444" rx="20" fill="#0D192B" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 6"/>
   <rect x="86" y="362" width="330" height="32" rx="16" fill="#0284C7"/>
-  <text x="251" y="384" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">现代化总装车间 · 6 大核心限界上下文</text>
+  <text x="251" y="384" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" class="sans">2 个协作域　＋　4 个 WMS 仓内执行域</text>
 
   <!-- Row 1 of 3 Contexts -->
   <rect x="84" y="416" width="292" height="174" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
   <rect x="104" y="436" width="136" height="28" rx="7" fill="#0284C7"/>
-  <text x="172" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">交易可售事实源</text>
+  <text x="172" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">协作 · 库存中心</text>
   <text x="104" y="496" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">业务库存上下文</text>
-  <text x="104" y="530" fill="#BAE6FD" font-size="17" class="sans">• 高并发可售与预占</text>
-  <text x="104" y="558" fill="#BAE6FD" font-size="17" class="sans">• 全网一盘货视图</text>
+  <text x="104" y="530" fill="#BAE6FD" font-size="17" class="sans">• 可售量与订单预占</text>
+  <text x="104" y="558" fill="#BAE6FD" font-size="17" class="sans">• 全网可承诺量（ATP）</text>
 
   <rect x="394" y="416" width="292" height="174" rx="16" fill="#062E2B" stroke="#10B981" stroke-width="2.4"/>
   <rect x="414" y="436" width="136" height="28" rx="7" fill="#059669"/>
-  <text x="482" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">物理唯一事实源</text>
+  <text x="482" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">WMS · 实物账</text>
   <text x="414" y="496" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">单仓实物库存上下文</text>
-  <text x="414" y="530" fill="#A7F3D0" font-size="17" class="sans">• 库位 · 批次效期 · SN码</text>
-  <text x="414" y="558" fill="#A7F3D0" font-size="17" class="sans">• 自营 / 寄售货权账本</text>
+  <text x="414" y="530" fill="#A7F3D0" font-size="17" class="sans">• 库位 · 容器 · 批次 · SN</text>
+  <text x="414" y="558" fill="#A7F3D0" font-size="17" class="sans">• 自有与寄售按货权分账</text>
 
-  <rect x="704" y="416" width="292" height="174" rx="16" fill="#271705" stroke="#F59E0B" stroke-width="2.2"/>
-  <rect x="724" y="436" width="136" height="28" rx="7" fill="#D97706"/>
-  <text x="792" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">跨仓流转独立边界</text>
-  <text x="724" y="496" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">仓网调度与在途上下文</text>
-  <text x="724" y="530" fill="#FDE68A" font-size="17" class="sans">• 三级仓补货与平调</text>
-  <text x="724" y="558" fill="#FDE68A" font-size="17" class="sans">• 独立在途虚拟账本</text>
+  <rect x="704" y="416" width="292" height="174" rx="16" fill="#172554" stroke="#818CF8" stroke-width="2.2"/>
+  <rect x="724" y="436" width="136" height="28" rx="7" fill="#4F46E5"/>
+  <text x="792" y="456" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">WMS · 入库</text>
+  <text x="724" y="496" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">入库与质检上架上下文</text>
+  <text x="724" y="530" fill="#C7D2FE" font-size="17" class="sans">• 核数、按策略验货放行</text>
+  <text x="724" y="558" fill="#C7D2FE" font-size="17" class="sans">• 上架与退货鉴损分流</text>
 
   <!-- Row 2 of 3 Contexts -->
-  <rect x="84" y="618" width="292" height="174" rx="16" fill="#172554" stroke="#818CF8" stroke-width="2.2"/>
-  <rect x="104" y="638" width="136" height="28" rx="7" fill="#4F46E5"/>
-  <text x="172" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">主线 ①~③</text>
-  <text x="104" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">入库与质检上架上下文</text>
-  <text x="104" y="732" fill="#C7D2FE" font-size="17" class="sans">• 扫码核数/验货/智能上架</text>
-  <text x="104" y="760" fill="#C7D2FE" font-size="17" class="sans">• 退货鉴损定级分流</text>
+  <rect x="84" y="618" width="292" height="174" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
+  <rect x="104" y="638" width="136" height="28" rx="7" fill="#0284C7"/>
+  <text x="172" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">协作 · 跨仓流转</text>
+  <text x="104" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">仓网调度与在途上下文</text>
+  <text x="104" y="732" fill="#BAE6FD" font-size="17" class="sans">• 衔接补货计划与仓间调拨</text>
+  <text x="104" y="760" fill="#BAE6FD" font-size="17" class="sans">• 跟踪在途，核销收发差异</text>
 
   <rect x="394" y="618" width="292" height="174" rx="16" fill="#1E1B4B" stroke="#A78BFA" stroke-width="2.2"/>
   <rect x="414" y="638" width="136" height="28" rx="7" fill="#7C3AED"/>
-  <text x="482" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">主线 ④ + 效期</text>
+  <text x="482" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">WMS · 库内</text>
   <text x="414" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">库内作业与效期上下文</text>
-  <text x="414" y="732" fill="#DDD6FE" font-size="17" class="sans">• 移库补货 · 动碰/盲盘</text>
+  <text x="414" y="732" fill="#DDD6FE" font-size="17" class="sans">• 仓内补货 · 移库 · 盘点</text>
   <text x="414" y="760" fill="#DDD6FE" font-size="17" class="sans">• 临期冻结与批次召回</text>
 
   <rect x="704" y="618" width="292" height="174" rx="16" fill="#0F2F2E" stroke="#2DD4BF" stroke-width="2.2"/>
   <rect x="724" y="638" width="160" height="28" rx="7" fill="#0D9488"/>
-  <text x="804" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">主线 ⑤ · 双轨履约</text>
+  <text x="804" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">WMS · 出库</text>
   <text x="724" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">出库履约上下文</text>
   <text x="724" y="732" fill="#99F6E4" font-size="17" class="sans">• 大仓波次 · 前置仓急单</text>
-  <text x="724" y="760" fill="#99F6E4" font-size="17" class="sans">• FEFO 拣货与复核打包</text>
+  <text x="724" y="760" fill="#99F6E4" font-size="17" class="sans">• 分配、拣货、打包与发运</text>
 
   <!-- Arrow -> ACL Bottom -->
   <line x1="540" y1="822" x2="540" y2="852" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
 
   <!-- ACL Shield Bar Bottom -->
   <rect x="106" y="858" width="868" height="48" rx="12" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
-  <text x="540" y="889" text-anchor="middle" fill="#FDE68A" font-size="20" font-weight="800" class="sans">ACL 防腐层：解耦末端配送协议与车队排线变更</text>
+  <text x="540" y="889" text-anchor="middle" fill="#FDE68A" font-size="20" font-weight="800" class="sans">ACL 防腐层　·　转换承运交接与签收状态</text>
 
   <!-- Arrow -> Downstream TMS -->
   <line x1="540" y1="906" x2="540" y2="932" stroke="#94A3B8" stroke-width="2.8" marker-end="url(#arrSlate)"/>
   <rect x="106" y="938" width="868" height="58" rx="14" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
-  <text x="540" y="975" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">下游外部系统：TMS 干线车队调度 · 末端骑手 30 分钟达 · 财务结算</text>
+  <text x="540" y="975" text-anchor="middle" fill="#CBD5E1" font-size="22" font-weight="700" class="sans">TMS 负责干线调度、末端配送与签收回传　·　财务系统按约定结算</text>
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
