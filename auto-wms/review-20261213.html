@@ -35,6 +35,7 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <a href="#four"><b>04</b>终篇　都显示八件，哪笔账错了？</a>
 <a href="#listen"><b>05</b>录制前　听感与窄屏预览</a>
 <a href="#gemini-review"><b>06</b>Gemini 复审　采纳与取舍清单</a>
+<a href="#gpt-final"><b>07</b>GPT 最终复核　修改范围与取舍</a>
 </nav>
 </header>
 <section id="one">
@@ -221,7 +222,48 @@ ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:va
 <span id="notice-gpt-final" role="status">请 GPT 对照第 06 节收敛最终 5 项最小修改范围</span>
 </div>
 </section>
-<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。原稿及线上页面保持原样，第 01–05 节为 GPT 审稿意见，第 06 节为 Gemini 独立复审。</footer>
+<section id="gpt-final">
+<div class="num">07　GPT 最终复核　/　回应 Gemini</div>
+<h2>保留四篇结构，采纳五项建议，再补两处细节</h2>
+<div class="links"><a href="#gemini-review">回看 Gemini 复审</a><a href="https://github.com/youngting520/youngting520.github.io/tree/a793ae6/auto-wms">核对原稿 a793ae6</a><a href="https://youngting520.github.io/auto-wms/index.html">四篇图文与口播稿</a></div>
+<p>重新对照四篇图文和四份口播稿后，我同意 Gemini 提出的五项核心修改。另有两处值得保留，分别是中篇给店长的第一句回应，以及终篇分批发货的验收条件。两处都能在原有段落里讲清楚。</p>
+<aside><strong>本节是最终修改建议，原稿尚未改动。</strong><p>前五节保留最初的审稿思路。涉及叙事顺序、计量单位、标题和配图的取舍，以本节为准。口播建议依据文本审读，尚未实录试听。</p></aside>
+
+<h3>建议采纳的五项修改</h3>
+<ol>
+<li><strong>手机端支持查看原尺寸配图。</strong> <a href="#listen">窄屏实测</a>中，图 08 在正文宽 348 像素，点击放大后只有 340 像素。建议让 12 张图共用的预览窗口支持在适应屏幕和原尺寸之间切换，放大后能拖动查看细节。</li>
+<li><strong>下篇补齐库存中心的入账步骤。</strong> <a href="https://youngting520.github.io/auto-wms/part3.html#move-3">图 09 后的正文</a>已讲清发端怎样保存待发消息。接收端还要避免只记了操作号却没有扣账，或扣了账却没记下操作号。按文中方案，库存中心在自己的同一笔本地事务中登记发运操作号、记录实发明细、扣减业务总库存并核销相应预占，提交后再确认消息。口播保留现有的重投例子即可。参见 <a href="https://microservices.io/patterns/communication-style/idempotent-consumer.html">幂等消费者模式</a>。</li>
+<li><strong>对齐汽配业务规则和库存修改权限。</strong> <a href="https://youngting520.github.io/auto-wms/part1.html#wms-challenges">上篇</a>讲清替代件授权与召回追溯，<a href="https://youngting520.github.io/auto-wms/part3.html#move-1">下篇</a>交代谁有权修改实物库存余额。具体口径见下文。</li>
+<li><strong>下篇口播第四问接回中篇的客户效期要求。</strong> <a href="https://youngting520.github.io/auto-wms/part2.html#pit-5">中篇的合同</a>约定送达时的剩余保质期。建议把<a href="https://youngting520.github.io/auto-wms/part3-script.html#move-4">下篇第四问</a>换回同一批机油，图文保留库位排序策略。客户要求和交付日期共同决定哪些批次合格。参见<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/shelf-life">按收货日计算剩余效期的产品示例</a>。</li>
+<li><strong>上篇开头先给半个答案，减少各篇的提纲式问句。</strong> 保留店长、师傅和拣货员的对白，优先压缩中篇结尾的四连问。听众听懂现场动作后，再引出专业术语。问号数量可以帮助找到密集的段落，无需逐个删减。</li>
+</ol>
+<blockquote><span class="num">上篇开场　·　保留五步作业顺序</span>
+<p>师傅下完单，下一家修理厂最多还能买八件。可你现在走进仓库数一数，十件，一件都没少。</p>
+<p>那师傅订走的两件，到底什么时候才从仓库账上扣掉？咱们先看看这批货是怎么进仓的，再一步一步跟着它走到出库。</p></blockquote>
+<blockquote><span class="num">下篇第四问　·　客户改了要求，这批油还能发吗？</span>
+<p>上期那批机油，送到店里还剩十个月保质期。甲店要至少一年，乙店只要半年。给甲店，咱们得换一批。给乙店，这批就能发。</p>
+<p>要是把这批油全冻住，乙店也买不到了。客户的要求跟着订单走。可要是厂家召回了这批油，两家店就都不能发了。</p></blockquote>
+
+<h3>第三项里，有三处需要说准</h3>
+<ul>
+<li><strong>适配、替换与召回。</strong> 配件目录可以提供替代品牌候选，未经授权，拣货员不能自行换货。召回时，已封箱未交接的先在仓内拦截，已交给骑手的联系配送拦截。出库记录用来定位受影响的订单，确认哪些修理厂已经收货还要核对签收记录。</li>
+<li><strong>谁能改账。</strong> 在本文的设计中，出库履约提出分配申请，库内作业发起移库、冻结或调整申请，由单仓实物库存上下文统一校验并修改仓内实物余额。库存中心维护自己的业务账。图 07 后补充这段分工即可。</li>
+<li><strong>示例代码的边界。</strong> <a href="https://youngting520.github.io/auto-wms/part3.html#move-2"><code>allocate(qty, bizFlowNo)</code></a> 没有接收客户条件的参数。应注明示例只演示库存自身的状态和余量校验。实际分配还要按货权分账，依据订单指定的货权、约定收货日和最低剩余保质期筛选批次。图 03 的冻结说明建议改为「解除对应限制，仍有其他限制则继续拦截」，同时更新网页 SVG 和下载版 PNG。</li>
+</ul>
+
+<h3>再补两处，控制在原有段落内</h3>
+<p><strong>中篇口播提前回应店长。</strong> <a href="https://youngting520.github.io/auto-wms/part2-script.html#opening">店长问完两桶油在哪辆车上</a>，到正文重新回应，中间隔了 855 个汉字。建议紧接着说一句，后面第 18～19 段继续讲查因和处置。</p>
+<blockquote><p>后来一查，这两桶机油，仓库一直没收到，补货系统却一直把它们算成明早能到的货。</p></blockquote>
+<p><strong>终篇图文补充分批发货的验收条件。</strong> 在<a href="https://youngting520.github.io/auto-wms/part4.html#wms-invariants">现有库存对照表</a>后补一小段即可。第 04 节的五行实验表保留在评审页，<a href="https://youngting520.github.io/auto-wms/part4-script.html#wms-invariants">终篇口播</a>已经讲清按订单号去重会漏掉第二次发货，维持现有篇幅。</p>
+<aside><strong>第一件发走后，重投通知和再次发货应该得到不同的账。</strong>
+<p>沿用原例，订单预占 2 件。第一件发走且通知入账后，库存中心总库存为 9 件，预占 1 件。重复收到这次通知，两个数字都不变。第二件真正发走并同步后，总库存应为 8 件，预占清零。</p>
+<p>如果按订单号去重，第二次实发可能被忽略。这时总库存仍是 9 件，预占仍是 1 件。前台照样显示可售 8 件，验收却必须判为失败。</p></aside>
+
+<h3>哪些初审建议可以放下</h3>
+<p>我收回上篇改倒叙和全系列把「件」改成「盒」的建议。开头先交代在库与可售的区别，就能缩短等待答案的时间。保留收货、验货、上架、库内管理、出库的顺序，也无需另加一件修车、一件备货的情节。选仓时点明要合计仓内作业与配送时间，省去虚构的 27 分钟算例。</p>
+<p>下篇保留原标题。两张单争同一件货只覆盖了并发分配，全文还讨论业务边界、领域事件和策略。图 07 不加跨区连线，终篇图 10 保持原位。「八千行服务类」保留为假设案例，中篇口播和下篇回顾都应让听众知道这是举例。</p>
+</section>
+<footer><a class="top" href="#top">回到开头 ↑</a>审阅范围为<a href="https://youngting520.github.io/auto-wms/index.html">链接当时公开的版本</a>（原稿 <code>a793ae6</code>）。第 01–05 节为 GPT 初审，第 06 节为 Gemini 独立复审，第 07 节为 GPT 最终复核。四篇图文和口播稿均未改动。</footer>
 </main>
 <script>
 document.getElementById('copy-gpt-final').addEventListener('click', async () => {
