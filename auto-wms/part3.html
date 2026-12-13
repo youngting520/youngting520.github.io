@@ -24,8 +24,8 @@
 
     <nav class="series-bar" aria-label="系列导航">
       <span class="series-bar-label">汽配 WMS 四部曲：</span>
-      <a class="series-pill" href="index.html">总览与 11 张配图</a>
-      <a class="series-pill" href="part1.html">上篇 · 仓网与五大功能</a>
+      <a class="series-pill" href="index.html">总览与 12 张配图</a>
+      <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
       <a class="series-pill" href="part2.html">中篇 · 传统架构五个问题</a>
       <a class="series-pill active" href="part3.html" aria-current="page">下篇 · 领域驱动设计实践</a>
       <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
@@ -38,7 +38,7 @@
             <a class="mode-tab active" href="part3.html" aria-current="page">完整图文版（含 3 张图 + 代码）</a>
             <a class="mode-tab" href="part3-script.html">纯文字口播版（提词器友好）</a>
           </div>
-          <span class="mode-switch-hint">口播版已精准对齐五步主线与三大难点</span>
+          <span class="mode-switch-hint">图文版与口播版结构完全同步，可随时切换</span>
         </div>
 
         <header>
@@ -63,7 +63,7 @@
         <div id="post-content">
           <div class="lead-box" id="what-is-ddd">
             <p>提到<strong>领域驱动设计</strong>，很多人第一印象是厚重的理论书籍和学院派概念。抛开外层术语，它的核心思路其实很朴素：<strong>它不是某个特定框架，而是一套让软件结构贴合真实业务边界的工程方法。</strong></p>
-            <p>打个比方，没有划清边界的汽配 WMS 像一间<strong>“没有隔断的汽配城大通铺”</strong>，收货、调拨、盘点和算总账全挤在同一张桌子上互相干扰；引入领域驱动设计后，则是把它改造成<strong>“分工清晰、各守边界的现代化总装车间”</strong>。</p>
+            <p>打个比方，没有划清边界的汽配 WMS 像一间<strong>“没有隔断的汽配城大通铺”</strong>，收货、验货、移库、盘点和算总账全挤在同一张桌子上互相干扰；引入领域驱动设计后，则是把它改造成<strong>“分工清晰、各守边界的现代化总装车间”</strong>。</p>
             <p>具体落地可概括为两步：<strong>先划边界（战略设计），再立规矩（战术设计）</strong>。</p>
           </div>
 
@@ -73,7 +73,7 @@
 
           <div class="callout tip">
             <div class="callout-title">核心解决：概念混战、业务账与实物账耦合在一起</div>
-            <p>别急着建表写代码，先把庞大的汽配供应链按业务语义划好边界，明确每一个模块的职责和唯一事实源。</p>
+            <p>别急着建表写代码，先把庞大的汽配供应链按上篇的<strong>“五步核心主线 + 三大汽配重点”</strong>划清业务语义边界，明确每一个模块的职责和唯一事实源。</p>
           </div>
 
           <figure class="diagram-card">
@@ -81,21 +81,21 @@
               <img src="assets/fig6-bounded-contexts.svg" alt="领域驱动设计：汽配 WMS 限界上下文地图与上下游 ACL 防腐层隔离架构" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 06｜领域驱动设计：汽配 WMS 限界上下文地图</strong></span>
+              <span class="diagram-caption"><strong>图 07｜领域驱动设计：汽配 WMS 限界上下文地图</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig6-bounded-contexts.png" download="图6_领域驱动设计限界上下文地图_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig6-bounded-contexts.png" download="图7_领域驱动设计限界上下文地图_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
 
           <ul>
-            <li><strong>业务库存上下文（Inventory Center）</strong>：专注高并发可售分配、订单预占与全网一盘货视图。</li>
+            <li><strong>业务库存上下文（Inventory Center）</strong>：对应业务总账，专注高并发可售分配、订单预占与全网一盘货视图。</li>
             <li><strong>单仓实物库存上下文（Physical Inventory）</strong>：守住<strong>物理唯一事实源</strong>，精细管理仓内库位库存、批次效期、SN 序列号与自营/供应商寄售（VMI）货权。</li>
-            <li><strong>仓网调度与在途上下文（Network Transfer &amp; In-Transit）</strong>：专门负责中心仓、区域仓、前置仓之间的补货、平调与独立在途虚拟账本，将“仓内现货”与“跨仓在途”清晰剥离。</li>
-            <li><strong>入库与鉴损上下文（Inbound &amp; RMA）</strong>：承接 PDA 扫码核数、智能库位推荐与逆向退货鉴损定级分流。</li>
-            <li><strong>效期与盘点上下文（Expiry &amp; Count Control）</strong>：统筹盲盘、动碰盘点、循环盘点，以及多品类临期冻结、电瓶补电任务和批次召回。</li>
-            <li><strong>履约作业上下文（Fulfillment）</strong>：承接中心仓大波次播种分拣与前置仓极速单履约。</li>
+            <li><strong>仓网调度与在途上下文（Network Transfer &amp; In-Transit）</strong>：专门负责中心仓、区域仓、前置仓之间的纵向补货、横向平调与独立在途虚拟账本，将“仓内现货”与“跨仓在途”清晰剥离。</li>
+            <li><strong>入库与质检上架上下文（Inbound, QC &amp; Putaway）</strong>：对应主线 ①~③，承接 PDA 扫码核数、验货质检与贴标建档、智能库位推荐上架，以及逆向退货（RMA）鉴损定级分流。</li>
+            <li><strong>库内作业与效期上下文（Internal Ops &amp; Expiry Control）</strong>：对应主线 ④ 与效期难点，统筹移库与仓内补货、盲盘/动碰/循环盘点，以及多品类临期冻结、电瓶补电任务和全网批次召回。</li>
+            <li><strong>出库履约上下文（Outbound Fulfillment）</strong>：对应主线 ⑤，承接中心仓大波次播种分拣、前置仓单单极速直通、FEFO 拣货，以及扫码复核打包与交接发运。</li>
           </ul>
 
           <p>需要说明的是，<strong>6 个限界上下文不等于一开始就要拆成 6 个独立微服务</strong>。对于中小团队，先在<strong>模块化单体（Modular Monolith）</strong>内用代码模块和表归属守住边界，等团队与流量规模上来再按需拆分服务，反而更稳妥。</p>
@@ -118,10 +118,10 @@
               <img src="assets/fig7-code-comparison.svg" alt="代码对比卡：传统贫血写法 vs 领域驱动设计充血聚合根（内嵌批次效期值对象与唯一流水强幂等）" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 07｜代码级对比：传统贫血写法 vs 充血聚合根</strong></span>
+              <span class="diagram-caption"><strong>图 08｜代码级对比：传统贫血写法 vs 充血聚合根</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图7_代码对比_贫血写法vs充血聚合根_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig7-code-comparison.png" download="图8_代码对比_贫血写法vs充血聚合根_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -155,7 +155,7 @@
           <ul>
             <li><strong><code>StockUnitAggregate</code>（库存单元聚合）</strong>：将批次号、生产/失效日期、轮胎 DOT 年份封装为不可变的<strong>值对象（Value Object）</strong>，收口裸露的 <code>setter</code>，仅暴露 <code>allocate()</code>、<code>deduct()</code>、<code>freezeByRecall()</code>、<code>adjustByCount()</code> 等明确业务动作。每次变更绑定<strong>全局唯一业务流水号（单号 + 明细 + 动作类型）</strong>，配合数据库唯一约束与状态机校验，即便 MQ 重复投递或乱序到达，也能在统一入口守住<strong>强幂等</strong>。</li>
             <li><strong><code>InTransitLedgerAggregate</code>（在途账本聚合）</strong>：<code>dispatch()</code> 发车时绑定箱号与 SN 明细挂账，<code>receive()</code> 按实收核销；若实收少于实发，聚合根强制流转至 <code>claimTransitShortage()</code>（在途短少理赔），避免缺口静默演化为“僵尸在途库存”。</li>
-            <li><strong><code>LocationAggregate</code>（库位聚合）</strong>：内聚承重上限、体积容量、批次隔离、防混放约束与盘点锁库状态。上架推荐只需调用 <code>location.canAccommodate(sku, batch, qty)</code>，校验规则始终收敛在一处。</li>
+            <li><strong><code>LocationAggregate</code>（库位聚合）</strong>：内聚承重上限、体积容量、批次隔离、防混放约束与盘点锁库状态。无论智能上架推荐还是仓内移库补货，只需统一调用 <code>location.canAccommodate(sku, batch, qty)</code>，校验规则始终收敛在一处。</li>
             <li><strong><code>CountTaskAggregate</code>（盘点任务聚合）</strong>：约束“盲盘初点 → 触发复盘 → 差异审批 → 账面调平”的状态流转，未经审批无法直接修改库存账本。</li>
           </ul>
 
@@ -171,8 +171,8 @@
           <h3>1. 基于领域事件的松耦合协作</h3>
           <ul>
             <li><strong>跨仓在途联动</strong>：区域仓干线补货发车后发布 <code>TransferDispatchedEvent</code> → 前置仓自动生成预期收货单并挂入在途账本 → 补货模块感知在途增加，停止重复补货 → 若前置仓有急单等货，履约模块可提前锁定在途、准备到货越库。</li>
-            <li><strong>极速履约联动</strong>：前置仓扫码打包完成发布 <code>OutboundPackedEvent</code> → 触发末端骑手派单、低水位补货评估、SN 电子质保激活与修理厂对账单生成。</li>
-            <li><strong>异常自愈与召回联动</strong>：拣货员在 PDA 提交“拣货报缺”发布 <code>ShortPickReportedEvent</code> → <strong>效期与盘点上下文</strong>捕获后自动派发高优先级<strong>动碰盘点任务</strong>并锁定异常货位；上游下发批次召回时发布 <code>BatchRecallTriggeredEvent</code> → 全网涉事批次快速冻结并导出涉事修理厂清单。</li>
+            <li><strong>极速履约联动</strong>：前置仓扫码复核打包完成发布 <code>OutboundPackedEvent</code> → 触发末端骑手派单、低水位补货评估、SN 电子质保激活与修理厂对账单生成。</li>
+            <li><strong>异常自愈与召回联动</strong>：拣货员在 PDA 提交“拣货报缺”发布 <code>ShortPickReportedEvent</code> → <strong>库内作业与效期上下文</strong>捕获后自动派发高优先级<strong>动碰盘点任务</strong>并锁定异常货位；上游下发批次召回时发布 <code>BatchRecallTriggeredEvent</code> → 全网涉事批次快速冻结并导出涉事修理厂清单。</li>
           </ul>
 
           <h3>2. 三道生产级防线，系统性治理“双账不一致”</h3>
@@ -182,10 +182,10 @@
               <img src="assets/fig8-outbox-reconciliation.svg" alt="可靠领域事件投递与自动对账自愈架构图：同一本地数据库事务写 Outbox 本地消息表、MQ 秒级监控、强幂等消费、准实时流水对账与分级自愈" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 08｜可靠领域事件投递 + 监控告警 + 自动对账自愈闭环</strong></span>
+              <span class="diagram-caption"><strong>图 09｜可靠领域事件投递 + 监控告警 + 自动对账自愈闭环</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图8_可靠领域事件与自动对账自愈_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig8-outbox-reconciliation.png" download="图9_可靠领域事件与自动对账自愈_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -212,7 +212,7 @@
           <p>对于跨对象协同且频繁变化的规则逻辑，可以抽离为可插拔的<strong>领域服务（Domain Service）与策略插件</strong>：</p>
           <ul>
             <li><strong>多级仓网寻源与补拨策略</strong>：前置仓缺货时，按成本和时效动态编排寻源顺序（在途越库 → 同城前置仓平调 → 区域仓补发 → 中心仓直发）。</li>
-            <li><strong>智能库位推荐策略链</strong>：将“同品同批次合并 → ABC 快拣位 → 关联件就近 → 异形/重货/防混放过滤”拆分为可配置链条，换季或接入新能源三电配件时仅需调整策略配置。</li>
+            <li><strong>智能库位推荐与仓内移库策略链</strong>：将“同品同批次合并 → ABC 快拣位 → 关联件就近 → 异形/重货/防混放过滤”拆分为可配置链条，换季或接入新能源三电配件时仅需调整策略配置。</li>
             <li><strong>品类效期与允收/允出策略</strong>：将机油保质期、轮胎 DOT 年份、电瓶静置补电周期及大客户定制允出红线封装为独立插件，避免主干代码堆叠 <code>if-else</code>。</li>
             <li><strong>盘点抽选与双轨出库策略</strong>：按仓型（中心仓大波次与前置仓极速单）灵活挂载，保持核心履约主干稳定。</li>
           </ul>
@@ -266,7 +266,7 @@
 
           <p>如果只是汽配城里一间几十平米、依赖手写单出货的小门店，采用简单进销存或常规 CRUD 系统反而更省成本、交付更快，没有必要过度设计。</p>
 
-          <p>但当业务规模来到百万级 SKU 与“中心仓、区域仓、前置仓”三级仓网时，情况就会完全不同。系统需要同时守住实物与业务双账一致、管清在途库存与多品类批次效期，还要依托 PDA 扫码、智能库位推荐和不停业盘点支撑 30 分钟级履约。在这一复杂度下，领域驱动设计的价值在于把原本散落在资深仓管和老架构师脑中的隐性规则，沉淀为边界清晰、可持续演进的工程资产。</p>
+          <p>但当业务规模来到百万级 SKU 与“中心仓、区域仓、前置仓”三级仓网时，情况就会完全不同。系统需要同时跑顺“入库、验货、上架、库内管理、出库”五步核心主线，守住实物与业务双账一致、管清全链路在途库存与多品类批次效期，还要支撑 30 分钟级极速履约。在这一复杂度下，领域驱动设计的价值在于把原本散落在资深仓管和老架构师脑中的隐性规则，沉淀为边界清晰、可持续演进的工程资产。</p>
 
           <blockquote>
             <p><strong>好的系统架构就像一台调校均衡的汽车发动机：平时运行平稳，而在业务扩展全车件或高峰期急修订单涌入时，各部件依然协同有序。领域驱动设计，正是帮我们画清这张蓝图的工程方法。</strong></p>

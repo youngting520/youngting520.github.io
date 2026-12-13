@@ -56,8 +56,8 @@
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
   <rect x="56" y="46" width="254" height="34" rx="17" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="183" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 核心功能 01</text>
-  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">PDA 扫码入库与智能库位推荐</text>
+  <text x="183" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 五步主线 ①~③</text>
+  <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">入库收货、验货质检与智能上架</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Step 1: ASN & Quantity Check -->
   <rect x="56" y="176" width="528" height="142" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2.2"/>
@@ -88,10 +88,10 @@
   <rect x="56" y="372" width="600" height="156" rx="16" fill="#132A43" stroke="#6366F1" stroke-width="2.2"/>
   <circle cx="96" cy="412" r="20" fill="#4F46E5"/>
   <text x="96" y="419" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="800" class="sans">2</text>
-  <text x="130" y="420" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">扫码建档 + 批次效期源头卡口</text>
-  <text x="80" y="458" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 核 OE 原厂号 + 高端件逐件扫 SN 一物一码</text>
-  <text x="80" y="488" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 强录生产批次、失效日期、轮胎 DOT 年份、电瓶电量</text>
-  <text x="80" y="514" fill="#94A3B8" font-size="17" class="sans">为三包质保防伪、临期预警与质量召回打牢数据地基</text>
+  <text x="130" y="420" fill="#F8FAFC" font-size="24" font-weight="800" class="sans">验货质检（QC）+ 扫码建档与效期卡口</text>
+  <text x="80" y="458" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 查外观破损/核 OE 码 + 无码散件贴标 + 高端件扫 SN</text>
+  <text x="80" y="488" fill="#C7D2FE" font-size="19" font-weight="600" class="sans">• 强录生产批次、失效期、轮胎 DOT、电瓶电量</text>
+  <text x="80" y="514" fill="#94A3B8" font-size="17" class="sans">退货（RMA）鉴损定级亦走此链路，好坏分流</text>
 
   <!-- Expiry Gate Reject Branch -->
   <line x1="656" y1="450" x2="704" y2="450" stroke="#EF4444" stroke-width="2.8" marker-end="url(#arrRed)"/>
@@ -138,5 +138,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 02 / 11 · 入库验货与智能上架</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 02 / 12 · 入库验货与智能上架</text>
 </svg>

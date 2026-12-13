@@ -56,7 +56,7 @@
   <rect width="1921" height="819" fill="url(#glowGreen)"/>
   <!-- Left Editorial Typography -->
   <rect x="104" y="102" width="474" height="46" rx="23" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
-  <text x="341" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度四部曲 · 含 11 张矢量图</text>
+  <text x="341" y="132" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="800" class="sans">汽配供应链架构深度四部曲 · 含 12 张矢量图</text>
 
   <text x="104" y="246" fill="#F8FAFC" font-size="68" font-weight="900" class="sans" letter-spacing="1">跟举升机抢时间</text>
   <text x="104" y="336" fill="#38BDF8" font-size="62" font-weight="900" class="sans" letter-spacing="0.5">汽配后市场 WMS 架构</text>
@@ -67,8 +67,8 @@
   <!-- Bottom 4 Episode Pills -->
   <rect x="104" y="556" width="212" height="128" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="2"/>
   <text x="124" y="596" fill="#7DD3FC" font-size="18" font-weight="800" class="sans">上篇 · 业务仓网</text>
-  <text x="124" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">三级仓网核心功能</text>
-  <text x="124" y="662" fill="#94A3B8" font-size="15" class="sans">PDA · 库位 · 在途 · 效期</text>
+  <text x="124" y="632" fill="#F8FAFC" font-size="20" font-weight="700" class="sans">仓网与五步主线</text>
+  <text x="124" y="662" fill="#94A3B8" font-size="15" class="sans">五步主线 · 三大难点</text>
 
   <rect x="330" y="556" width="212" height="128" rx="16" fill="#2A0B10" stroke="#EF4444" stroke-width="2"/>
   <text x="350" y="596" fill="#FCA5A5" font-size="18" font-weight="800" class="sans">中篇 · 架构隐患</text>
@@ -126,7 +126,7 @@
   <text x="1447" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">实物 · 业务 · 在途</text>
 
   <rect x="1574" y="582" width="206" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="1677" y="628" text-anchor="middle" fill="#34D399" font-size="30" font-weight="900" class="sans">11 张配图</text>
+  <text x="1677" y="628" text-anchor="middle" fill="#34D399" font-size="30" font-weight="900" class="sans">12 张配图</text>
   <text x="1677" y="662" text-anchor="middle" fill="#94A3B8" font-size="17" class="sans">1080×1080 可下载</text>
 
 </svg>

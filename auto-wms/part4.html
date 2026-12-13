@@ -24,8 +24,8 @@
 
     <nav class="series-bar" aria-label="系列导航">
       <span class="series-bar-label">汽配 WMS 四部曲：</span>
-      <a class="series-pill" href="index.html">总览与 11 张配图</a>
-      <a class="series-pill" href="part1.html">上篇 · 仓网与五大功能</a>
+      <a class="series-pill" href="index.html">总览与 12 张配图</a>
+      <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
       <a class="series-pill" href="part2.html">中篇 · 传统架构五个问题</a>
       <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
       <a class="series-pill active" href="part4.html" aria-current="page">终篇 · AI 时代的价值重构</a>
@@ -38,7 +38,7 @@
             <a class="mode-tab active" href="part4.html" aria-current="page">完整图文版（含 3 张配图）</a>
             <a class="mode-tab" href="part4-script.html">纯文字口播版（提词器友好）</a>
           </div>
-          <span class="mode-switch-hint">口播版已去除图表并闭环全系列四篇</span>
+          <span class="mode-switch-hint">图文版与口播版结构完全同步，可随时切换</span>
         </div>
 
         <header>
@@ -61,11 +61,11 @@
 
         <div id="post-content">
           <div class="lead-box" id="ai-question">
-            <p>前几篇讨论完汽配 WMS 的架构演进后，一个现实问题随之而来：<strong>当 AI 已经能够高效生成代码，我们还有必要像过去那样，投入大量精力学习和执行一整套领域驱动设计的编码规范吗？</strong></p>
+            <p>前三篇聊完汽配 WMS 的三级仓网、五步核心主线与领域驱动设计后，一个现实问题随之而来：<strong>当 AI 已经能够高效生成代码，我们还有必要像过去那样，投入大量精力学习和执行一整套领域驱动设计的编码规范吗？</strong></p>
             <p>如果指的是机械遵循固定分层和样板代码规范，确实没有必要。但若由此认为“AI 写完代码、人点几个按钮验收即可，不再需要关心业务模型、系统设计与可靠性”，则远远不够。</p>
           </div>
 
-          <p>以百万 SKU 汽配 WMS 为例：在界面上点击“确认出库”看到操作成功，并不能证明底层系统可靠。高并发抢占最后 1 件库存时是否会超卖？MQ 重复投递时业务总库存会不会被重复扣减？过期电瓶或召回批次能否被准确拦截？这些深层风险，仅靠界面功能点检很难暴露。</p>
+          <p>以百万 SKU 汽配 WMS 为例：在界面上点击“确认出库”看到操作成功，并不能证明底层系统可靠。高并发抢占最后 1 件库存时是否会超卖？MQ 重复投递时业务总库存会不会被重复扣减？过期电瓶、沾油污退件或召回批次能否被准确拦截？这些深层风险，仅靠界面功能点检很难暴露。</p>
 
           <p>未来的开发者，可能越来越不需要关心每一行代码的具体写法，但必须清晰回答以下四个核心问题：</p>
           <ol>
@@ -86,10 +86,10 @@
               <img src="assets/fig9-ai-workflow-shift.svg" alt="研发范式跃迁：从过去的人工读代码建立信任，转向未来的人定义规则与约束、AI编写代码、自动化测试与运行验证，以及开发者必须回答的4个终极问题" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 09｜AI 编程时代：从“读代码建立信任”到“定规则 + 验结果”</strong></span>
+              <span class="diagram-caption"><strong>图 10｜AI 编程时代：从“读代码建立信任”到“定规则 + 验结果”</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig9-ai-workflow-shift.png" download="图9_AI研发范式跃迁与4个终极问题_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig9-ai-workflow-shift.png" download="图10_AI研发范式跃迁与4个终极问题_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -113,7 +113,7 @@
             <ul>
               <li><strong>红线 1</strong>：任何情况下，可分配库存不能为负数；</li>
               <li><strong>红线 2</strong>：同一笔出库操作不能重复扣减库存；</li>
-              <li><strong>红线 3</strong>：仓库内部移库不能改变全仓库存总量；</li>
+              <li><strong>红线 3</strong>：仓库内部移库和仓内补货不能改变全仓库存总量；</li>
               <li><strong>红线 4</strong>：已发运商品不能通过取消订单直接恢复库存（必须走逆向退货与鉴损流程）；</li>
               <li><strong>红线 5</strong>：任何库存变化都必须能够追溯到对应的业务操作单据；</li>
               <li><strong>汽配特种红线</strong>：已过期、亏电或召回批次严禁参与出库分配；跨仓调拨在途短少必须形成核销闭环；WMS 实物账与中台业务账流水增量必须对平。</li>
@@ -123,7 +123,7 @@
           <p>规则明确之后，可以借鉴经典的 <strong>Property-Based Testing（基于属性的测试）</strong>与状态机随机演练思路，让 AI 围绕这些不变量自动生成高覆盖度测试：</p>
           <ul>
             <li><strong>高并发抢单测试</strong>：模拟多个前置仓急单同时竞争最后 1 件紧缺配件；</li>
-            <li><strong>随机操作序列测试</strong>：例如让 AI 随机组合生成<strong>十万次量级的入库、出库、取消、移库、盘点操作</strong>，在每一步持续校验系统是否违背上述任一规则；</li>
+            <li><strong>随机操作序列测试</strong>：例如让 AI 随机组合生成<strong>十万次量级的入库、验货、移库、出库、取消、盘点操作</strong>，在每一步持续校验系统是否违背上述任一规则；</li>
             <li><strong>重复请求与乱序测试</strong>：模拟 MQ 抖动导致的重复投递，以及预占与释放乱序到达；</li>
             <li><strong>网络与宕机故障模拟</strong>：在扣减实物库存的瞬间注入断网与进程中断，验证本地消息表和对账自愈能否正常恢复；</li>
             <li><strong>数据一致性检查与生产流量回放</strong>：基于脱敏的真实仓储作业流水持续回放验证。</li>
@@ -153,10 +153,10 @@
               <img src="assets/fig10-ddd-value-rethink.svg" alt="AI 写代码时代领域驱动设计的升维与降维：左侧 5 项灵魂资产价值飙升成为人与 AI 的业务契约，右侧 4 项编码套路优先级下降交给 AI 自主实现" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 10｜AI 接管代码后：领域驱动设计的“灵魂升维”与“外壳降维”</strong></span>
+              <span class="diagram-caption"><strong>图 11｜AI 接管代码后：领域驱动设计的“灵魂升维”与“外壳降维”</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图10_AI时代领域驱动设计价值升维与降维_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig10-ddd-value-rethink.png" download="图11_AI时代领域驱动设计价值升维与降维_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -178,7 +178,7 @@
               <tr>
                 <td><strong>领域知识建模</strong></td>
                 <td><strong>很高（升维）</strong></td>
-                <td>把三级仓网、批次效期、双层库存、在途账本抽象成清晰精准的业务模型</td>
+                <td>把三级仓网、五步主线、批次效期、双层库存、在途账本抽象成清晰精准的业务模型</td>
               </tr>
               <tr>
                 <td><strong>业务规则和约束</strong></td>
@@ -233,10 +233,10 @@
               <img src="assets/fig11-rules-verification-assets.svg" alt="十万次自动化压测与未来最具价值的 7 大软件资产：领域知识库、业务规则、验收用例、历史异常案例、真实业务数据、技术决策记录与自动化评测体系" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 11｜十万次自动化压测 × 未来最具价值的 7 大软件资产</strong></span>
+              <span class="diagram-caption"><strong>图 12｜十万次自动化压测 × 未来最具价值的 7 大软件资产</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图11_十万次自动化压测与未来7大软件资产_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig11-rules-verification-assets.png" download="图12_十万次自动化压测与未来7大软件资产_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -304,7 +304,7 @@
           </a>
           <a class="next" href="index.html">
             <span class="dir">返回系列总览 →</span>
-            <span class="ep-t">浏览全系列 4 篇长文与 11 张高清配图库</span>
+            <span class="ep-t">浏览全系列 4 篇长文与 12 张高清配图库</span>
           </a>
         </nav>
       </article>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f5ebe2">
-  <title>上篇｜汽配“30 分钟极速达”背后：三级仓网与 WMS 五大核心功能 · youngting520</title>
-  <meta name="description" content="深度拆解百万 SKU 汽配后市场供应链：中心仓、区域仓、前置仓三级仓网与三条调度动脉，以及 PDA 扫码入库、智能库位推荐、双层库存与在途账本、效期批次召回、不停业盘点与双轨出库。">
+  <title>上篇｜汽配“30 分钟极速达”背后：三级仓网与 WMS 五步主线 + 三大难点 · youngting520</title>
+  <meta name="description" content="深度拆解百万 SKU 汽配后市场供应链：中心仓、区域仓、前置仓三级仓网与三条调度动脉，以及 WMS“入库、验货、上架、库内管理、出库”五步核心主线与双层在途对账、效期召回、系统协同三大汽配难点。">
   <link rel="stylesheet" href="../assets/retypeset.css">
   <link rel="stylesheet" href="../assets/preview.css">
   <link rel="stylesheet" href="assets/series.css">
@@ -24,8 +24,8 @@
 
     <nav class="series-bar" aria-label="系列导航">
       <span class="series-bar-label">汽配 WMS 四部曲：</span>
-      <a class="series-pill" href="index.html">总览与 11 张配图</a>
-      <a class="series-pill active" href="part1.html" aria-current="page">上篇 · 仓网与五大功能</a>
+      <a class="series-pill" href="index.html">总览与 12 张配图</a>
+      <a class="series-pill active" href="part1.html" aria-current="page">上篇 · 仓网与五步主线</a>
       <a class="series-pill" href="part2.html">中篇 · 传统架构五个问题</a>
       <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
       <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
@@ -35,27 +35,25 @@
       <article class="heti">
         <div class="mode-switch" role="region" aria-label="版本切换">
           <div class="mode-switch-tabs">
-            <a class="mode-tab active" href="part1.html" aria-current="page">完整图文版（含 4 张架构图）</a>
+            <a class="mode-tab active" href="part1.html" aria-current="page">完整图文版（含 5 张架构图）</a>
             <a class="mode-tab" href="part1-script.html">纯文字口播版（提词器友好）</a>
           </div>
-          <span class="mode-switch-hint">口播版已按“五步主线 + 三大难点”精排</span>
+          <span class="mode-switch-hint">图文版与口播版结构完全同步，可随时切换</span>
         </div>
 
         <header>
-          <span class="ep-badge blue">上篇 · 业务与仓网篇（含 4 张高清架构图）</span>
-          <h1 class="post-title">汽配“30 分钟极速达”背后：三级仓网与 WMS 五大核心功能</h1>
-          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（1/4） · 预计阅读 / 口播 7~8 分钟</p>
+          <span class="ep-badge blue">上篇 · 业务与仓网篇（含 5 张高清架构图）</span>
+          <h1 class="post-title">汽配“30 分钟极速达”背后：三级仓网与 WMS 五步主线 + 三大难点</h1>
+          <p class="meta">汽配后市场 WMS × 领域驱动设计系列（1/4） · 预计阅读 / 口播 8~10 分钟</p>
         </header>
 
         <details class="compact">
           <summary>本篇目录</summary>
           <nav aria-label="文章目录">
             <a href="#opening">开场：架在举升机上的那台车，等不了</a>
-            <a href="#warehouse-network">一、先看懂这张网：三级仓库与三条调度动脉</a>
-            <a href="#core-inbound">二、核心功能 1：PDA 扫码入库与智能库位推荐</a>
-            <a href="#core-inventory">核心功能 2：双层库存体系与全链路在途库存</a>
-            <a href="#core-expiry-count">核心功能 3：效期批次管控、不停业盘点与逆向鉴损</a>
-            <a href="#core-outbound">核心功能 4 &amp; 5：双轨出库调度与设备协同监控</a>
+            <a href="#warehouse-network">一、外面的仓网：三级仓库与三条调度动脉</a>
+            <a href="#wms-five-steps">二、里面的 WMS：五步核心主线（入库→验货→上架→库内→出库）</a>
+            <a href="#wms-challenges">三、贯穿全流程的三大汽配重点（难点）</a>
           </nav>
         </details>
 
@@ -70,11 +68,11 @@
 
           <p>难点在于商品结构的极端分化。中国路面上行驶着数十万种车型配置，汽配 <strong>SKU</strong> 规模动辄几十万甚至上百万。这些配件形态差异极大：小到几克的传感器，大到 1.8 米长的保险杠和挡风玻璃，重到 20 公斤的铅酸蓄电池，还有易燃易渗漏的机油桶。没有哪家前置仓能把上百万种零件全堆在修理厂门口。</p>
 
-          <p>想要兼顾<strong>品类全</strong>与<strong>送得快</strong>，背后依托的是一张分层协作的<strong>多级仓网</strong>，以及负责仓内精准执行的调度中枢：<strong>汽配后市场 WMS（Warehouse Management System，仓库管理系统）</strong>。</p>
+          <p>想要兼顾<strong>品类全</strong>与<strong>送得快</strong>，全靠两样东西：外面是一张分层协作的<strong>多级仓网</strong>，里面是负责仓内精准执行的调度中枢：<strong>汽配后市场 WMS（Warehouse Management System，仓库管理系统）</strong>。</p>
 
           <hr>
 
-          <h2 id="warehouse-network" tabindex="-1">一、先看懂这张网：汽配后市场有哪些仓库，它们如何调度？</h2>
+          <h2 id="warehouse-network" tabindex="-1">一、外面的仓网：三级仓库与三条调度动脉</h2>
 
           <p>大型汽配供应链的仓网类似人体的血液循环系统，分为<strong>“主动脉、分支血管、毛细血管”</strong>三个核心层级，通过<strong>“空间换时间”</strong>来平衡“全”和“快”的矛盾。</p>
 
@@ -133,139 +131,191 @@
 
           <hr>
 
-          <h2 id="core-inbound" tabindex="-1">二、核心功能 1：PDA 扫码入库与智能库位推荐</h2>
+          <h2 id="wms-five-steps" tabindex="-1">二、里面的 WMS：五步核心主线（物动账动）</h2>
 
-          <p>依托这张多级仓网，汽配 WMS 日常需要管好五项核心作业。第一关，是入库验货与智能上架。</p>
+          <div class="callout tip">
+            <div class="callout-title">先拆清两层结构，再看懂整个 WMS</div>
+            <p>参考成熟头部 WMS 与大型汽配大仓的实战架构，不能把仓内作业步骤和底层系统架构揉成一锅粥，需要拆成两层看：<strong>第一层，顺着货物的生命周期跑通“入库 → 验货 → 上架 → 库内管理 → 出库”五步核心主线（原则：物动账动）；第二层，拆解贯穿全流程的三大汽配难点</strong>。</p>
+          </div>
 
-          <p>货车停靠月台后，收货员使用 <strong>PDA 手持扫码枪</strong>扫描 <strong>ASN（预到货通知）</strong> 单号调出待收任务，全程通过 <strong>PDA 扫码入库</strong>，取代传统的纸笔手抄与人工录单。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>核心步骤</th>
+                <th>标准作业动作</th>
+                <th>关键防错卡口</th>
+                <th>账实影响</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 入库收货（Receiving）</strong></td>
+                <td>PDA 扫 ASN 逐箱/逐件核数</td>
+                <td>短收差异标记、超收红灯拦截</td>
+                <td>在途转待验，把住账实第一闸门</td>
+              </tr>
+              <tr>
+                <td><strong>② 验货质检（QC &amp; 建档）</strong></td>
+                <td>查外观、核 OE、无码贴标、高价值件扫 SN</td>
+                <td>源头卡允收效期，含逆向退货（RMA）鉴损</td>
+                <td>良品/不良品/三包件分流建档</td>
+              </tr>
+              <tr>
+                <td><strong>③ 智能上架（Putaway）</strong></td>
+                <td>四维算法推库位 + 扫商品码与库位码</td>
+                <td>防混放隔离、承重与消防安全约束</td>
+                <td>实物货架与系统库位账实时绑定</td>
+              </tr>
+              <tr>
+                <td><strong>④ 库内管理（Internal Ops）</strong></td>
+                <td>移库与仓内补货、不停业盘点、状态冻结</td>
+                <td>PDA 全程记移库轨迹、盲盘复盘防照抄</td>
+                <td>边履约边维持库位账精准与健康</td>
+              </tr>
+              <tr>
+                <td><strong>⑤ 出库发运（Outbound）</strong></td>
+                <td>双轨调度拣货 → 扫码复核打包 → 交接发运</td>
+                <td>严守 FEFO、强扫 SN/批次、复核防错发</td>
+                <td>实时扣减实物账并回传 OMS/TMS</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>1. 入库收货（Receiving）：PDA 扫 ASN 核数，把住账实第一道闸门</h3>
+          <p>货车停靠月台后，收货员使用 <strong>PDA 手持扫码枪</strong>扫描 <strong>ASN（预到货通知）</strong> 单号调出待收任务，全程扫码核数，取代传统的纸笔手抄与人工录单：</p>
+          <ul>
+            <li><strong>收少了（短收）</strong>：收货员逐箱、逐件扫码清点，PDA 实时累加实收数并自动比对 ASN 预期到货数。一旦发现实收少于应收（例如工厂漏发、分批到货或干线途损），系统按实收记账并标记<strong>短收差异</strong>，同步联动上游采购对账或在途理赔，绝不按应收盲目全额入账。</li>
+            <li><strong>收多了（超收）</strong>：供应商多送了货，WMS 按<strong>超收管控策略</strong>拦截。超过允差的部分由 PDA 亮红灯拒收或转入异常审批，防止“账外货”混入仓库造成账实与财务口径混乱。</li>
+          </ul>
+
+          <h3>2. 验货质检（QC）与建档：源头防错、好坏分流（含逆向退货 RMA）</h3>
+          <p>汽配供应商杂、包装多，核数通过后紧接着进入验货质检与建档：</p>
+          <ul>
+            <li><strong>外观质检、OE 核验与无码贴标</strong>：查验外包装与零件有无破损、变形或锈蚀，同步校验 <strong>OE 码（原厂零件号）</strong>；对于没有条码的散件或副厂件，现场打印内部条码贴标。</li>
+            <li><strong>SN 一物一码与效期源头采集</strong>：高端机油、蓄电池、发电机等高价值配件，要求逐件扫描 <strong>SN 码（一物一码序列号）</strong>建档防伪，留作三包质保凭证。同时强制采集生产批次号、失效日期、轮胎 DOT 周期与电瓶电量——临期防冻液、超年限旧胎或质检不合格品会在 PDA 触发红灯拒收，直接挡在门外或分流至不良品区。</li>
+            <li><strong>逆向退货鉴损（RMA）同链路分流</strong>：汽配行业的退货率天然较高（买错型号、装车试装未排障、车主取消维修）。退回件本质走的也是“退货入库 + 鉴损质检”：检查包装有无油污、配件有无装车划痕，良品重新进入智能上架二次销售，残次或故障件则规范分流至“瑕疵折价区”或“供应商三包索赔区”。</li>
+          </ul>
+
+          <h3>3. 智能上架（Putaway）：四维规则推荐库位与扫码绑定</h3>
+          <p>在存放上万种零件的仓库里，无法依赖员工凭记忆放置。验货通过后，WMS 会综合四类规则，在 <strong>PDA 屏幕上直接给出最优推荐库位（Location Recommendation）</strong>：</p>
+          <ul>
+            <li><strong>① 按热销度（ABC 分类）</strong>：常见车型的爆款机油、机滤优先推入离打包台最近的“黄金快拣区”；冷门豪车件则放置在高位或远端货架。</li>
+            <li><strong>② 按物理规格与安全隔离</strong>：20 公斤蓄电池和成箱机油安排在底层重型架；小件传感器进入多格流利架；1.8 米保险杠、挡风玻璃放入立式异形架；化油器清洗剂等易燃品按消防规范单独隔离。</li>
+            <li><strong>③ 按合并、关联与防混放</strong>：优先合并至“已有同款且同批次”的未满货位，尽量避免不同批次混放；将常一起下单的“机油 + 机滤 + 空气滤芯”安排在相邻巷道；对外观高度相似但适配车型不同的刹车片实施<strong>防混放隔离</strong>，降低误拿概率。</li>
+            <li><strong>④ 按季节动态优化（Slotting）</strong>：冬季将防冻液、电瓶、玻璃水调入快拣位，夏季则切换为空调滤芯和冷媒。</li>
+          </ul>
+          <p>最后，员工推车到达推荐货架前，通过 PDA <strong>“扫商品码 + 扫库位码”</strong>确认上架，实物货架与系统库位账随之实时绑定。</p>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
-              <img src="assets/fig2-pda-inbound.svg" alt="PDA 扫码入库与智能库位推荐流程图：扫 ASN 核数、短收超收管控、OE/SN 建档、允收效期拦截、四维智能库位推荐与扫码上架" width="1080" height="1080">
+              <img src="assets/fig2-pda-inbound.svg" alt="五步主线 ①~③：入库收货、验货质检与智能上架流程图：扫 ASN 核数、短收超收管控、外观与 OE/SN 建档、允收效期拦截、四维智能库位推荐与扫码上架" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 02｜PDA 扫码入库与智能库位推荐全链路</strong></span>
+              <span class="diagram-caption"><strong>图 02｜五步主线 ①~③：入库收货、验货质检与智能上架</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig2-pda-inbound.png" download="图2_PDA扫码入库与智能库位推荐_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig2-pda-inbound.png" download="图2_入库收货验货质检与智能上架_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
 
-          <h3>1. PDA 扫码核数：实收 vs 应收，把住账实第一闸门</h3>
+          <h3>4. 库内管理（Internal Ops）：移库补货、不停业盘点与状态管控</h3>
+          <p>货上架之后，库内高频日常作业围绕三件事展开，目标只有一个：<strong>边履约、边维持库位账精准健康</strong>。</p>
           <ul>
-            <li><strong>收少了（短收）</strong>：收货员逐箱、逐件扫码清点，PDA 实时累加实收数并自动比对 ASN 预期到货数。一旦发现实收少于应收（例如工厂漏发、分批到货或干线途损），系统按实收记账并标记<strong>短收差异</strong>，同步联动上游采购对账或在途理赔，避免按应收盲目全额入账。</li>
-            <li><strong>收多了（超收）</strong>：供应商多送了货，WMS 按<strong>超收管控策略</strong>拦截。超过允差的部分由 PDA 亮红灯拒收或转入异常审批，防止“账外货”混入仓库造成账实与财务口径混乱。</li>
+            <li><strong>移库与仓内补货（Move &amp; Replenishment）</strong>：大仓零货拣货位空间有限，爆款水位告急时，WMS 自动触发<strong>仓内补货任务</strong>，指派员工把整箱大货从高位存储区移至快拣位；换季调位或整理库容时，也必须通过 PDA 扫“源库位 → 商品 → 目标库位”记录轨迹，杜绝私自挪货变成“有账无货”。</li>
+            <li><strong>不停业精细盘点（Cycle Count）</strong>：城市前置仓每天连续营业十余小时，很难关门停单做全仓大盘点，WMS 通常组合三种机制——<strong>动碰盘点</strong>（当天发生过拣货、退货、移库或报缺的库位自动生成轻量盘点，趁记忆清晰消灭误差）；<strong>ABC 循环盘点</strong>（高价值、高周转 A 类爆款按日/周抽盘，冷门件按月轮盘）；<strong>盲盘（Blind Count）与复盘</strong>（PDA 隐藏系统账面数，杜绝照数回填，盘盈盘亏自动走复盘、审批与财务调账闭环）。</li>
+            <li><strong>库存状态管控（Hold &amp; Release）</strong>：遇到质检异常、临期过期、电瓶亏电或品牌召回时，库内可随时对指定批次或货位执行状态冻结禁售，待补电或复检达标后再解冻放行。</li>
           </ul>
 
-          <h3>2. 扫码溯源与批次效期源头卡口</h3>
-          <p>数量核对无误后，PDA 扫码会同步校验 <strong>OE 码（原厂零件号）</strong> 与质检状态。对于高端机油、蓄电池、发电机等高价值配件，系统要求逐件扫描 <strong>SN 码（一物一码序列号）</strong> 建档防伪，作为日后三包质保的追溯凭证。</p>
-          <p>更关键的是<strong>效期源头卡口</strong>。收货环节强制采集<strong>生产批次号、生产与失效日期、轮胎 DOT 生产周期以及电瓶电量</strong>，并实时执行<strong>允收效期校验</strong>。临期防冻液或出厂超年限的旧轮胎会在 PDA 上触发红灯拒收，直接挡在仓门之外。</p>
-
-          <h3>3. 智能库位推荐与扫码上架（Location Recommendation）</h3>
-          <p>在存放上万种零件的仓库里，无法依赖员工凭记忆放置。收货确认后，WMS 会综合四类规则，在 <strong>PDA 屏幕上直接给出推荐库位</strong>：</p>
+          <h3>5. 出库发运（Outbound）：双轨调度 → 拣货复核打包 → 交接发运</h3>
+          <p>出库是离修理厂客户最近的一公里，走的是完整闭环：</p>
           <ul>
-            <li><strong>按热销度（ABC 分类）</strong>：常见车型的爆款机油、机滤优先推入离打包台最近的“黄金快拣区”；冷门豪车件则放置在高位或远端货架。</li>
-            <li><strong>按物理规格与安全隔离</strong>：20 公斤蓄电池和成箱机油安排在底层重型架；小件传感器进入多格流利架；1.8 米保险杠、挡风玻璃放入立式异形架；化油器清洗剂等易燃品按消防规范单独隔离。</li>
-            <li><strong>按合并、关联与防混放</strong>：优先合并至“已有同款且同批次”的未满货位，尽量避免不同批次混放；将常一起下单的“机油 + 机滤 + 空气滤芯”安排在相邻巷道；对外观高度相似但适配车型不同的刹车片实施<strong>防混放隔离</strong>，降低误拿概率。</li>
-            <li><strong>按季节动态优化（Slotting）</strong>：冬季将防冻液、电瓶、玻璃水调入快拣位，夏季则切换为空调滤芯和冷媒。</li>
+            <li><strong>双轨出库调度</strong>：中心仓和区域仓向下级做大批量干线补货时，货量大、品项多，采用 <strong>Wave Planning（波次规划）</strong>与播种墙分拣，优先拼整体吞吐效率；城市前置仓响应修理厂急单时等不及凑波次，走<strong>“单单极速直通”</strong>，订单进入系统后 PDA 实时提示，几分钟内完成拣选。</li>
+            <li><strong>严守 FEFO 拣货与绑码</strong>：拣货全程执行 <strong>FEFO（先到期先出）</strong>并叠加允出效期校验，强制扫描 <strong>SN 码与批次号</strong>绑定订单留痕。</li>
+            <li><strong>扫码复核（Checking）与异形件打包</strong>：拣完绝不能直接发走，必须过复核台扫码核对——汽配最怕发错型号，发错一块刹车片就可能让修理厂工位空等数小时，直接损伤客户信任。确认零差错后，针对保险杠、油底壳等异形件加固打包，最后称重装车或交付末端骑手，实时扣减实物账并回传 OMS 与 TMS。</li>
           </ul>
-          <p>最后，员工推车到达推荐货架前，通过 PDA <strong>“扫商品码 + 扫库位码”</strong> 确认上架，实物货架与系统库位账随之实时绑定。</p>
+
+          <figure class="diagram-card">
+            <div class="diagram-stage">
+              <img src="assets/fig2b-internal-outbound.svg" alt="五步主线 ④~⑤：库内管理与双轨出库发运闭环图：移库与仓内补货、不停业精细盘点、状态冻结释放、大仓大波次与前置仓单单极速直通、FEFO 拣货、扫码复核打包与交接发运" width="1080" height="1080">
+            </div>
+            <figcaption class="diagram-bar">
+              <span class="diagram-caption"><strong>图 03｜五步主线 ④~⑤：库内管理与双轨出库发运闭环</strong></span>
+              <span class="diagram-actions">
+                <button type="button" class="btn-tool js-zoom">放大预览</button>
+                <a class="btn-tool primary" href="assets/fig2b-internal-outbound.png" download="图3_库内管理与双轨出库发运闭环_1080x1080.png">下载 1080×1080 PNG</a>
+              </span>
+            </figcaption>
+          </figure>
 
           <hr>
 
-          <h2 id="core-inventory" tabindex="-1">核心功能 2：双层库存体系与全链路在途库存</h2>
+          <h2 id="wms-challenges" tabindex="-1">三、贯穿全流程的三大汽配重点（难点）</h2>
 
-          <p>在大型汽配供应链中，库存管理远不只是数据库里一张简单的 <code>quantity = 100</code>，而是由<strong>双层账本</strong>与<strong>全链路在途账本</strong>共同构成的协同体系。</p>
+          <p>走完“入库、验货、上架、库内、出库”五步标准主线，逻辑看起来很清晰。但真正让汽配 WMS 复杂度飙升、也是技术团队最容易踩坑的，是贯穿整条主线的<strong>三大汽配重点</strong>。</p>
+
+          <h3>重点 1：双层库存、全链路在途与账实对账</h3>
+          <p>在大型汽配供应链中，库存管理远不只是数据库里一张简单的 <code>quantity = 100</code>，而是由<strong>两本账 + 一张在途账</strong>共同构成的协同体系。</p>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
               <img src="assets/fig3-dual-intransit.svg" alt="双层库存体系与全链路在途库存全景图：中台业务总库存、WMS 实物库存、MQ 异步同步对账及四类在途虚拟账本" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 03｜双层库存体系与全链路在途库存全景</strong></span>
+              <span class="diagram-caption"><strong>图 04｜汽配难点 01：双层库存体系与全链路在途库存全景</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig3-dual-intransit.png" download="图3_双层库存体系与全链路在途库存_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig3-dual-intransit.png" download="图4_双层库存体系与全链路在途库存_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
 
-          <h3>1. “实物库存”与“业务总库存”双账协同</h3>
           <ul>
             <li><strong>中台业务总库存（Logical Inventory）</strong>：归属库存中心，面向多渠道交易和全局寻源，追求<strong>高并发、毫秒级防超卖</strong>，管理着全网一盘货可售、订单预占、冻结以及 B2B / 门店 / 零售渠道分配。</li>
-            <li><strong>WMS 实物库存（Physical Inventory）</strong>：扎根仓库现场，是<strong>物理世界的唯一事实源</strong>，精细管到每个库位、批次效期、<strong>SN 序列号</strong>、自营与供应商寄售（VMI）货权以及电瓶在库补电养护状态。</li>
+            <li><strong>WMS 实物库存（Physical Inventory）</strong>：扎根仓库现场，是<strong>物理世界的唯一事实源</strong>，精细管到每个库位、批次效期、<strong>SN 序列号</strong>、自营与供应商寄售（VMI）货权以及电瓶在库补电养护状态。前台下单在业务账预占，仓库作业在实物账扣减，两边通过 MQ 异步消息高频同步、持续对账。</li>
           </ul>
-          <p>前台下单在业务账预占，仓库作业在实物账扣减，两边通过 MQ 异步消息高频同步、持续对账。</p>
 
-          <h3>2. 全链路“在途库存（In-Transit Inventory）”</h3>
-          <p>在包含数十个区域仓、上千个前置仓的履约网络里，<strong>任何时刻都有大量高价值配件不在货架上，而是处于高速公路干线车或末端骑手箱中</strong>。WMS 必须像管理货架现货一样，将<strong>采购在途、仓间调拨/补货在途、逆向退货在途、配送待签收在途</strong>管成清晰的虚拟账本：</p>
+          <p>在包含数十个区域仓、上千个前置仓的履约网络里，<strong>任何时刻都有大量高价值配件跑在高速公路干线车或末端骑手箱中</strong>。WMS 必须把<strong>采购在途、仓间调拨/补货在途、逆向退货在途、配送待签收在途</strong>管成清晰的<strong>全链路在途库存（In-Transit Inventory）</strong>，解决三个硬问题：</p>
           <ul>
             <li><strong>防重复补货</strong>：假设前置仓某款机油安全水位为 50 桶，架上剩余 10 桶，但区域仓昨晚发出的 40 桶已在干线途中（在途 = 40）。把在途数纳入计算，系统才不会误判缺货而重复下达补货单，减少积压与资金占用。</li>
             <li><strong>支撑“在途可售（ATP）”与越库</strong>：货架缺货但补货车 1 小时后即可到站，且车上已配载该件时，前置仓可提前锁定在途库存接下急单，卸车后直接越库交由骑手派送。</li>
             <li><strong>追踪途损与 SN 核销</strong>：区域仓发出 10 块电瓶，前置仓收货扫码只有 9 块。缺失的 1 块对应哪个 SN 码、在哪一趟车次出现异常、向谁发起理赔，都需要依托在途账本完成核销闭环。</li>
           </ul>
 
-          <hr>
-
-          <h2 id="core-expiry-count" tabindex="-1">核心功能 3：效期批次管控、不停业盘点与逆向鉴损</h2>
-
-          <p>如果说入库和在途解决的是“把货管进来”，那么库内运营最具挑战的，是下面三项高频作业。</p>
+          <h3>重点 2：多品类效期管控与全链路批次召回</h3>
+          <p>汽配的效期规则远比普通日用品复杂，并且贯穿“收货卡允收 → 库内阶梯预警与冻结 → 出库卡 FEFO 与允出”整条链路：</p>
 
           <figure class="diagram-card">
             <div class="diagram-stage">
               <img src="assets/fig4-expiry-recall.svg" alt="效期阶梯预警与全链路批次召回图：机油刹车油保质期、轮胎 DOT 年份、蓄电池补电周期及缺陷批次一键全网冻结与修理厂追溯" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 04｜多品类效期阶梯监控与全链路批次召回</strong></span>
+              <span class="diagram-caption"><strong>图 05｜汽配难点 02：多品类效期阶梯监控与全链路批次召回</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig4-expiry-recall.png" download="图4_效期阶梯预警与全链路批次召回_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig4-expiry-recall.png" download="图5_效期阶梯预警与全链路批次召回_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
 
-          <h3>1. 效期阶梯预警与一键精准召回</h3>
           <ul>
-            <li><strong>多品类效期自动监控与冻结</strong>：机油、刹车油、防冻液看保质期；轮胎看 <strong>DOT 生产年份</strong>（橡胶会随时间老化，修理厂普遍拒收旧年份胎）；蓄电池看<strong>在库静置补电周期</strong>。WMS 按品类自动执行<strong>阶梯式临期预警</strong>：临期提醒运营促销消化，电瓶到期自动派发库内补电任务。一旦触碰过期或亏电红线，系统自动<strong>冻结禁售</strong>，避免过期件流入维修端影响行车安全。</li>
-            <li><strong>全链路批次追溯与质量召回</strong>：若某品牌某一批次的刹车片或机滤出现质量缺陷，凭<strong>批次号（Lot No.）</strong>即可快速定位全网涉事仓库和具体货位，并对在库批次执行<strong>一键整批冻结</strong>。同时依托出库批次与 SN 绑定记录，可以快速导出已发往的修理厂清单，支撑精准召回。</li>
+            <li><strong>多品类效期自动监控与冻结</strong>：机油、刹车油、防冻液看保质期（发往大客户或连锁门店还叠加允出剩余保质期红线）；轮胎看 <strong>DOT 生产年份</strong>（橡胶会随时间老化，修理厂普遍拒收旧年份胎）；蓄电池看<strong>在库静置补电周期</strong>。WMS 按品类自动执行<strong>阶梯式临期预警</strong>——临期提醒运营促销消化，电瓶到期自动派发库内补电任务；一旦触碰过期或亏电红线，系统自动<strong>冻结禁售</strong>，守住行车安全。</li>
+            <li><strong>全链路批次追溯与一键精准召回</strong>：若某品牌某一批次的刹车片或机滤爆出质量缺陷，凭<strong>批次号（Lot No.）</strong>即可快速定位全网涉事仓库和具体货位，并对在库批次执行<strong>一键整批冻结</strong>；同时依托出库批次与 SN 绑定记录，秒级导出已发往的修理厂清单，支撑精准召回。</li>
           </ul>
 
-          <h3>2. 不停业精细盘点（Cycle Count）</h3>
-          <p>城市前置仓每天连续营业十余小时，很难关门停单做全仓大盘点，停单会直接影响周边修理厂的交付。WMS 通常组合三种机制，实现<strong>边履约、边校验账实</strong>：</p>
-          <ul>
-            <li><strong>动碰盘点</strong>：当天哪个库位发生过拣货、退货、移库或报缺，系统就自动生成轻量盘点任务，趁现场记忆清晰及时核对，把误差消灭在早期。</li>
-            <li><strong>ABC 循环盘点</strong>：高价值、高周转的 A 类爆款（如高端全合成机油、热销电瓶）按周甚至按日抽盘，冷门件按月轮盘。</li>
-            <li><strong>盲盘（Blind Count）与复盘</strong>：PDA 隐藏系统账面数量，要求库管员逐件清点或逐个扫 SN 码，避免“照着系统数回填”。发现盘盈盘亏后，自动进入复盘、审批与财务调账闭环。</li>
-          </ul>
-
-          <h3>3. 逆向退货与质保鉴损（RMA）</h3>
-          <p>汽配行业的退货率天然较高，常见原因包括买错型号、装车试装未排除故障或车主取消维修。退回件包装是否沾染油污、有无装车划痕、能否作为良品再次走<strong>智能库位推荐</strong>上架二次销售，还是转入“瑕疵折价区”或“供应商三包索赔区”，都依赖 WMS 进行规范的鉴损定级与分流。</p>
-
-          <hr>
-
-          <h2 id="core-outbound" tabindex="-1">核心功能 4 &amp; 5：双轨出库调度与设备协同监控</h2>
-
-          <h3>4. 双轨出库调度（Outbound）</h3>
-          <ul>
-            <li><strong>中心仓 / 区域仓大波次作业</strong>：向下级前置仓进行大批量干线补货时，货量大、品项多，采用 <strong>Wave Planning（波次规划）</strong> 与播种墙分拣，优先追求整体吞吐效率。</li>
-            <li><strong>城市前置仓“单单极速直通”</strong>：响应修理厂急单时等不及凑波次。订单进入系统后 PDA 实时提示，拣货员通常在几分钟内完成拣选复核并交付骑手。</li>
-            <li><strong>严守 FEFO 与批次溯源</strong>：出库环节执行 <strong>FEFO（先到期先出）</strong> 并叠加<strong>允出效期校验</strong>（例如发往大客户或连锁门店的油液剩余保质期不得低于约定比例），同时强制扫描 <strong>SN 码与批次号</strong>绑定订单留痕。发错一块刹车片，就可能让修理厂工位空等数小时，直接损害客户信任。</li>
-          </ul>
-
-          <h3>5. 设备协同与账实监控对账</h3>
-          <p>向下联动 PDA 扫码枪与中心仓自动化分拣线；向上打通 <strong>OMS</strong>、<strong>库存中心</strong> 和 <strong>EPC（电子配件目录）</strong>；向外衔接 <strong>TMS（干线车队与末端骑手排线调度）</strong>；同时持续监控异步同步链路的健康度与双账一致性。</p>
+          <h3>重点 3：设备协同与上下游系统打通</h3>
+          <p>WMS 从来不是一座信息孤岛：向下联动 PDA 扫码枪与中心仓自动化分拣线；向上打通 <strong>OMS</strong>、<strong>库存中心</strong>和 <strong>EPC（电子配件目录）</strong>；向外衔接 <strong>TMS（干线车队与末端骑手排线调度）</strong>；同时持续监控异步同步链路的健康度，兜底双账一致性。</p>
 
           <div class="callout amber">
-            <div class="callout-title">中篇预告：清晰的业务流程，为何上线半年后容易演变成“大泥球”？</div>
-            <p>看完这套业务流程，很多工程师的第一反应是：“建几张表做增删改查，一两个月就能上线。”但随着仓网和规则扩张，不少团队在上线半年后就会反复遭遇数千行上帝 Service、幽灵库存、僵尸在途，以及实物账与业务账偏差等问题。中篇我们复盘没有引入<strong>领域驱动设计</strong>时最常出现的 5 个架构隐患。</p>
+            <div class="callout-title">中篇预告：清晰的“五步主线 + 三大重点”，为何上线半年后容易演变成“大泥球”？</div>
+            <p>看完这套业务流程，很多工程师的第一反应还是：“建几张表做增删改查，一两个月就能上线。”但随着仓网和规则扩张，不少团队在上线半年后就会反复遭遇数千行上帝 Service、幽灵库存、僵尸在途，以及实物账与业务账偏差等问题。中篇我们复盘没有引入<strong>领域驱动设计</strong>时最常出现的 5 个架构隐患。</p>
           </div>
         </div>
 
         <nav class="ep-pager" aria-label="上下篇切换">
           <a class="prev" href="index.html">
             <span class="dir">← 返回目录</span>
-            <span class="ep-t">汽配 WMS 四部曲总览与 11 张配图库</span>
+            <span class="ep-t">汽配 WMS 四部曲总览与 12 张配图库</span>
           </a>
           <a class="next" href="part2.html">
             <span class="dir">继续阅读中篇 →</span>
@@ -278,10 +328,8 @@
         <div class="toc-title">本篇目录</div>
         <a href="#opening">举升机等不了（开场）</a>
         <a href="#warehouse-network">一、三级仓网与三条调度动脉</a>
-        <a href="#core-inbound">二、PDA 扫码入库与库位推荐</a>
-        <a href="#core-inventory">双层库存与全链路在途</a>
-        <a href="#core-expiry-count">效期批次、不停业盘点与鉴损</a>
-        <a href="#core-outbound">双轨出库与设备协同</a>
+        <a href="#wms-five-steps">二、WMS 五步核心主线</a>
+        <a href="#wms-challenges">三、三大汽配重点（难点）</a>
       </aside>
     </main>
 

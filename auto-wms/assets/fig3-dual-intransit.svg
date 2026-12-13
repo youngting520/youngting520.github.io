@@ -56,7 +56,7 @@
   <rect width="1080" height="1080" fill="url(#glowIndigo)"/>
   <!-- Header -->
   <rect x="56" y="46" width="254" height="34" rx="17" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="183" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 核心功能 02</text>
+  <text x="183" y="69" text-anchor="middle" fill="#38BDF8" font-size="16" font-weight="700" class="sans">上篇 · 汽配难点 01</text>
   <text x="56" y="128" fill="#F8FAFC" font-size="38" font-weight="800" class="sans" letter-spacing="0.5">双层库存体系与全链路在途库存</text>
   <line x1="56" y1="150" x2="1024" y2="150" stroke="#334155" stroke-width="1.5"/>
   <!-- Top Half: Dual Inventory Systems -->
@@ -146,5 +146,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 03 / 11 · 双账协同与在途管理</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 04 / 12 · 双账协同与在途管理</text>
 </svg>

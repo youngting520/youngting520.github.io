@@ -102,25 +102,25 @@
 
   <!-- Row 2 of 3 Contexts -->
   <rect x="84" y="618" width="292" height="174" rx="16" fill="#172554" stroke="#818CF8" stroke-width="2.2"/>
-  <rect x="104" y="638" width="118" height="28" rx="7" fill="#4F46E5"/>
-  <text x="163" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">入库与逆向</text>
-  <text x="104" y="698" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">入库与鉴损上下文</text>
-  <text x="104" y="732" fill="#C7D2FE" font-size="17" class="sans">• PDA 核数与库位推荐</text>
+  <rect x="104" y="638" width="136" height="28" rx="7" fill="#4F46E5"/>
+  <text x="172" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">主线 ①~③</text>
+  <text x="104" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">入库与质检上架上下文</text>
+  <text x="104" y="732" fill="#C7D2FE" font-size="17" class="sans">• 扫码核数/验货/智能上架</text>
   <text x="104" y="760" fill="#C7D2FE" font-size="17" class="sans">• 退货鉴损定级分流</text>
 
   <rect x="394" y="618" width="292" height="174" rx="16" fill="#1E1B4B" stroke="#A78BFA" stroke-width="2.2"/>
-  <rect x="414" y="638" width="118" height="28" rx="7" fill="#7C3AED"/>
-  <text x="473" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">库内精准控账</text>
-  <text x="414" y="698" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">效期与盘点上下文</text>
-  <text x="414" y="732" fill="#DDD6FE" font-size="17" class="sans">• 盲盘 / 动碰 / 循环盘</text>
+  <rect x="414" y="638" width="136" height="28" rx="7" fill="#7C3AED"/>
+  <text x="482" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">主线 ④ + 效期</text>
+  <text x="414" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">库内作业与效期上下文</text>
+  <text x="414" y="732" fill="#DDD6FE" font-size="17" class="sans">• 移库补货 · 动碰/盲盘</text>
   <text x="414" y="760" fill="#DDD6FE" font-size="17" class="sans">• 临期冻结与批次召回</text>
 
   <rect x="704" y="618" width="292" height="174" rx="16" fill="#0F2F2E" stroke="#2DD4BF" stroke-width="2.2"/>
-  <rect x="724" y="638" width="118" height="28" rx="7" fill="#0D9488"/>
-  <text x="783" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">双轨极速履约</text>
-  <text x="724" y="698" fill="#F8FAFC" font-size="23" font-weight="800" class="sans">履约作业上下文</text>
-  <text x="724" y="732" fill="#99F6E4" font-size="17" class="sans">• 大仓波次播种分拣</text>
-  <text x="724" y="760" fill="#99F6E4" font-size="17" class="sans">• 前置仓 2 分钟急单</text>
+  <rect x="724" y="638" width="160" height="28" rx="7" fill="#0D9488"/>
+  <text x="804" y="658" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="800" class="sans">主线 ⑤ · 双轨履约</text>
+  <text x="724" y="698" fill="#F8FAFC" font-size="22" font-weight="800" class="sans">出库履约上下文</text>
+  <text x="724" y="732" fill="#99F6E4" font-size="17" class="sans">• 大仓波次 · 前置仓急单</text>
+  <text x="724" y="760" fill="#99F6E4" font-size="17" class="sans">• FEFO 拣货与复核打包</text>
 
   <!-- Arrow -> ACL Bottom -->
   <line x1="540" y1="822" x2="540" y2="852" stroke="#10B981" stroke-width="3" marker-end="url(#arrGreen)"/>
@@ -136,5 +136,5 @@
   <!-- Footer -->
   <line x1="56" y1="1020" x2="1024" y2="1020" stroke="#1E293B" stroke-width="1.5"/>
   <text x="56" y="1052" fill="#64748B" font-size="17" font-weight="600" class="sans">汽配后市场 WMS × 领域驱动设计</text>
-  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 06 / 11 · 限界上下文与防腐层</text>
+  <text x="1024" y="1052" text-anchor="end" fill="#64748B" font-size="17" font-weight="600" class="sans">图 07 / 12 · 限界上下文与防腐层</text>
 </svg>

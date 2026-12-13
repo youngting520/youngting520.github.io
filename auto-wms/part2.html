@@ -24,8 +24,8 @@
 
     <nav class="series-bar" aria-label="系列导航">
       <span class="series-bar-label">汽配 WMS 四部曲：</span>
-      <a class="series-pill" href="index.html">总览与 11 张配图</a>
-      <a class="series-pill" href="part1.html">上篇 · 仓网与五大功能</a>
+      <a class="series-pill" href="index.html">总览与 12 张配图</a>
+      <a class="series-pill" href="part1.html">上篇 · 仓网与五步主线</a>
       <a class="series-pill active" href="part2.html" aria-current="page">中篇 · 传统架构五个问题</a>
       <a class="series-pill" href="part3.html">下篇 · 领域驱动设计实践</a>
       <a class="series-pill" href="part4.html">终篇 · AI 时代的价值重构</a>
@@ -38,7 +38,7 @@
             <a class="mode-tab active" href="part2.html" aria-current="page">完整图文版（含全景图）</a>
             <a class="mode-tab" href="part2-script.html">纯文字口播版（提词器友好）</a>
           </div>
-          <span class="mode-switch-hint">口播版已紧扣上篇五步主线与三大难点</span>
+          <span class="mode-switch-hint">图文版与口播版结构完全同步，可随时切换</span>
         </div>
 
         <header>
@@ -61,8 +61,8 @@
 
         <div id="post-content">
           <div class="lead-box" id="why-crud-breaks">
-            <p>上篇拆解了汽配后市场的三级仓网与 WMS 五大核心功能。在业务起步阶段，仓库数量少、商品形态简单，采用经典的<strong>三层架构（Controller → Service → DAO）+ 贫血模型（Anemic Domain Model）</strong>面向数据库表做增删改查（CRUD），配合严格的开发规范，完全可以快速交付并稳定运行。</p>
-            <p><strong>真正引发架构拐点的，是复杂度的叠加。</strong>一旦铺开三级仓网、接入百万级 SKU，同时叠加双层库存异步同步、多品类批次效期、跨仓在途调度和不停业盘点，传统面向表结构的写法维护成本会非线性攀升，往往集中暴露出五个典型问题。</p>
+            <p>上篇拆解了汽配后市场的三级仓网，以及 WMS 的<strong>“五步核心主线 + 三大汽配重点”</strong>。在业务起步阶段，仓库数量少、商品形态简单，采用经典的<strong>三层架构（Controller → Service → DAO）+ 贫血模型（Anemic Domain Model）</strong>面向数据库表做增删改查（CRUD），配合严格的开发规范，完全可以快速交付并稳定运行。</p>
+            <p><strong>真正引发架构拐点的，是复杂度的叠加。</strong>一旦铺开三级仓网、接入百万级 SKU，把入库、验货、上架、库内管理、出库五步主线，叠加上双层库存同步、全链路在途、多品类效期召回三大重点，传统面向表结构的写法维护成本会非线性攀升，往往集中暴露出五个典型问题。</p>
           </div>
 
           <figure class="diagram-card">
@@ -70,10 +70,10 @@
               <img src="assets/fig5-legacy-pain-points.svg" alt="没有领域驱动设计的传统汽配 WMS 五个典型问题：8000 行上帝 Service、概念混战、幽灵库存、僵尸在途、服务宕机与消息重复消费导致双账不一致" width="1080" height="1080">
             </div>
             <figcaption class="diagram-bar">
-              <span class="diagram-caption"><strong>图 05｜没有领域驱动设计：传统架构的 5 个典型问题全景</strong></span>
+              <span class="diagram-caption"><strong>图 06｜没有领域驱动设计：传统架构的 5 个典型问题全景</strong></span>
               <span class="diagram-actions">
                 <button type="button" class="btn-tool js-zoom">放大预览</button>
-                <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图5_传统架构的五个典型问题_1080x1080.png">下载 1080×1080 PNG</a>
+                <a class="btn-tool primary" href="assets/fig5-legacy-pain-points.png" download="图6_传统架构的五个典型问题_1080x1080.png">下载 1080×1080 PNG</a>
               </span>
             </figcaption>
           </figure>
@@ -82,11 +82,11 @@
 
           <h2 id="pit-1" tabindex="-1">问题 1：8000 行上帝 Service，改一条规则牵一发而动全身</h2>
 
-          <p>在汽配仓里，修改库存和库位的业务入口非常多：PDA 扫码上架、退货鉴损重上架、跨仓调拨挂在途、收货核销在途、前置仓急单出库、动碰盘点调盈亏、临期和质量召回批量冻结、电瓶亏电冻结充电等。</p>
+          <p>根因很简单：<strong>数据和规则分家了。</strong>在汽配仓里，修改库存和库位的业务入口非常多：入库收货核数、验货不良品分流、退货鉴损重上架、智能上架绑定、大仓存储区向快拣位补货移库、跨仓调拨挂在途、收货核销在途、前置仓急单出库与复核拦截、动碰盘点调盈亏、临期和质量召回批量冻结、电瓶亏电冻结充电等。</p>
 
           <p>在传统的贫血模型里，实体类（DO / POJO）通常只承担数据载体角色，只有 <code>getter/setter</code>，业务校验散落在各个 Service 方法中。随着迭代推进，项目里很容易逐渐膨胀出数千行（例如动辄 5000~8000 行）的 <code>InventoryService</code> 和 <code>LocationService</code>。</p>
 
-          <p>如果运营提出一条合理的新规：“正在盘点锁定的货位禁止被上架推荐选中；过期和召回批次严禁被急单预占。”开发往往需要全局检索几十处直接更新库存表的 SQL。只要漏改一处，就可能把带油污的退货件或已冻结批次发往修理厂，引发客诉和安全隐患。</p>
+          <p>如果运营提出一条合理的新规：“正在盘点锁定的货位禁止被上架和移库推荐选中；过期和召回批次严禁被急单预占。”开发往往需要全局检索几十处直接更新库存表的 SQL。只要漏改一处，就可能把带油污的退货件或已冻结批次发往修理厂，引发客诉和安全隐患。</p>
 
           <hr>
 
@@ -97,7 +97,7 @@
           <ul>
             <li><strong>同样叫“零件号”</strong>：修理厂口头报的是车型 <strong>OE 码</strong>；上游目录匹配出博世、天合、菲罗多等可互换替代的<strong>品牌 SKU</strong>；仓库货架上 PDA 扫码管理的，则是具体某一盒带 <strong>SN 序列号</strong> 和<strong>批次号</strong>的实物。</li>
             <li><strong>同样叫“库存”</strong>：仓内实物现货、中台逻辑可售、订单预占、盘点冻结、采购在途、调拨在途、退货在途全挤在一张几十个字段的宽表里。</li>
-            <li><strong>同样叫“单据”</strong>：前置仓急送单、同城平调单、夜间纵向补货单、修理厂试装借出单、坏件三包退换单、盘点盈亏调整单，全塞进同一张 <code>t_wms_order</code> 表，靠十几个 <code>order_type</code> 和 <code>biz_flag</code> 分支打补丁。</li>
+            <li><strong>同样叫“单据”</strong>：前置仓急送单、同城平调单、夜间纵向补货单、仓内补货移库单、修理厂试装借出单、坏件三包退换单、盘点盈亏调整单，全塞进同一张 <code>t_wms_order</code> 表，靠十几个 <code>order_type</code> 和 <code>biz_flag</code> 分支打补丁。</li>
           </ul>
 
           <p>仓库经理说的“移库”、采购说的“退供”、财务说的“货权转移”在代码里彼此缠绕，到处出现 <code>if (type == 4 &amp;&amp; flag == 9)</code> 这样缺少业务语义的隐晦判断，只有资深维护者才敢改动。</p>
@@ -119,7 +119,7 @@
 
           <div class="callout warn">
             <div class="callout-title">供应链研发团队最常见、也最耗费精力的生产隐患</div>
-            <p>WMS 维护实物库存，中台库存中心维护业务总库存，两者通常依赖异步消息（MQ）保持最终一致。若缺少严谨的容错与对账机制，网络抖动、发版重启或下游超时都可能让两套账迅速出现偏差（图 05 重点标出了最常触发生产事故的前两类情形）。</p>
+            <p>WMS 维护实物库存，中台库存中心维护业务总库存，两者通常依赖异步消息（MQ）保持最终一致。若缺少严谨的容错与对账机制，网络抖动、发版重启或下游超时都可能让两套账迅速出现偏差（图 06 重点标出了最常触发生产事故的前两类情形）。</p>
           </div>
 
           <table>
@@ -160,12 +160,12 @@
 
           <p>汽配供应链的业务规则迭代频率很高，几乎每个季度都会引入新约束：</p>
           <ul>
-            <li><strong>库位推荐</strong>：冬夏换季需要切换快拣区，接入新能源三电配件又带来新的安全隔离规范；</li>
+            <li><strong>上架与移库规则</strong>：冬夏换季需要切换快拣区，接入新能源三电配件又带来新的安全隔离规范；</li>
             <li><strong>品类效期分化</strong>：机油看保质期、轮胎看 DOT 生产年份、电瓶看在库静置补电周期，大客户还常提出定制的允收与允出红线；</li>
             <li><strong>多级寻源与新业态</strong>：缺货寻源优先级频繁调整，业务还要从标准易损件扩展到<strong>全车件</strong>，并支持<strong>加盟门店共享库存</strong>与<strong>中心仓越库直发</strong>。</li>
           </ul>
 
-          <p>如果把寻源、在途、上架、效期、盘点、TMS 派车和财务过账全部耦合在臃肿的大事务里，每次变更都伴随着较高的回归风险。开发不敢触碰老逻辑，只能不断在表层打补丁。久而久之，系统逐渐僵化成难以重构的<strong>“大泥球”</strong>，原本一周可上线的新需求被拉长到一两个月，技术架构反过来制约了业务演进。</p>
+          <p>如果把寻源、在途、验货、上架、移库、盘点、效期、复核发运、TMS 派车和财务过账全部耦合在臃肿的大事务里，每次变更都伴随着较高的回归风险。开发不敢触碰老逻辑，只能不断在表层打补丁。久而久之，系统逐渐僵化成难以重构的<strong>“大泥球”</strong>，原本一周可上线的新需求被拉长到一两个月，技术架构反过来制约了业务演进。</p>
 
           <div class="callout tip">
             <div class="callout-title">下篇预告：如何把混乱的“大通铺”改造成边界清晰的仓配架构？</div>
@@ -176,7 +176,7 @@
         <nav class="ep-pager" aria-label="上下篇切换">
           <a class="prev" href="part1.html">
             <span class="dir">← 回到上篇</span>
-            <span class="ep-t">汽配“30 分钟极速达”背后：三级仓网与 WMS 五大核心功能</span>
+            <span class="ep-t">汽配“30 分钟极速达”背后：三级仓网与 WMS 五步主线 + 三大难点</span>
           </a>
           <a class="next" href="part3.html">
             <span class="dir">继续阅读下篇 →</span>
