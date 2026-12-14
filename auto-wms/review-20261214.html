@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 时代，DDD 还有什么价值？｜汽配 WMS 三分钟口播稿评审</title>
+<meta name="description" content="对 Gemini 版微信视频号口播稿的评审。用一笔机油订单讲清领域建模、仓内实物账和 AI 代码的独立验收。">
+<style>
+:root{--paper:#fbfaf6;--ink:#172e2e;--muted:#526565;--rule:#d3dcd6;--jade:#086258;--hot:#9e3d1b;--cream:#f8ede1;--mint:#e8f3ed}
+*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:924px;margin:auto;padding:44px 48px 64px}header{border-top:5px solid var(--ink)}.kicker,.meta,.links,small,footer,.note{font-size:14px;line-height:1.75;color:var(--muted)}.kicker,.links{display:flex;gap:8px 16px;align-items:baseline;flex-wrap:wrap}.kicker{justify-content:space-between;padding:15px 0}a{color:var(--jade);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8cb8b0}a:hover{text-decoration-color:currentColor}h1,h2,h3{line-height:1.4;text-wrap:pretty}h1,h2{font-family:"Songti SC","STSong",serif;letter-spacing:.01em}h1{font-size:clamp(31px,5.6vw,48px);margin:14px 0 4px}h2{font-size:clamp(24px,4vw,32px);margin:10px 0}h3{font-size:20px;margin:27px 0 7px}p{margin:9px 0 13px}.intro{font-size:20px;line-height:1.78;margin:21px 0 24px}.num{font-weight:700;color:var(--hot);font-size:14px;letter-spacing:.06em}
+section{border-top:1px solid var(--rule);padding:33px 0 38px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:22px 0 25px}nav a{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-top:1px solid var(--rule);font-size:16px;font-weight:600;text-decoration:none}nav a:hover{background:var(--mint)}nav b{font:600 15px/1.2 ui-monospace,monospace;color:var(--hot)}
+.tag{font-size:13px;padding:3px 7px;background:var(--cream);color:var(--hot);border-radius:4px;vertical-align:2px;margin-right:8px;white-space:nowrap}.tag.alt{background:var(--mint);color:var(--jade)}.links{margin:6px 0 17px}.links a{white-space:nowrap}
+blockquote,aside{margin:20px 0 0;padding:18px 24px 18px 26px;border-left:3px solid var(--jade);background:var(--mint)}blockquote{font-size:18px;line-height:1.93}blockquote .num{color:var(--jade);display:block;margin-bottom:6px}blockquote p:last-child,aside p:last-child{margin-bottom:0}aside{background:var(--cream);border-color:var(--hot);font-size:16px}
+ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:var(--jade);font-weight:700}code{font-size:.88em;background:#e9eeeb;padding:.12em .32em;border-radius:3px;font-family:ui-monospace,Menlo,monospace}table{width:100%;border-collapse:collapse;margin:15px 0 10px;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left;width:36%}thead{background:var(--ink);color:#fff}tbody tr.good{background:var(--mint)}tbody tr.bad{background:var(--cream);color:#872e14}td:last-child{font-weight:700}footer{border-top:1px solid var(--rule);padding-top:18px}footer a{font-weight:600}.note{margin-top:14px}.top{float:right}
+@media(max-width:640px){main{padding:21px 19px 45px}body{font-size:16px}nav{grid-template-columns:1fr}nav a{padding:10px 0}h1{font-size:clamp(22px,6.9vw,31px)}h3{font-size:18px}.intro,blockquote{font-size:17px}blockquote,aside{padding:13px 15px}section{padding:25px 0 28px}th,td{padding:9px 3px}table{font-size:13px}th:first-child,td:first-child{width:30%;padding-left:6px}.links{gap:4px 12px}}
+@media print{body{background:white;font-size:11pt}main{padding:0;max-width:none}nav,.top{display:none}h2,h3,.links{break-after:avoid}aside,blockquote,table,tr{break-inside:avoid}section{padding:18px 0}a{color:inherit}*{print-color-adjust:exact}blockquote{font-size:11pt}}
+h1,h2,td:first-child{text-wrap:balance}
+.score th,.score td{text-align:left;vertical-align:top}
+.score th:first-child,.score td:first-child{width:25%}
+.score th:nth-child(2),.score td:nth-child(2){width:16%;text-align:center;white-space:nowrap;font-weight:700}
+.score td:last-child{font-weight:400}
+.benefits td,.benefits th,.sequence td,.sequence th{text-align:left;vertical-align:top;font-weight:400}.sequence td:first-child,.sequence th:first-child{width:23%}.sequence td:last-child,.sequence th:last-child{width:30%}.benefits th,.sequence th{font-weight:700}
+.ledger td:last-child{font-size:1.12em}
+.ledger th:first-child,.ledger td:first-child{width:32%}
+@media(max-width:640px){.ledger th:first-child,.ledger td:first-child{width:33%}.score td:nth-child(2){padding-right:8px}}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<div class="kicker"><a href="https://youngting520.github.io/auto-wms/index.html">汽配仓库管理系统实战四部曲 ↗</a><span>2026 年 12 月 14 日 · ChatGPT 评审</span></div>
+<h1>AI 时代，DDD <span style="white-space:nowrap">还有什么价值？</span></h1>
+<div class="meta">微信视频号 · Gemini 版三分钟口播稿 · 审稿意见</div>
+<p class="intro"><strong>综合评价 7.5 / 10。</strong>方向抓得很准，案例选得很好，但还不够言简意赅。最值得保留的是两笔账都显示「可售 8 桶」的案例。建议压缩 WMS 的架构细节，把时间留给一个更难的问题。AI 能写实现，也能写测试，团队靠什么判断它把账记对了？</p>
+<p>这份评审针对从「很多人问」开场、用 10 桶机油举例的单条短视频稿。原定顺序是先简述领域驱动设计（DDD），再介绍它对仓库管理系统（WMS）的帮助，最后重点讨论 AI 时代的价值。以下只讨论取舍和依据，不改写口播稿。</p>
+<table class="score" aria-label="六项口播评价">
+<thead><tr><th>评价维度</th><th>评分</th><th>主要评价</th></tr></thead>
+<tbody>
+<tr><td>开场吸引力</td><td>7/10</td><td>选题有吸引力，开场稍显套路。</td></tr>
+<tr><td>DDD 概念介绍</td><td>9/10</td><td>通俗、准确、容易理解。</td></tr>
+<tr><td>DDD 对 WMS 的帮助</td><td>7/10</td><td>内容全面，技术名词过于密集。</td></tr>
+<tr><td>AI 时代 DDD 的价值</td><td>8/10</td><td>案例精彩，观点还有提升空间。</td></tr>
+<tr><td>口播节奏</td><td>6/10</td><td>篇幅明显超时，信息密度过高。</td></tr>
+<tr><td>结尾升华</td><td>8/10</td><td>有记忆点，能够呼应主题。</td></tr>
+</tbody>
+</table>
+<nav aria-label="评审目录">
+<a href="#opening"><b>01</b>开场的悬念</a>
+<a href="#ddd"><b>02</b>DDD 的一句话定义</a>
+<a href="#wms"><b>03</b>WMS 的取舍与技术核对</a>
+<a href="#ai"><b>04</b>AI 时代的三层价值</a>
+<a href="#order"><b>05</b>用一笔订单串起全片</a>
+<a href="#timing"><b>06</b>口播时长与篇幅</a>
+<a href="#focus"><b>07</b>整条视频的核心问题</a>
+</nav>
+</header>
+
+<section id="opening">
+<span class="num">01　开场</span>
+<h2>最精彩的内容出现得太晚</h2>
+<p>原稿用「现在 AI 写代码这么快，DDD 领域驱动设计是不是已经过时了？」开场。问题有争议性，也符合程序员当下的关注点。接下来预告「不到三分钟，讲透三件事」，却让这条视频最有特色的业务案例等了两分多钟才出现。</p>
+<blockquote>为什么两笔库存账，前台都显示可售 8 桶，一笔完全正确，另一笔却可能导致超卖？为什么 AI 写的测试还全部通过了？</blockquote>
+<p>这个悬念有反直觉的结果，有具体的仓库场景，还能直接引出 AI 编程的风险。建议开头只抛出矛盾，正文仍按 DDD、WMS、AI 的顺序推进，最后揭晓答案。观众从第一句就知道接下来要解开哪道题。</p>
+</section>
+
+<section id="ddd">
+<span class="num">02　DDD 概念</span>
+<h2>第一段已经很好，基本不用动</h2>
+<blockquote>先和业务把规则对齐，再让代码长成业务的样子。</blockquote>
+<p>这是原稿里最适合口播的一句话。后面的三个要点也抓得准，统一业务语言、划清业务边界、集中管理核心规则。</p>
+<p>值得稍微加强的是<strong>领域建模</strong>。团队把现实业务中的对象、状态、行为和相互关系梳理出来，再用这个模型组织软件。这能为最后讨论 AI 如何理解业务做铺垫。</p>
+<p>第一段讲到这里就够了。实体、值对象、聚合根、领域服务等概念留给技术文章。<a href="https://youngting520.github.io/auto-wms/part3.html#what-is-ddd">对照第三篇的 DDD 定义</a>。</p>
+</section>
+
+<section id="wms">
+<span class="num">03　WMS 实战</span>
+<h2>第二段最需要做减法</h2>
+<h3>先让听众知道仓库究竟管什么</h3>
+<p>熟悉供应链系统的人能跟上原稿。普通程序员、技术管理者和关注 AI 编程的观众，听完「仓库管理系统」这个名称，可能还不知道它负责哪些事情。</p>
+<p>用一笔订单就能交代清楚。仓里有 10 桶机油，客户下单买了 2 桶，还没发货。<strong>仓管说有 10 桶，客服说只剩 8 桶。两个人都对。</strong>WMS 组织仓内的收货、拣货和发运，记录手上实际有多少货。库存中心处理订单预占，计算前台还能卖多少。</p>
+<p>这一幕同时讲清了 WMS 的职责、统一术语的必要性，以及为什么要划分系统边界。后面的 AI 案例还能沿用同一笔订单。</p>
+<div class="links"><a href="https://youngting520.github.io/auto-wms/part1.html#wms-five-steps">第一篇 · 仓内五步作业</a><a href="https://youngting520.github.io/auto-wms/part2.html#pit-2">第二篇 · 同一种货的几种数量</a></div>
+<h3>把技术名词换成听众能记住的业务问题</h3>
+<p>原稿在约 50 秒的预算里连续讲 CRUD、防腐层、聚合根、独立策略、领域事件、乐观锁、本地消息表和自动对账。这些细节适合放进配图或长文。口播可以集中讲下面三个变化。</p>
+<table class="benefits" aria-label="DDD 对仓库管理系统的帮助">
+<thead><tr><th>业务问题</th><th>DDD 带来的改善</th></tr></thead>
+<tbody>
+<tr><td>仓管和客服报出的数量不同</td><td>明确在库和可售的含义，让两边都知道该查哪本账。</td></tr>
+<tr><td>急单拦住了召回件，平调单却能调走</td><td>让急单和平调单共用库存分配校验，减少漏改。</td></tr>
+<tr><td>打包、发运、签收，何时扣账？</td><td>约定交接并确认发运时，WMS 扣减在库量，库存中心收到实发记录后核销预占。</td></tr>
+</tbody>
+</table>
+<div class="links"><a href="https://youngting520.github.io/auto-wms/part2.html#pit-1">第二篇 · 召回规则漏改</a><a href="https://youngting520.github.io/auto-wms/part3.html#summary-table">第三篇 · 各项机制解决的问题</a></div>
+<h3>两处技术表述需要校准</h3>
+<p><strong>一是「每个作业环节都是一个独立的核心领域」。</strong>这与<a href="https://youngting520.github.io/auto-wms/part3.html#move-1">第三篇的领域划分</a>直接冲突。原文划分了四个仓内执行域和两个协作域，入库、验货、上架属于同一个上下文。作业步骤和领域边界有不同的划分依据。</p>
+<p><strong>二是「全面采用 DDD 架构重构 WMS」。</strong><a href="https://youngting520.github.io/auto-wms/part3.html#conclusion">第三篇结尾</a>明确建议按业务复杂度选择做法。基础资料管理可以继续用 CRUD，库存分配、召回冻结、跨仓调拨等复杂业务更值得建模。并发控制、可靠投递与跨系统对账还需要相应的工程机制。若缺少实际全面重构的项目依据，建议保留案例的示例性质。</p>
+</section>
+
+<section id="ai">
+<span class="num">04　重点讨论</span>
+<h2>AI 时代，DDD 的价值还可以再讲深一层</h2>
+<h3>保留「两个可售 8&nbsp;桶」，<wbr>补全验收答案</h3>
+<p>这是整篇稿子最精彩的案例。沿用 Gemini 稿中的机油作为商品，假设没有冻结和其他占用，前台可售量等于库存中心总库存减去订单预占。发运后两种结果都在约定的同步时间结束后比较。</p>
+<table class="ledger" aria-label="同一订单在正常同步和漏收发运确认时的两种结果，单位为桶">
+<thead><tr><th>库存状态</th><th>WMS<br>在库</th><th>库存中心<br>总库存</th><th>订单<br>预占</th><th>前台<br>可售</th></tr></thead>
+<tbody>
+<tr><td>下单前</td><td>10</td><td>10</td><td>0</td><td>10</td></tr>
+<tr><td>下单预占后</td><td>10</td><td>10</td><td>2</td><td>8</td></tr>
+<tr class="good"><td>发运已同步</td><td>8</td><td>8</td><td>0</td><td>8</td></tr>
+<tr class="bad"><td>漏收发运确认</td><td>8</td><td>10</td><td>2</td><td>8</td></tr>
+<tr><td>漏收后误释放</td><td>8</td><td>10</td><td>0</td><td>10</td></tr>
+</tbody>
+</table>
+<p>正常同步时，8 − 0 = 8。漏收发运确认时，10 − 2 = 8。测试只查可售量，两种结果都会通过。如果之后错误释放预占，系统就可能把已发走的 2 桶再卖一次。</p>
+<blockquote><strong>AI 写的代码和测试，会错在同一个地方。</strong></blockquote>
+<p>这句话很有传播价值。接下来一定要回答，既然只查可售量不够，正确的验收标准是什么？<a href="https://youngting520.github.io/auto-wms/part4.html#wms-invariants">第四篇的库存对照表和验证方案</a>已经给出答案。</p>
+<ul>
+<li>WMS 和库存中心是否都记录了同一次实发 2 桶？</li>
+<li>正常同步后，库存中心总库存是否为 8 桶？</li>
+<li>这笔订单的预占是否已经清零？</li>
+<li>故意扣住发运消息，超过约定同步时间后，系统能否发现并报告差异？</li>
+</ul>
+<p>补上这几项，观众就能把这个案例带回自己的项目，检查 AI 生成的代码有没有把业务做对。</p>
+<h3>还值得追问，详细需求文档够不够？</h3>
+<p>原稿提出的三个方向都成立，分别是统一语言、独立验收和积累可复用的业务知识。但熟悉开发的听众可能会追问，<strong>如果把需求文档写得足够详细，让 AI 按照需求编程和测试，能不能也做到这些？</strong></p>
+<p>DDD 的特色在于把分散的业务知识组织成领域模型，让模型持续指导代码的组织和演进。这体现在同一套业务定义怎样影响实现、验收和未来的系统替换。建议按下面三个阶段展开。</p>
+<h3>第一，AI 编程之前，DDD 帮助团队定义问题</h3>
+<p>AI 可以给出多种合理实现，但仅凭「出库扣库存」很难确定一家企业的约定。哪些对象参与业务？谁有权修改库存？什么事件触发扣减？哪些状态允许转换？</p>
+<p>业务和技术人员共同确定这些规则，形成团队和 AI 都能使用的<a href="https://youngting520.github.io/auto-wms/part4.html#value-split">领域模型</a>。这比「消除 AI 的词义幻觉」更准确。有些分歧源于企业还没有确定规则，AI 无从推断团队最终会做出什么决定。</p>
+<h3>第二，AI 编程之后，DDD 帮助团队判断结果是否正确</h3>
+<p><strong>这一点最重要，应该占用最多的口播时间。</strong>如果实现和测试共同依赖一个错误假设，测试覆盖率再高也可能发现不了问题。团队可以先根据业务不变量和状态变化规则，独立确认每一步的预期结果，再把它们和历史异常案例写成验收用例。</p>
+<p>两个「可售 8 桶」已经足以讲透这个道理。当 AI 越来越擅长生成代码时，定义什么是正确、验证结果是否正确，会成为软件工程中越来越重要的能力。</p>
+<h3>第三，AI 重写系统时，DDD 帮助团队保留业务知识</h3>
+<p>口播里逐项列举领域知识库、规则库、验收用例和架构决策记录，听感容易像念幻灯片。建议保留<a href="https://youngting520.github.io/auto-wms/part4.html#asset-shift">第四篇最后的异常退货案例</a>。</p>
+<p>假设 AI 将来重写 WMS，发现旧系统收到两件退货，却只恢复了一件可售库存。它怎么知道旧代码漏记了一件，还是另一件商品损坏，质检没有放行？</p>
+<p>保留当时的业务规则、鉴损记录和验收用例，团队就能还原原因。已发运后撤单时可售量不变，收货鉴损后，只有完好的那件恢复可售。将来换了实现，同一笔退货仍可以验证新系统。这解释了领域知识为什么可能比某一代源代码更长寿。</p>
+</section>
+
+<section id="order">
+<span class="num">05　叙事结构</span>
+<h2>建议用同一笔订单贯穿始终</h2>
+<table class="sequence" aria-label="用十桶机油的订单串联整条视频">
+<thead><tr><th>视频阶段</th><th>业务场景</th><th>表达重点</th></tr></thead>
+<tbody>
+<tr><td>开场</td><td>两笔账都显示可售 8 桶，为什么一笔错了？</td><td>制造悬念</td></tr>
+<tr><td>介绍 DDD</td><td>仓管说有 10 桶，客服说有 8 桶</td><td>统一业务语言</td></tr>
+<tr><td>介绍 WMS</td><td>下单预占、仓内分配、打包发运</td><td>划清系统职责</td></tr>
+<tr><td>AI 的风险</td><td>漏收发运确认，测试依然通过</td><td>实现和测试可能共同犯错</td></tr>
+<tr><td>DDD 的价值</td><td>核对实发、总库存和预占</td><td>建立独立验收标准</td></tr>
+<tr><td>长期价值</td><td>退回 2 桶，只有 1 桶可以重新销售</td><td>保留业务知识和异常案例</td></tr>
+</tbody>
+</table>
+<blockquote><strong>前半段，两个数字不一样，10 和 8，却都是对的。<br>后半段，两个数字一模一样，都是 8，却有一笔账是错的。</strong></blockquote>
+<p>前者说明为什么需要领域建模，后者说明为什么需要独立的业务验收。这是整条视频最有潜力的前后呼应。</p>
+</section>
+
+<section id="timing">
+<span class="num">06　时长与篇幅</span>
+<h2>现稿按三分钟录制，时间不够</h2>
+<p>正文去掉标题、标点、空白和格式符号，保留数字与英文字母，约有 1,425 个字符。按每分钟 250～300 个字符粗估，需要 <strong>4 分 45 秒到 5 分 42 秒</strong>。技术名词、停顿和库存算例还会影响实际时长。原稿各段标注相加也有 3 分 20 秒。</p>
+<table aria-label="三分钟内的建议分段预算">
+<thead><tr><th>环节</th><th>建议时长</th><th>建议字数</th></tr></thead>
+<tbody>
+<tr><td>开场钩子</td><td>15 秒</td><td>60 字</td></tr>
+<tr><td>什么是 DDD</td><td>20 秒</td><td>80 字</td></tr>
+<tr><td>DDD 对 WMS 的帮助</td><td>35 秒</td><td>150 字</td></tr>
+<tr><td>AI 时代 DDD 的价值</td><td>95 秒</td><td>410 字</td></tr>
+<tr><td>总结与互动</td><td>10 秒</td><td>40 字</td></tr>
+<tr class="good"><td><strong>合计</strong></td><td><strong>2 分 55 秒</strong></td><td>740 字</td></tr>
+</tbody>
+</table>
+<p>建议优先删减 WMS 部分的实现细节，给 AI 部分留下足够的时间。以上为篇幅预算，实际时长以试读为准。</p>
+</section>
+
+<section id="focus">
+<span class="num">07　视频定位</span>
+<h2>让一笔真实业务说明软件工程的价值</h2>
+<p>这四篇文章最大的优势是有足够具体的业务场景。讲到业务理解、上下文工程和复杂度管理时，观众很难立刻判断这些概念和自己的工作有什么关系。现场算一笔订单，就能展示为什么一个看起来完全正确、甚至测试全部通过的系统，依然可能把库存算错。</p>
+<p>建议把整条视频集中在一个问题上。</p>
+<blockquote><strong>当 AI 已经能够帮我们写代码、写测试，甚至重构整个系统时，谁来定义这个系统应该做什么？又靠什么证明它做对了？</strong></blockquote>
+<p>用 DDD 和汽配 WMS 的案例回答这个问题，既能解释清楚领域建模，也能让观众从一笔订单中看见 AI 时代软件工程价值的变化。</p>
+</section>
+<footer><a class="top" href="#top">返回顶部 ↑</a><a href="https://youngting520.github.io/auto-wms/index.html">查看汽配 WMS 系列原文</a></footer>
+</main>
+</body>
+</html>
