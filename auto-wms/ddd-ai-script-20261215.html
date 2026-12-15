@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 都能写代码了，DDD 还有用吗？｜汽配 WMS 完整口播稿</title>
+<meta name="description" content="从一笔两桶机油的订单，看领域驱动设计如何帮助团队澄清需求、独立验收 AI 生成的代码，并在重写系统时保留业务知识。">
+<style>
+:root{--paper:#fbfaf6;--ink:#172e2e;--muted:#526565;--rule:#d3dcd6;--jade:#086258;--hot:#9e3d1b;--cream:#f8ede1;--mint:#e8f3ed}
+*{box-sizing:border-box}html{scroll-padding-top:1em}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.86 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:924px;margin:auto;padding:44px 48px 64px}header{border-top:5px solid var(--ink)}.kicker,.meta,.links,small,footer,.note{font-size:14px;line-height:1.75;color:var(--muted)}.kicker,.links{display:flex;gap:8px 16px;align-items:baseline;flex-wrap:wrap}.kicker{justify-content:space-between;padding:15px 0}a{color:var(--jade);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8cb8b0}a:hover{text-decoration-color:currentColor}h1,h2,h3{line-height:1.4;text-wrap:pretty}h1,h2{font-family:"Songti SC","STSong",serif;letter-spacing:.01em}h1{font-size:clamp(31px,5.6vw,48px);margin:14px 0 4px}h2{font-size:clamp(24px,4vw,32px);margin:10px 0}h3{font-size:20px;margin:27px 0 7px}p{margin:9px 0 13px}.intro{font-size:20px;line-height:1.78;margin:21px 0 24px}.num{font-weight:700;color:var(--hot);font-size:14px;letter-spacing:.06em}
+section{border-top:1px solid var(--rule);padding:33px 0 38px}
+blockquote,aside{margin:20px 0 0;padding:18px 24px 18px 26px;border-left:3px solid var(--jade);background:var(--mint)}blockquote{font-size:18px;line-height:1.93}blockquote .num{color:var(--jade);display:block;margin-bottom:6px}blockquote p:last-child,aside p:last-child{margin-bottom:0}aside{background:var(--cream);border-color:var(--hot);font-size:16px}
+ul,ol{margin:12px 0;padding-left:1.25em}li{margin-bottom:8px}li::marker{color:var(--jade);font-weight:700}code{font-size:.88em;background:#e9eeeb;padding:.12em .32em;border-radius:3px;font-family:ui-monospace,Menlo,monospace}table{width:100%;border-collapse:collapse;margin:15px 0 10px;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}th,td{padding:11px 9px;text-align:center;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left;width:36%}thead{background:var(--ink);color:#fff}tbody tr.good{background:var(--mint)}tbody tr.bad{background:var(--cream);color:#872e14}td:last-child{font-weight:700}footer{border-top:1px solid var(--rule);padding-top:18px}footer a{font-weight:600}.note{margin-top:14px}.top{float:right}
+@media(max-width:640px){main{padding:21px 19px 45px}body{font-size:16px}h1{font-size:clamp(22px,6.9vw,31px)}h3{font-size:18px}.intro,blockquote{font-size:17px}blockquote,aside{padding:13px 15px}section{padding:25px 0 28px}th,td{padding:9px 3px}table{font-size:13px}th:first-child,td:first-child{width:30%;padding-left:6px}.links{gap:4px 12px}}
+@media print{body{background:white;font-size:11pt}main{padding:0;max-width:none}nav,.top{display:none}h2,h3,.links{break-after:avoid}aside,blockquote,table,tr{break-inside:avoid}section{padding:18px 0}a{color:inherit}*{print-color-adjust:exact}blockquote{font-size:11pt}}
+h1,h2,h3{text-wrap:balance}h3{color:var(--jade)}header{padding-bottom:14px}nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin:16px 0 8px}
+article strong{color:var(--jade)}.emphasis{background:var(--mint);padding:13px 16px;border-left:3px solid var(--jade);font-size:1.1em;margin:20px 0 0}
+#notes{border-top:3px solid var(--ink)}#notes td:first-child,#notes th:first-child{width:22%}#notes td:nth-child(2){text-align:left}#notes h3{color:var(--ink)}
+@media(max-width:640px){main{padding-inline:16px}nav{gap:6px 15px}h1{font-size:clamp(23px,6.8vw,31px)}.emphasis{padding:12px 14px}}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<div class="kicker"><a href="index.html">汽配仓库管理系统实战四部曲 ↗</a><span>2026 年 12 月 15 日</span></div>
+<h1>AI 都能写代码了，<wbr>DDD 还有用吗？</h1>
+<div class="meta">微信视频号 · 完整口播稿 · 预计 7～9 分钟</div>
+<p class="note">库存案例采用有真实工程依据的故障模拟，用来说明库存验收中的盲区。</p>
+<nav aria-label="页内导航"><a href="#opening">开场</a><a href="#ddd">DDD</a><a href="#wms">WMS 实践</a><a href="#ai">AI 时代的价值</a><a href="#ending">结尾</a><a href="#notes">录制建议</a></nav>
+</header>
+<article aria-label="完整口播稿">
+<section id="opening">
+<h2>开场钩子</h2>
+<p>仓管说，仓库里还有十桶机油。客服说，只剩八桶了。</p>
+<p>两个数不一样，两个人都说对了。</p>
+<p>等骑手拿走两桶，仓管和客服都说还剩八桶。这回数字对上了，账反倒可能错了。</p>
+<p>更有意思的是，库存中心哪怕漏记了这笔出库，AI 写的测试也可能照样通过。</p>
+<p>现在 AI 写代码这么快，DDD，也就是领域驱动设计，还有用吗？</p>
+<p>咱们就拿这笔订单，看看那个“八”到底藏住了什么。</p>
+</section>
+<section id="ddd">
+<h2>第一段：什么是 DDD？</h2>
+<p>我理解的 DDD，核心就一句话。</p>
+<p><strong>先和业务把规则对齐，再让代码长成业务的样子。</strong></p>
+<p>大型汽配企业管理的配件，细分到品牌、型号和规格，可能有上百万种。</p>
+<p>货放在哪儿、从哪个货架拣、什么时候发出去，这些仓内作业都归仓库管理系统，也就是 WMS 管。</p>
+<p>一家修理厂下了张急单，要两桶机油，希望半小时送到。附近的前置仓里，这款机油正好有十桶，都能卖。</p>
+<p>一接到订单，库存中心就替修理厂留出两桶，这叫预占。所以客服一查，还能卖八桶。</p>
+<p>可这时候，仓管可能连货架都还没走到。仓里当然还是十桶。</p>
+<p>同样叫库存，仓管说的是在库量，归 WMS 记。客服说的是可售量，归库存中心算。</p>
+<p>把这两个数分清楚，再说清楚谁管哪本账，这就是 DDD 里讲的<strong>通用语言和业务边界</strong>。</p>
+</section>
+<section id="wms">
+<h2>第二段：DDD 到底给 WMS 带来了什么帮助？</h2>
+<p>那代码怎么才能长成业务的样子？</p>
+<p>假设厂家召回了另一批机油。</p>
+<p>开发在修理厂急单的流程里加了拦截，测试也过了。结果第二天，门店开了张调拨单，照样把这批油调走了。</p>
+<p>你想想，<strong>厂家召回的是这批油，跟你开的是哪种单子有什么关系？</strong></p>
+<p>这句话其实就告诉我们，规则该写在哪儿。</p>
+<p>在这套 WMS 里，急单和调拨单都要通过库存模块来分配货物。库存模块在分配前统一检查，凡是因召回被冻结的批次，一律不能分配。</p>
+<p>明天让 AI 加一个售后补发功能，只要走同一个分配入口，这条规则就管用。</p>
+<p>要是 AI 绕过这个入口，直接去改库存表，评审代码时，你也知道该拦在哪儿了。</p>
+</section>
+<section id="ai">
+<h2>第三段：AI 时代，DDD 还有哪些价值？</h2>
+<p>所以，到了 AI 时代，我觉得 DDD 有三个地方特别值钱。</p>
+<h3 id="model">第一，帮我们把需求里没说清楚的地方问出来</h3>
+<p>比如，“出库扣库存”。</p>
+<p>就这五个字，藏着两个问题。</p>
+<p><strong>扣的是哪本账？到了哪一步才算出库？</strong></p>
+<p>咱们就说 WMS 这本实物账。</p>
+<p>拣货时扣，打包时扣，还是交给骑手时扣？</p>
+<p>AI 可以把几种方案都列出来，可这家仓库认哪一种？</p>
+<p>我会拿刚才那两桶机油，问仓管一个问题。</p>
+<p>假如今晚最后一单，两桶机油打好包了，骑手一直没来。晚上盘点，这两桶油还算不算你仓里的货？</p>
+<p>仓管说，当然算，箱子还在我这儿呢。得等骑手接走，我扫完码确认发运，这两桶才从我账上扣掉。</p>
+<p>你看，一张没能当天发出去的订单，就把“出库”这个词问清楚了。</p>
+<p>落到代码里，打包完成和确认发运就得分开。</p>
+<p>打包完成，货还算在库。确认发运，WMS 才扣减在库量，记下实发数量，再通知库存中心。</p>
+<p>货处在什么状态？谁能做什么操作？做完以后，哪本账要变？</p>
+<p>把这些关系理清楚，就是在做领域建模。</p>
+<p>你可能会说，那我把需求写详细点不就行了吗？</p>
+<p>对。</p>
+<p><strong>可如果没人拿这张过夜的订单问一遍，你怎么知道，需求里还少写了这一条？</strong></p>
+<p>现在交给 AI 的，就有一条能直接验证的规则了。</p>
+<p>哪怕包裹在待发区放了一夜，只要没确认发运，这两桶就还得算在库。</p>
+<h3 id="test">第二，AI 写完代码，咱们得有办法独立判断，它做得对不对</h3>
+<p>回到开头那两个八。</p>
+<p>假设你让 AI 写一条测试，发货以后，检查前台可售量是不是八桶。</p>
+<p>同一笔订单，咱们跑两遍。</p>
+<p>只看这个仓、这款油，假设没有冻结和其他占用。可售量就用库存中心的账面总库存，减去订单预占。</p>
+<p>第一遍，一切正常。</p>
+<p>仓库发走两桶，库存中心收到通知，账面总库存从十减到八，这张单的预占也从二变成零。</p>
+<p>八减零，可售八桶。</p>
+<p>第二遍，咱们模拟一次跨系统同步故障。</p>
+<p>仓库照常发货，WMS 也扣了账。可过了约定的同步时间，库存中心还没记上这笔发运。</p>
+<p>它账上还有十桶，预占还挂着两桶。</p>
+<p>十减二，前台显示多少？</p>
+<p><strong>还是八桶。</strong></p>
+<p>只查可售量，这条测试两遍都能过。</p>
+<p>因为早在下单的时候，可售量就已经是八桶了。</p>
+<p>库存中心的账面总量比应有的多了两桶，预占也多挂了两桶。一减，刚好抵消。</p>
+<p class="emphasis"><strong>两个没更新的数，偏偏算出了一个正确的结果。</strong></p>
+<p>人写测试也会漏。</p>
+<p>可当你把同一份没写全的需求交给 AI，让它既写代码，又写测试，两者就可能错在同一个地方。</p>
+<p>那怎么验？</p>
+<p>还记得刚才分清楚的两本账吗？</p>
+<p>咱们先不看代码，让业务和开发拿这张订单，把两本账各自算一遍。</p>
+<p>正常同步后，两边都得查到同一次发运，实发两桶。库存中心的总库存应该是八，这张单的预占应该是零。</p>
+<p>故意拦下通知，过了同步时间，对账能不能报出哪一单、差几桶？</p>
+<p>再把同一条发运通知补发两遍，系统能不能只扣一次？</p>
+<p>DDD 帮我们明确了该对哪笔账、怎么算对。要让消息漏了能补发、重复了不多扣，还得靠消息重试、按发运操作号去重这些工程手段。</p>
+<p>这些测试，完全可以让 AI 写。</p>
+<p><strong>关键是，标准答案得从业务规则和实际单据里来，不能照着待测代码往回推。</strong></p>
+<h3 id="reuse">第三，等你用 AI 重写系统的时候，有些东西比旧代码更值得留下来</h3>
+<p>还是这笔订单。</p>
+<p>这回两边的账都记对了。</p>
+<p>可骑手刚出发，车主临时有事，今天不做保养了。修理厂撤了单，两桶油又退了回来。</p>
+<p>仓库一验，一桶完好，另一桶封口破了，正在渗油。</p>
+<p>仓管说，收回来两桶。</p>
+<p>客服说，只能多卖一桶。</p>
+<p>你看，两个人又都说对了。</p>
+<p><strong>撤单只说明客户不要了。货回来没有，得看收货记录。回来以后还能不能卖，得看验货结果。</strong></p>
+<p>所以，刚接到撤单通知，可售量还是八。</p>
+<p>仓库收到两桶，完好的那桶验收放行，破损的那桶隔离。</p>
+<p>最后，仓里有十桶，能卖的只有九桶。</p>
+<p>几年以后，换一套系统。</p>
+<p>假如你只看到一条历史记录，退回两桶，可售只加了一桶。</p>
+<p>老系统是不是漏加了一桶？</p>
+<p>这个 Bug 到底该不该修？</p>
+<p>把当时的退货单和验货记录拿出来，你就知道了。</p>
+<p><strong>照当时的规则，谁把九改成十，谁才真的写出了一个 Bug。</strong></p>
+<p>把这张异常退货单连同验货结果做成一条验收用例，以后不管用什么语言、换哪个 AI 模型重写，咱们都能用它验一遍。</p>
+</section>
+<section id="ending">
+<h2>结尾升华</h2>
+<p>所以今天再看 DDD，我没那么在意代码分了几层、用了多少设计模式。</p>
+<p>我更在意的是，团队能不能把一笔真实的订单，变成业务听得懂、AI 写得出、测试验得准的一套规则。</p>
+<p>代码可以重写很多遍。</p>
+<p class="emphasis"><strong>可那一桶机油为什么不能再卖，咱们得记得。</strong></p>
+</section>
+</article>
+<section id="notes">
+<span class="num">录制参考 · 无需念出</span>
+<h2>这版稿子的三个设计重点</h2>
+<h3>第一，开头和结尾的数字呼应。</h3>
+<table aria-label="一笔订单的三组数字">
+<thead><tr><th>业务阶段</th><th>仓库与前台的数字</th><th>传递的观点</th></tr></thead>
+<tbody>
+<tr><td>下单预占</td><td>10 和 8，不同却都对</td><td>通用语言与业务边界</td></tr>
+<tr class="bad"><td>发运异常</td><td>8 和 8，相同却可能出错</td><td>独立验收</td></tr>
+<tr><td>退货鉴损</td><td>10 和 9，不同却又都对</td><td>领域知识与长期资产</td></tr>
+</tbody>
+</table>
+<h3>第二，AI 时代三个价值形成递进关系。</h3>
+<ul>
+<li>AI 写代码之前，帮助团队发现遗漏的业务规则。</li>
+<li>AI 写完代码之后，帮助团队独立判断结果是否正确。</li>
+<li>AI 重写整个系统时，帮助团队保留业务知识和验收依据。</li>
+</ul>
+<h3>第三，保留最后一句的余味。</h3>
+<p>我建议最后一句放慢语速，说完后停顿一两秒，直接结束视频。</p>
+<blockquote>代码可以重写很多遍。<br>可那一桶机油为什么不能再卖，咱们得记得。</blockquote>
+</section>
+<footer><a class="top" href="#top">返回顶部 ↑</a><a href="review-20261214.html">查看上一版评审意见</a></footer>
+</main>
+</body>
+</html>
